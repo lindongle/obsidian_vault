@@ -356,3 +356,7 @@
 .frontmatter-date-manager-inversion-delta {
   color: var(--text-error);
 }
+
+.frontmatter-date-manager-status.frontmatter-date-manager-status-hidden {
+  display: none;
+}

@@ -5982,12 +5982,16 @@ var STRINGS_EN = {
   },
   commands: {
     updateCurrentFile: "Update timestamps for current file",
-    toggleAutoUpdate: "Toggle auto-update on/off",
-    pauseAutoUpdate: "Pause auto-update for 5 minutes"
+    toggleAutomaticDates: "Turn automatic dates on or off",
+    pauseAutomaticDates: "Pause automatic dates for 5 minutes"
   },
+  // The status bar is shared by all plugins, so its text carries the short
+  // plugin prefix "FDM" (keep it verbatim in every locale).
   statusBar: {
-    paused: "Paused",
-    pausedWithMinutes: "Paused ({remaining}m)"
+    on: "FDM: on",
+    off: "FDM: off",
+    pausedWithMinutes: "FDM: paused ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: click to turn automatic dates on or off"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: out-of-order dates were detected and fixed. Use "Find out-of-order dates" in settings to review.',
@@ -5998,17 +6002,21 @@ var STRINGS_EN = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "All dates are already filled in, and the note has not changed since the last update.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Failed to update timestamps: {reason}",
     failedToUpdate: "Failed to update timestamps.",
-    autoUpdateEnabled: "Auto-update enabled",
-    autoUpdateDisabled: "Auto-update disabled",
-    autoUpdatePausedForMinutes: "Auto-update paused for {minutes} minutes. Will resume automatically.",
-    autoUpdateResumed: "Auto-update resumed.",
+    automaticDatesOn: "Automatic dates turned on.",
+    automaticDatesOff: "Automatic dates turned off. Dates now change only through the command palette and the bulk tools.",
+    automaticDatesPausedForMinutes: "Automatic dates paused for {minutes} minutes. They will resume on their own.",
+    // Shown minutes after the pause command, with no action from the user, so
+    // it names the plugin.
+    automaticDatesResumed: "Frontmatter Date Manager: automatic dates resumed.",
+    nothingToPause: "Automatic dates are off, so there is nothing to pause.",
+    automaticDatesOffSkipped: "Automatic dates are off, so this note was not updated.",
     malformedFrontmatter: "Frontmatter Date Manager failed\nMalformed frontmatter on this file: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -6039,9 +6047,14 @@ var STRINGS_EN = {
     },
     dates: {
       enableNoneHint: "Turn on at least one date above to set up the plugin.",
+      automatic: {
+        name: "Automatic dates",
+        desc: "Let the plugin keep the dates below current on its own: the creation date is added on a note's first edit, the last-edited date on every edit, and the last-opened date when you open a note. When off, dates change only through the 'Update timestamps for current file' command and the bulk tools.",
+        offHint: "Automatic dates are off, so the dates above are not added or updated on their own. Turn on 'Automatic dates' above, or use the 'Update timestamps for current file' command or the bulk tools."
+      },
       created: {
         enableName: "Track creation date",
-        enableDesc: "Add a creation date to notes that don't have one yet.",
+        enableDesc: "Add a creation date to notes that don't have one yet. It is added on the note's first edit.",
         propertyName: "Created property",
         propertyDesc: "Property name where the creation date is saved.",
         propertyPlaceholder: "Created"
@@ -6092,9 +6105,12 @@ var STRINGS_EN = {
     },
     behavior: {
       heading: "Behavior",
-      autoUpdate: {
-        name: "Auto-update",
-        desc: "Automatically update dates when you edit a note. Also available from the command palette."
+      statusBarMode: {
+        name: "Status bar indicator",
+        desc: "When to show whether automatic dates are on in the status bar. Click the indicator to turn them on or off. The status bar is not available on mobile.",
+        optionAlways: "Always",
+        optionWhenInactive: "Only when off or paused",
+        optionNever: "Never"
       },
       minSeconds: {
         name: "Minimum seconds between updates",
@@ -6279,8 +6295,8 @@ var STRINGS_EN = {
       overrideDesc: "Fill in only the missing dates, or overwrite the existing ones.",
       overrideOptionFillMissing: "Fill missing only (safe)",
       overrideOptionOverwriteAll: "Overwrite all (replaces existing)",
-      autoUpdateNoteTitle: "Note about auto-update:",
-      autoUpdateNoteBody: "If auto-update has been active, the file's own dates on disk may already reflect the plugin's own edits, not the original dates. For best results, use this feature before enabling auto-update or right after installing the plugin.",
+      autoUpdateNoteTitle: "Note about automatic dates:",
+      autoUpdateNoteBody: "If automatic dates have been on, the file's own dates on disk may already reflect the plugin's own edits, not the original dates. For best results, use this feature before turning on automatic dates or right after installing the plugin.",
       warningTitleCreatedUnreliable: "The file's creation date is unreliable on some platforms",
       warningTitlePlatformNote: "Platform note",
       platformMacWin: "macOS / Windows",
@@ -6423,12 +6439,14 @@ var STRINGS_RU = {
   },
   commands: {
     updateCurrentFile: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u0442\u044B \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u043C \u0444\u0430\u0439\u043B\u0435",
-    toggleAutoUpdate: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C/\u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435",
-    pauseAutoUpdate: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 5 \u043C\u0438\u043D\u0443\u0442"
+    toggleAutomaticDates: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043B\u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B",
+    pauseAutomaticDates: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u043D\u0430 5 \u043C\u0438\u043D\u0443\u0442"
   },
   statusBar: {
-    paused: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E",
-    pausedWithMinutes: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E ({remaining}\u043C)"
+    on: "FDM: \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+    off: "FDM: \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+    pausedWithMinutes: "FDM: \u043F\u0430\u0443\u0437\u0430 ({remaining}\u043C)",
+    tooltip: "Frontmatter Date Manager: \u043D\u0430\u0436\u043C\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043B\u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u044B \u0438 \u0438\u0441\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u044B \u0434\u0430\u0442\u044B \u0432 \u043D\u0435\u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u043C \u043F\u043E\u0440\u044F\u0434\u043A\u0435. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 "\u041D\u0430\u0439\u0442\u0438 \u0434\u0430\u0442\u044B \u0432 \u043D\u0435\u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u043C \u043F\u043E\u0440\u044F\u0434\u043A\u0435" \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0434\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438.',
@@ -6439,17 +6457,19 @@ var STRINGS_RU = {
     ignoredByFilterRule: '\u0424\u0430\u0439\u043B \u0438\u0441\u043A\u043B\u044E\u0447\u0451\u043D \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u043C \u0432 "\u0424\u0430\u0439\u043B\u044B \u0438 \u043F\u0430\u043F\u043A\u0438 \u0434\u043B\u044F \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430".',
     ignoredCanvas: "\u0424\u0430\u0439\u043B\u044B Canvas \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F.",
     ignoredEmpty: "\u0424\u0430\u0439\u043B \u043F\u0443\u0441\u0442, \u0434\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043D\u0435\u0447\u0435\u0433\u043E.",
-    ignoredUnchanged: "\u0421 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u043D\u0435 \u043C\u0435\u043D\u044F\u043B\u043E\u0441\u044C.",
+    ignoredUnchanged: "\u0412\u0441\u0435 \u0434\u0430\u0442\u044B \u0443\u0436\u0435 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u044B, \u0430 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u043B\u043E\u0441\u044C \u0441 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F.",
     ignoredNoDateKeys: "\u0412 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u043F\u043B\u0430\u0433\u0438\u043D\u0430 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D\u043E \u043D\u0438 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u043C\u0435\u043D\u0438 \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430 \u0434\u0430\u0442\u044B.",
     ignoredInvalidFileTimes: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0432\u0440\u0435\u043C\u044F \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0438\u043B\u0438 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0444\u0430\u0439\u043B\u0430.",
     ignoredNotMarkdown: "\u0421\u0432\u043E\u0439\u0441\u0442\u0432\u0430 \u0441 \u0434\u0430\u0442\u0430\u043C\u0438 \u043F\u043E\u043B\u0443\u0447\u0430\u044E\u0442 \u0442\u043E\u043B\u044C\u043A\u043E Markdown-\u0437\u0430\u043C\u0435\u0442\u043A\u0438.",
     excalidrawHasUnsavedChanges: "\u0412 \u0440\u0438\u0441\u0443\u043D\u043A\u0435 \u0435\u0441\u0442\u044C \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F - \u0434\u0430\u0442\u044B \u043E\u0431\u043D\u043E\u0432\u044F\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0442\u043E\u0433\u043E, \u043A\u0430\u043A Excalidraw \u0435\u0433\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442.",
     failedToUpdateWithReason: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u0442\u044B: {reason}",
     failedToUpdate: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u0442\u044B.",
-    autoUpdateEnabled: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
-    autoUpdateDisabled: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
-    autoUpdatePausedForMinutes: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u043D\u0430 {minutes} \u043C\u0438\u043D\u0443\u0442. \u0412\u043E\u0437\u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438.",
-    autoUpdateResumed: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0432\u043E\u0437\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u043E.",
+    automaticDatesOn: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u044B.",
+    automaticDatesOff: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B. \u0422\u0435\u043F\u0435\u0440\u044C \u0434\u0430\u0442\u044B \u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0435\u0440\u0435\u0437 \u043F\u0430\u043B\u0438\u0442\u0440\u0443 \u043A\u043E\u043C\u0430\u043D\u0434 \u0438 \u043C\u0430\u0441\u0441\u043E\u0432\u044B\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B.",
+    automaticDatesPausedForMinutes: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u044B \u043D\u0430 {minutes} \u043C\u0438\u043D\u0443\u0442. \u041E\u043D\u0438 \u0432\u043E\u0437\u043E\u0431\u043D\u043E\u0432\u044F\u0442\u0441\u044F \u0441\u0430\u043C\u0438.",
+    automaticDatesResumed: "Frontmatter Date Manager: \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u043E\u0437\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u044B.",
+    nothingToPause: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B, \u043F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0442\u044C \u043D\u0435\u0447\u0435\u0433\u043E.",
+    automaticDatesOffSkipped: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u044D\u0442\u0430 \u0437\u0430\u043C\u0435\u0442\u043A\u0430 \u043D\u0435 \u0431\u044B\u043B\u0430 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0430.",
     malformedFrontmatter: "Frontmatter Date Manager: \u0441\u0431\u043E\u0439\n\u041D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0435 \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430 \u0432 \u0444\u0430\u0439\u043B\u0435: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -6480,9 +6500,14 @@ var STRINGS_RU = {
     },
     dates: {
       enableNoneHint: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0445\u043E\u0442\u044F \u0431\u044B \u043E\u0434\u043D\u0443 \u0434\u0430\u0442\u0443 \u0432\u044B\u0448\u0435, \u0447\u0442\u043E\u0431\u044B \u043D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u043F\u043B\u0430\u0433\u0438\u043D.",
+      automatic: {
+        name: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B",
+        desc: '\u041F\u043E\u0437\u0432\u043E\u043B\u044F\u0435\u0442 \u043F\u043B\u0430\u0433\u0438\u043D\u0443 \u0441\u0430\u043C\u043E\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u043D\u043E \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0442\u044C \u0434\u0430\u0442\u044B \u043D\u0438\u0436\u0435 \u0432 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E\u043C \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0438: \u0434\u0430\u0442\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u043F\u0435\u0440\u0432\u043E\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0438, \u0434\u0430\u0442\u0430 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F - \u043F\u0440\u0438 \u043A\u0430\u0436\u0434\u043E\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438, \u0430 \u0434\u0430\u0442\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F - \u043F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0438. \u041A\u043E\u0433\u0434\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E, \u0434\u0430\u0442\u044B \u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0435\u0440\u0435\u0437 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u0442\u044B \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u043C \u0444\u0430\u0439\u043B\u0435" \u0438 \u043C\u0430\u0441\u0441\u043E\u0432\u044B\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B.',
+        offHint: '\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0434\u0430\u0442\u044B \u0432\u044B\u0448\u0435 \u043D\u0435 \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u0438 \u043D\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u0441\u0430\u043C\u0438. \u0412\u043A\u043B\u044E\u0447\u0438\u0442\u0435 "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B" \u0432\u044B\u0448\u0435 \u0438\u043B\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u0442\u044B \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u043C \u0444\u0430\u0439\u043B\u0435" \u043B\u0438\u0431\u043E \u043C\u0430\u0441\u0441\u043E\u0432\u044B\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B.'
+      },
       created: {
         enableName: "\u041E\u0442\u0441\u043B\u0435\u0436\u0438\u0432\u0430\u0442\u044C \u0434\u0430\u0442\u0443 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F",
-        enableDesc: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0442\u044C \u0434\u0430\u0442\u0443 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C, \u0443 \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0435\u0451 \u0435\u0449\u0451 \u043D\u0435\u0442.",
+        enableDesc: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0442\u044C \u0434\u0430\u0442\u0443 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C, \u0443 \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0435\u0451 \u0435\u0449\u0451 \u043D\u0435\u0442. \u041E\u043D\u0430 \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u043F\u0435\u0440\u0432\u043E\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0438.",
         propertyName: "\u0421\u0432\u043E\u0439\u0441\u0442\u0432\u043E \u0434\u043B\u044F \u0434\u0430\u0442\u044B \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F",
         propertyDesc: "\u0418\u043C\u044F \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430, \u0432 \u043A\u043E\u0442\u043E\u0440\u043E\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F \u0434\u0430\u0442\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F.",
         propertyPlaceholder: "Created"
@@ -6533,9 +6558,12 @@ var STRINGS_RU = {
     },
     behavior: {
       heading: "\u041F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435",
-      autoUpdate: {
-        name: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435",
-        desc: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u0442\u044C \u0434\u0430\u0442\u044B \u043F\u0440\u0438 \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0438. \u0422\u0430\u043A\u0436\u0435 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u0438\u0437 \u043F\u0430\u043B\u0438\u0442\u0440\u044B \u043A\u043E\u043C\u0430\u043D\u0434."
+      statusBarMode: {
+        name: "\u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440 \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F",
+        desc: "\u041A\u043E\u0433\u0434\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F, \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u044B \u043B\u0438 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u0438\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440, \u0447\u0442\u043E\u0431\u044B \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043B\u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u0445. \u0421\u0442\u0440\u043E\u043A\u0430 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430 \u043D\u0430 \u043C\u043E\u0431\u0438\u043B\u044C\u043D\u044B\u0445 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430\u0445.",
+        optionAlways: "\u0412\u0441\u0435\u0433\u0434\u0430",
+        optionWhenInactive: "\u0422\u043E\u043B\u044C\u043A\u043E \u043A\u043E\u0433\u0434\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u0438\u043B\u0438 \u043D\u0430 \u043F\u0430\u0443\u0437\u0435",
+        optionNever: "\u041D\u0438\u043A\u043E\u0433\u0434\u0430"
       },
       minSeconds: {
         name: "\u041C\u0438\u043D\u0438\u043C\u0443\u043C \u0441\u0435\u043A\u0443\u043D\u0434 \u043C\u0435\u0436\u0434\u0443 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043C\u0438",
@@ -6717,8 +6745,8 @@ var STRINGS_RU = {
       overrideDesc: "\u0417\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u0434\u0430\u0442\u044B \u0438\u043B\u0438 \u043F\u0435\u0440\u0435\u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435.",
       overrideOptionFillMissing: "\u0422\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 (\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E)",
       overrideOptionOverwriteAll: "\u041F\u0435\u0440\u0435\u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0432\u0441\u0435 (\u0437\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435)",
-      autoUpdateNoteTitle: "\u041F\u0440\u0438\u043C\u0435\u0447\u0430\u043D\u0438\u0435 \u043E\u0431 \u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0438:",
-      autoUpdateNoteBody: "\u0415\u0441\u043B\u0438 \u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0431\u044B\u043B\u043E \u0430\u043A\u0442\u0438\u0432\u043D\u043E, \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0435 \u0434\u0430\u0442\u044B \u0444\u0430\u0439\u043B\u0430 \u043D\u0430 \u0434\u0438\u0441\u043A\u0435 \u043C\u043E\u0433\u0443\u0442 \u0443\u0436\u0435 \u043E\u0442\u0440\u0430\u0436\u0430\u0442\u044C \u043F\u0440\u0430\u0432\u043A\u0438 \u0441\u0430\u043C\u043E\u0433\u043E \u043F\u043B\u0430\u0433\u0438\u043D\u0430, \u0430 \u043D\u0435 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0434\u0430\u0442\u044B. \u0414\u043B\u044F \u043B\u0443\u0447\u0448\u0435\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044D\u0442\u0443 \u0444\u0443\u043D\u043A\u0446\u0438\u044E \u0434\u043E \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0438\u043B\u0438 \u0441\u0440\u0430\u0437\u0443 \u043F\u043E\u0441\u043B\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438 \u043F\u043B\u0430\u0433\u0438\u043D\u0430.",
+      autoUpdateNoteTitle: "\u041F\u0440\u0438\u043C\u0435\u0447\u0430\u043D\u0438\u0435 \u043E\u0431 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0434\u0430\u0442\u0430\u0445:",
+      autoUpdateNoteBody: "\u0415\u0441\u043B\u0438 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0434\u0430\u0442\u044B \u0431\u044B\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u044B, \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0435 \u0434\u0430\u0442\u044B \u0444\u0430\u0439\u043B\u0430 \u043D\u0430 \u0434\u0438\u0441\u043A\u0435 \u043C\u043E\u0433\u0443\u0442 \u0443\u0436\u0435 \u043E\u0442\u0440\u0430\u0436\u0430\u0442\u044C \u043F\u0440\u0430\u0432\u043A\u0438 \u0441\u0430\u043C\u043E\u0433\u043E \u043F\u043B\u0430\u0433\u0438\u043D\u0430, \u0430 \u043D\u0435 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0434\u0430\u0442\u044B. \u0414\u043B\u044F \u043B\u0443\u0447\u0448\u0435\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044D\u0442\u0443 \u0444\u0443\u043D\u043A\u0446\u0438\u044E \u0434\u043E \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0434\u0430\u0442 \u0438\u043B\u0438 \u0441\u0440\u0430\u0437\u0443 \u043F\u043E\u0441\u043B\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438 \u043F\u043B\u0430\u0433\u0438\u043D\u0430.",
       warningTitleCreatedUnreliable: "\u0414\u0430\u0442\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0444\u0430\u0439\u043B\u0430 \u043D\u0435\u043D\u0430\u0434\u0451\u0436\u043D\u0430 \u043D\u0430 \u043D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0430\u0445",
       warningTitlePlatformNote: "\u041F\u0440\u0438\u043C\u0435\u0447\u0430\u043D\u0438\u0435 \u043E \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0435",
       platformMacWin: "macOS / Windows",
@@ -6861,12 +6889,14 @@ var STRINGS_AR = {
   },
   commands: {
     updateCurrentFile: "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0641\u064A \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u062D\u0627\u0644\u064A",
-    toggleAutoUpdate: "\u062A\u0634\u063A\u064A\u0644/\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A",
-    pauseAutoUpdate: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0624\u0642\u062A\u064B\u0627 \u0644\u0645\u062F\u0629 5 \u062F\u0642\u0627\u0626\u0642"
+    toggleAutomaticDates: "\u062A\u0634\u063A\u064A\u0644 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629",
+    pauseAutomaticDates: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0624\u0642\u062A\u064B\u0627 \u0644\u0645\u062F\u0629 5 \u062F\u0642\u0627\u0626\u0642"
   },
   statusBar: {
-    paused: "\u0645\u062A\u0648\u0642\u0641 \u0645\u0624\u0642\u062A\u064B\u0627",
-    pausedWithMinutes: "\u0645\u062A\u0648\u0642\u0641 \u0645\u0624\u0642\u062A\u064B\u0627 ({remaining}\u062F)"
+    on: "FDM: \u062A\u0634\u063A\u064A\u0644",
+    off: "FDM: \u0625\u064A\u0642\u0627\u0641",
+    pausedWithMinutes: "FDM: \u0645\u062A\u0648\u0642\u0641 \u0645\u0624\u0642\u062A\u064B\u0627 ({remaining}\u062F)",
+    tooltip: "Frontmatter Date Manager: \u0627\u0646\u0642\u0631 \u0644\u062A\u0634\u063A\u064A\u0644 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \u062A\u0645 \u0627\u0643\u062A\u0634\u0627\u0641 \u062A\u0648\u0627\u0631\u064A\u062E \u0628\u062A\u0631\u062A\u064A\u0628 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D \u0648\u0625\u0635\u0644\u0627\u062D\u0647\u0627. \u0627\u0633\u062A\u062E\u062F\u0645 "\u0627\u0644\u0628\u062D\u062B \u0639\u0646 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0630\u0627\u062A \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u063A\u064A\u0631 \u0627\u0644\u0635\u062D\u064A\u062D" \u0641\u064A \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629.',
@@ -6877,17 +6907,19 @@ var STRINGS_AR = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u062C\u0645\u064A\u0639 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0645\u0643\u062A\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0639\u0644\u060C \u0648\u0644\u0645 \u062A\u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0629 \u0645\u0646\u0630 \u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E: {reason}",
     failedToUpdate: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E.",
-    autoUpdateEnabled: "\u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A",
-    autoUpdateDisabled: "\u062A\u0645 \u062A\u0639\u0637\u064A\u0644 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A",
-    autoUpdatePausedForMinutes: "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0624\u0642\u062A\u064B\u0627 \u0644\u0645\u062F\u0629 {minutes} \u062F\u0642\u064A\u0642\u0629. \u0633\u064A\u064F\u0633\u062A\u0623\u0646\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627.",
-    autoUpdateResumed: "\u062A\u0645 \u0627\u0633\u062A\u0626\u0646\u0627\u0641 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A.",
+    automaticDatesOn: "\u062A\u0645 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.",
+    automaticDatesOff: "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629. \u0627\u0644\u0622\u0646 \u0644\u0627 \u062A\u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0625\u0644\u0627 \u0639\u0628\u0631 \u0644\u0648\u062D\u0629 \u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u0648\u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062C\u0645\u0627\u0639\u064A\u0629.",
+    automaticDatesPausedForMinutes: "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0624\u0642\u062A\u064B\u0627 \u0644\u0645\u062F\u0629 {minutes} \u062F\u0642\u064A\u0642\u0629. \u0633\u062A\u064F\u0633\u062A\u0623\u0646\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627.",
+    automaticDatesResumed: "Frontmatter Date Manager: \u062A\u0645 \u0627\u0633\u062A\u0626\u0646\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.",
+    nothingToPause: "\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u062A\u0648\u0642\u0641\u0629\u060C \u0641\u0644\u0627 \u064A\u0648\u062C\u062F \u0634\u064A\u0621 \u0644\u0625\u064A\u0642\u0627\u0641\u0647 \u0645\u0624\u0642\u062A\u064B\u0627.",
+    automaticDatesOffSkipped: "\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u062A\u0648\u0642\u0641\u0629\u060C \u0644\u0630\u0627 \u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0647\u0630\u0647 \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0629.",
     malformedFrontmatter: "\u0641\u0634\u0644 Frontmatter Date Manager\n\u062E\u0635\u0627\u0626\u0635 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0644\u0641: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -6918,9 +6950,14 @@ var STRINGS_AR = {
     },
     dates: {
       enableNoneHint: "\u0641\u0639\u0651\u0644 \u062A\u0627\u0631\u064A\u062E\u064B\u0627 \u0648\u0627\u062D\u062F\u064B\u0627 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0623\u0639\u0644\u0627\u0647 \u0644\u0625\u0639\u062F\u0627\u062F \u0627\u0644\u0625\u0636\u0627\u0641\u0629.",
+      automatic: {
+        name: "\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629",
+        desc: '\u062F\u0639 \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u062A\u064F\u0628\u0642\u064A \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0623\u062F\u0646\u0627\u0647 \u0645\u062D\u062F\u0651\u062B\u0629 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647\u0627: \u064A\u064F\u0636\u0627\u0641 \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621 \u0639\u0646\u062F \u0623\u0648\u0644 \u062A\u0639\u062F\u064A\u0644 \u0644\u0644\u0645\u0644\u0627\u062D\u0638\u0629\u060C \u0648\u064A\u064F\u062D\u062F\u064E\u0651\u062B \u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u062A\u0639\u062F\u064A\u0644 \u0639\u0646\u062F \u0643\u0644 \u062A\u0639\u062F\u064A\u0644\u060C \u0648\u064A\u064F\u0636\u0627\u0641 \u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u0641\u062A\u062D \u0639\u0646\u062F \u0641\u062A\u062D \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0629. \u0639\u0646\u062F \u0627\u0644\u0625\u064A\u0642\u0627\u0641\u060C \u0644\u0627 \u062A\u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0625\u0644\u0627 \u0639\u0628\u0631 \u0623\u0645\u0631 "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0641\u064A \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u062D\u0627\u0644\u064A" \u0648\u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062C\u0645\u0627\u0639\u064A\u0629.',
+        offHint: '\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u062A\u0648\u0642\u0641\u0629\u060C \u0644\u0630\u0627 \u0644\u0627 \u062A\u064F\u0636\u0627\u0641 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0623\u0639\u0644\u0627\u0647 \u0623\u0648 \u062A\u064F\u062D\u062F\u064E\u0651\u062B \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647\u0627. \u0641\u0639\u0651\u0644 "\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629" \u0623\u0639\u0644\u0627\u0647\u060C \u0623\u0648 \u0627\u0633\u062A\u062E\u062F\u0645 \u0623\u0645\u0631 "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0641\u064A \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u062D\u0627\u0644\u064A" \u0623\u0648 \u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062C\u0645\u0627\u0639\u064A\u0629.'
+      },
       created: {
         enableName: "\u062A\u062A\u0628\u0651\u0639 \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621",
-        enableDesc: "\u0625\u0636\u0627\u0641\u0629 \u062A\u0627\u0631\u064A\u062E \u0625\u0646\u0634\u0627\u0621 \u0644\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0627\u0644\u062A\u064A \u0644\u064A\u0633 \u0644\u0647\u0627 \u0648\u0627\u062D\u062F \u0628\u0639\u062F.",
+        enableDesc: "\u0625\u0636\u0627\u0641\u0629 \u062A\u0627\u0631\u064A\u062E \u0625\u0646\u0634\u0627\u0621 \u0644\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0627\u0644\u062A\u064A \u0644\u064A\u0633 \u0644\u0647\u0627 \u0648\u0627\u062D\u062F \u0628\u0639\u062F. \u064A\u064F\u0636\u0627\u0641 \u0639\u0646\u062F \u0623\u0648\u0644 \u062A\u0639\u062F\u064A\u0644 \u0644\u0644\u0645\u0644\u0627\u062D\u0638\u0629.",
         propertyName: "\u062E\u0627\u0635\u064A\u0629 \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621",
         propertyDesc: "\u0627\u0633\u0645 \u0627\u0644\u062E\u0627\u0635\u064A\u0629 \u0627\u0644\u062A\u064A \u064A\u064F\u062D\u0641\u0638 \u0641\u064A\u0647\u0627 \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621.",
         propertyPlaceholder: "Created"
@@ -6971,9 +7008,12 @@ var STRINGS_AR = {
     },
     behavior: {
       heading: "\u0627\u0644\u0633\u0644\u0648\u0643",
-      autoUpdate: {
-        name: "\u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A",
-        desc: "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627 \u0639\u0646\u062F \u062A\u0639\u062F\u064A\u0644 \u0645\u0644\u0627\u062D\u0638\u0629. \u0645\u062A\u0627\u062D \u0623\u064A\u0636\u064B\u0627 \u0645\u0646 \u0644\u0648\u062D\u0629 \u0627\u0644\u0623\u0648\u0627\u0645\u0631."
+      statusBarMode: {
+        name: "\u0645\u0624\u0634\u0631 \u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u0627\u0644\u0629",
+        desc: "\u0645\u062A\u0649 \u064A\u064F\u0639\u0631\u0636 \u0641\u064A \u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u0627\u0644\u0629 \u0645\u0627 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0641\u0639\u0651\u0644\u0629. \u0627\u0646\u0642\u0631 \u0639\u0644\u0649 \u0627\u0644\u0645\u0624\u0634\u0631 \u0644\u062A\u0634\u063A\u064A\u0644\u0647\u0627 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641\u0647\u0627. \u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u0627\u0644\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0639\u0644\u0649 \u0627\u0644\u062C\u0648\u0627\u0644.",
+        optionAlways: "\u062F\u0627\u0626\u0645\u064B\u0627",
+        optionWhenInactive: "\u0641\u0642\u0637 \u0639\u0646\u062F \u0627\u0644\u0625\u064A\u0642\u0627\u0641 \u0623\u0648 \u0627\u0644\u062A\u0648\u0642\u0641 \u0627\u0644\u0645\u0624\u0642\u062A",
+        optionNever: "\u0623\u0628\u062F\u064B\u0627"
       },
       minSeconds: {
         name: "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u0644\u062B\u0648\u0627\u0646\u064A \u0628\u064A\u0646 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A",
@@ -7155,8 +7195,8 @@ var STRINGS_AR = {
       overrideDesc: "\u062A\u0639\u0628\u0626\u0629 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u0641\u0642\u0648\u062F\u0629 \u0641\u0642\u0637\u060C \u0623\u0648 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0641\u0648\u0642 \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629.",
       overrideOptionFillMissing: "\u062A\u0639\u0628\u0626\u0629 \u0627\u0644\u0645\u0641\u0642\u0648\u062F \u0641\u0642\u0637 (\u0622\u0645\u0646)",
       overrideOptionOverwriteAll: "\u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0641\u0648\u0642 \u0627\u0644\u0643\u0644 (\u064A\u0633\u062A\u0628\u062F\u0644 \u0627\u0644\u0645\u0648\u062C\u0648\u062F)",
-      autoUpdateNoteTitle: "\u0645\u0644\u0627\u062D\u0638\u0629 \u062D\u0648\u0644 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A:",
-      autoUpdateNoteBody: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0641\u0639\u0651\u0644\u064B\u0627\u060C \u0641\u0642\u062F \u062A\u0639\u0643\u0633 \u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u0644\u0641 \u0639\u0644\u0649 \u0627\u0644\u0642\u0631\u0635 \u0628\u0627\u0644\u0641\u0639\u0644 \u062A\u0639\u062F\u064A\u0644\u0627\u062A \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0646\u0641\u0633\u0647\u0627 \u0644\u0627 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u0623\u0635\u0644\u064A\u0629. \u0644\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0623\u0641\u0636\u0644 \u0627\u0644\u0646\u062A\u0627\u0626\u062C\u060C \u0627\u0633\u062A\u062E\u062F\u0645 \u0647\u0630\u0647 \u0627\u0644\u0645\u064A\u0632\u0629 \u0642\u0628\u0644 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0623\u0648 \u0645\u0628\u0627\u0634\u0631\u0629 \u0628\u0639\u062F \u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0625\u0636\u0627\u0641\u0629.",
+      autoUpdateNoteTitle: "\u0645\u0644\u0627\u062D\u0638\u0629 \u062D\u0648\u0644 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629:",
+      autoUpdateNoteBody: "\u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0641\u0639\u0651\u0644\u0629\u060C \u0641\u0642\u062F \u062A\u0639\u0643\u0633 \u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u0644\u0641 \u0639\u0644\u0649 \u0627\u0644\u0642\u0631\u0635 \u0628\u0627\u0644\u0641\u0639\u0644 \u062A\u0639\u062F\u064A\u0644\u0627\u062A \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0646\u0641\u0633\u0647\u0627 \u0644\u0627 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u0623\u0635\u0644\u064A\u0629. \u0644\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0623\u0641\u0636\u0644 \u0627\u0644\u0646\u062A\u0627\u0626\u062C\u060C \u0627\u0633\u062A\u062E\u062F\u0645 \u0647\u0630\u0647 \u0627\u0644\u0645\u064A\u0632\u0629 \u0642\u0628\u0644 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0623\u0648 \u0645\u0628\u0627\u0634\u0631\u0629 \u0628\u0639\u062F \u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0625\u0636\u0627\u0641\u0629.",
       warningTitleCreatedUnreliable: "\u062A\u0627\u0631\u064A\u062E \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0644\u0641 \u063A\u064A\u0631 \u0645\u0648\u062B\u0648\u0642 \u0639\u0644\u0649 \u0628\u0639\u0636 \u0627\u0644\u0645\u0646\u0635\u0651\u0627\u062A",
       warningTitlePlatformNote: "\u0645\u0644\u0627\u062D\u0638\u0629 \u062D\u0648\u0644 \u0627\u0644\u0645\u0646\u0635\u0651\u0629",
       platformMacWin: "macOS / Windows",
@@ -7299,12 +7339,14 @@ var STRINGS_DE = {
   },
   commands: {
     updateCurrentFile: "Daten der aktuellen Datei aktualisieren",
-    toggleAutoUpdate: "Automatische Aktualisierung ein-/ausschalten",
-    pauseAutoUpdate: "Automatische Aktualisierung f\xFCr 5 Minuten pausieren"
+    toggleAutomaticDates: "Automatische Daten ein- oder ausschalten",
+    pauseAutomaticDates: "Automatische Daten f\xFCr 5 Minuten pausieren"
   },
   statusBar: {
-    paused: "Pausiert",
-    pausedWithMinutes: "Pausiert ({remaining}m)"
+    on: "FDM: an",
+    off: "FDM: aus",
+    pausedWithMinutes: "FDM: pausiert ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: Klicken, um automatische Daten ein- oder auszuschalten"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: Daten in falscher Reihenfolge wurden erkannt und korrigiert. Verwenden Sie "Daten in falscher Reihenfolge finden" in den Einstellungen, um sie zu pr\xFCfen.',
@@ -7315,17 +7357,19 @@ var STRINGS_DE = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Alle Daten sind bereits ausgef\xFCllt, und die Notiz hat sich seit der letzten Aktualisierung nicht ge\xE4ndert.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Daten konnten nicht aktualisiert werden: {reason}",
     failedToUpdate: "Daten konnten nicht aktualisiert werden.",
-    autoUpdateEnabled: "Automatische Aktualisierung aktiviert",
-    autoUpdateDisabled: "Automatische Aktualisierung deaktiviert",
-    autoUpdatePausedForMinutes: "Automatische Aktualisierung f\xFCr {minutes} Minuten pausiert. Wird automatisch fortgesetzt.",
-    autoUpdateResumed: "Automatische Aktualisierung fortgesetzt.",
+    automaticDatesOn: "Automatische Daten eingeschaltet.",
+    automaticDatesOff: "Automatische Daten ausgeschaltet. Daten \xE4ndern sich jetzt nur noch \xFCber die Befehlspalette und die Massenwerkzeuge.",
+    automaticDatesPausedForMinutes: "Automatische Daten f\xFCr {minutes} Minuten pausiert. Sie werden automatisch fortgesetzt.",
+    automaticDatesResumed: "Frontmatter Date Manager: Automatische Daten fortgesetzt.",
+    nothingToPause: "Automatische Daten sind ausgeschaltet, es gibt nichts zu pausieren.",
+    automaticDatesOffSkipped: "Automatische Daten sind ausgeschaltet, daher wurde diese Notiz nicht aktualisiert.",
     malformedFrontmatter: "Frontmatter Date Manager fehlgeschlagen\nFehlerhafte Eigenschaften in dieser Datei: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -7356,9 +7400,14 @@ var STRINGS_DE = {
     },
     dates: {
       enableNoneHint: "Aktivieren Sie oben mindestens ein Datum, um das Plugin einzurichten.",
+      automatic: {
+        name: "Automatische Daten",
+        desc: 'L\xE4sst das Plugin die Daten unten von selbst aktuell halten: Das Erstellungsdatum wird bei der ersten Bearbeitung einer Notiz hinzugef\xFCgt, das letzte Bearbeitungsdatum bei jeder Bearbeitung und das Datum des letzten \xD6ffnens beim \xD6ffnen einer Notiz. Wenn ausgeschaltet, \xE4ndern sich die Daten nur \xFCber den Befehl "Daten der aktuellen Datei aktualisieren" und die Massenwerkzeuge.',
+        offHint: 'Automatische Daten sind ausgeschaltet, daher werden die Daten oben nicht von selbst hinzugef\xFCgt oder aktualisiert. Schalten Sie "Automatische Daten" oben ein, oder verwenden Sie den Befehl "Daten der aktuellen Datei aktualisieren" oder die Massenwerkzeuge.'
+      },
       created: {
         enableName: "Erstellungsdatum verfolgen",
-        enableDesc: "Notizen, die noch keines haben, ein Erstellungsdatum hinzuf\xFCgen.",
+        enableDesc: "Notizen, die noch keines haben, ein Erstellungsdatum hinzuf\xFCgen. Es wird bei der ersten Bearbeitung der Notiz hinzugef\xFCgt.",
         propertyName: "Eigenschaft f\xFCr Erstellungsdatum",
         propertyDesc: "Name der Eigenschaft, in der das Erstellungsdatum gespeichert wird.",
         propertyPlaceholder: "Created"
@@ -7409,9 +7458,12 @@ var STRINGS_DE = {
     },
     behavior: {
       heading: "Verhalten",
-      autoUpdate: {
-        name: "Automatische Aktualisierung",
-        desc: "Daten automatisch aktualisieren, wenn Sie eine Notiz bearbeiten. Auch \xFCber die Befehlspalette verf\xFCgbar."
+      statusBarMode: {
+        name: "Statusleisten-Anzeige",
+        desc: "Wann in der Statusleiste angezeigt werden soll, ob automatische Daten eingeschaltet sind. Klicken Sie auf die Anzeige, um sie ein- oder auszuschalten. Die Statusleiste ist auf Mobilger\xE4ten nicht verf\xFCgbar.",
+        optionAlways: "Immer",
+        optionWhenInactive: "Nur wenn ausgeschaltet oder pausiert",
+        optionNever: "Nie"
       },
       minSeconds: {
         name: "Mindestsekunden zwischen Aktualisierungen",
@@ -7593,8 +7645,8 @@ var STRINGS_DE = {
       overrideDesc: "Nur die fehlenden Daten ausf\xFCllen oder die vorhandenen \xFCberschreiben.",
       overrideOptionFillMissing: "Nur fehlende ausf\xFCllen (sicher)",
       overrideOptionOverwriteAll: "Alle \xFCberschreiben (ersetzt vorhandene)",
-      autoUpdateNoteTitle: "Hinweis zur automatischen Aktualisierung:",
-      autoUpdateNoteBody: "Wenn die automatische Aktualisierung aktiv war, spiegeln die eigenen Daten der Datei auf der Festplatte m\xF6glicherweise bereits die Bearbeitungen des Plugins wider, nicht die urspr\xFCnglichen Daten. F\xFCr beste Ergebnisse verwenden Sie diese Funktion vor dem Aktivieren der automatischen Aktualisierung oder direkt nach der Installation des Plugins.",
+      autoUpdateNoteTitle: "Hinweis zu automatischen Daten:",
+      autoUpdateNoteBody: "Wenn automatische Daten eingeschaltet waren, spiegeln die eigenen Daten der Datei auf der Festplatte m\xF6glicherweise bereits die Bearbeitungen des Plugins wider, nicht die urspr\xFCnglichen Daten. F\xFCr beste Ergebnisse verwenden Sie diese Funktion vor dem Einschalten automatischer Daten oder direkt nach der Installation des Plugins.",
       warningTitleCreatedUnreliable: "Das Erstellungsdatum der Datei ist auf einigen Plattformen unzuverl\xE4ssig",
       warningTitlePlatformNote: "Plattformhinweis",
       platformMacWin: "macOS / Windows",
@@ -7737,12 +7789,14 @@ var STRINGS_ES = {
   },
   commands: {
     updateCurrentFile: "Actualizar fechas del archivo actual",
-    toggleAutoUpdate: "Activar/desactivar actualizaci\xF3n autom\xE1tica",
-    pauseAutoUpdate: "Pausar la actualizaci\xF3n autom\xE1tica durante 5 minutos"
+    toggleAutomaticDates: "Activar o desactivar las fechas autom\xE1ticas",
+    pauseAutomaticDates: "Pausar las fechas autom\xE1ticas durante 5 minutos"
   },
   statusBar: {
-    paused: "En pausa",
-    pausedWithMinutes: "En pausa ({remaining}m)"
+    on: "FDM: activado",
+    off: "FDM: desactivado",
+    pausedWithMinutes: "FDM: en pausa ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: haz clic para activar o desactivar las fechas autom\xE1ticas"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: se detectaron y corrigieron fechas en orden incorrecto. Usa "Buscar fechas en orden incorrecto" en los ajustes para revisarlas.',
@@ -7753,17 +7807,19 @@ var STRINGS_ES = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Todas las fechas ya est\xE1n completas y la nota no ha cambiado desde la \xFAltima actualizaci\xF3n.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "No se pudieron actualizar las fechas: {reason}",
     failedToUpdate: "No se pudieron actualizar las fechas.",
-    autoUpdateEnabled: "Actualizaci\xF3n autom\xE1tica activada",
-    autoUpdateDisabled: "Actualizaci\xF3n autom\xE1tica desactivada",
-    autoUpdatePausedForMinutes: "Actualizaci\xF3n autom\xE1tica en pausa durante {minutes} minutos. Se reanudar\xE1 autom\xE1ticamente.",
-    autoUpdateResumed: "Actualizaci\xF3n autom\xE1tica reanudada.",
+    automaticDatesOn: "Fechas autom\xE1ticas activadas.",
+    automaticDatesOff: "Fechas autom\xE1ticas desactivadas. Las fechas ahora solo cambian mediante la paleta de comandos y las herramientas masivas.",
+    automaticDatesPausedForMinutes: "Fechas autom\xE1ticas pausadas durante {minutes} minutos. Se reanudar\xE1n autom\xE1ticamente.",
+    automaticDatesResumed: "Frontmatter Date Manager: fechas autom\xE1ticas reanudadas.",
+    nothingToPause: "Las fechas autom\xE1ticas est\xE1n desactivadas, as\xED que no hay nada que pausar.",
+    automaticDatesOffSkipped: "Las fechas autom\xE1ticas est\xE1n desactivadas, as\xED que esta nota no se actualiz\xF3.",
     malformedFrontmatter: "Frontmatter Date Manager fall\xF3\nPropiedades con formato incorrecto en este archivo: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -7794,9 +7850,14 @@ var STRINGS_ES = {
     },
     dates: {
       enableNoneHint: "Activa al menos una fecha arriba para configurar el plugin.",
+      automatic: {
+        name: "Fechas autom\xE1ticas",
+        desc: 'Deja que el plugin mantenga actualizadas las fechas de abajo por s\xED solo: la fecha de creaci\xF3n se a\xF1ade en la primera edici\xF3n de una nota, la fecha de \xFAltima edici\xF3n en cada edici\xF3n, y la fecha de \xFAltima apertura al abrir una nota. Cuando est\xE1 desactivado, las fechas solo cambian mediante el comando "Actualizar fechas del archivo actual" y las herramientas masivas.',
+        offHint: 'Las fechas autom\xE1ticas est\xE1n desactivadas, as\xED que las fechas de arriba no se a\xF1aden ni se actualizan por s\xED solas. Activa "Fechas autom\xE1ticas" arriba, o usa el comando "Actualizar fechas del archivo actual" o las herramientas masivas.'
+      },
       created: {
         enableName: "Registrar la fecha de creaci\xF3n",
-        enableDesc: "A\xF1ade una fecha de creaci\xF3n a las notas que a\xFAn no la tienen.",
+        enableDesc: "A\xF1ade una fecha de creaci\xF3n a las notas que a\xFAn no la tienen. Se a\xF1ade en la primera edici\xF3n de la nota.",
         propertyName: "Propiedad de creaci\xF3n",
         propertyDesc: "Nombre de la propiedad donde se guarda la fecha de creaci\xF3n.",
         propertyPlaceholder: "Created"
@@ -7847,9 +7908,12 @@ var STRINGS_ES = {
     },
     behavior: {
       heading: "Comportamiento",
-      autoUpdate: {
-        name: "Actualizaci\xF3n autom\xE1tica",
-        desc: "Actualiza autom\xE1ticamente las fechas cuando editas una nota. Tambi\xE9n est\xE1 disponible desde la paleta de comandos."
+      statusBarMode: {
+        name: "Indicador de la barra de estado",
+        desc: "Cu\xE1ndo mostrar en la barra de estado si las fechas autom\xE1ticas est\xE1n activadas. Haz clic en el indicador para activarlas o desactivarlas. La barra de estado no est\xE1 disponible en dispositivos m\xF3viles.",
+        optionAlways: "Siempre",
+        optionWhenInactive: "Solo cuando est\xE9 desactivado o en pausa",
+        optionNever: "Nunca"
       },
       minSeconds: {
         name: "Segundos m\xEDnimos entre actualizaciones",
@@ -8031,8 +8095,8 @@ var STRINGS_ES = {
       overrideDesc: "Rellena solo las fechas que faltan o sobrescribe las existentes.",
       overrideOptionFillMissing: "Solo rellenar las que faltan (seguro)",
       overrideOptionOverwriteAll: "Sobrescribir todas (reemplaza las existentes)",
-      autoUpdateNoteTitle: "Nota sobre la actualizaci\xF3n autom\xE1tica:",
-      autoUpdateNoteBody: "Si la actualizaci\xF3n autom\xE1tica ha estado activa, las propias fechas del archivo en el disco pueden reflejar ya las ediciones del propio plugin, no las fechas originales. Para mejores resultados, usa esta funci\xF3n antes de activar la actualizaci\xF3n autom\xE1tica o justo despu\xE9s de instalar el plugin.",
+      autoUpdateNoteTitle: "Nota sobre las fechas autom\xE1ticas:",
+      autoUpdateNoteBody: "Si las fechas autom\xE1ticas han estado activadas, las propias fechas del archivo en el disco pueden reflejar ya las ediciones del propio plugin, no las fechas originales. Para mejores resultados, usa esta funci\xF3n antes de activar las fechas autom\xE1ticas o justo despu\xE9s de instalar el plugin.",
       warningTitleCreatedUnreliable: "La fecha de creaci\xF3n del archivo no es fiable en algunas plataformas",
       warningTitlePlatformNote: "Nota sobre la plataforma",
       platformMacWin: "macOS / Windows",
@@ -8175,12 +8239,14 @@ var STRINGS_FA = {
   },
   commands: {
     updateCurrentFile: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u062F\u0631 \u067E\u0631\u0648\u0646\u062F\u0647 \u0641\u0639\u0644\u06CC",
-    toggleAutoUpdate: "\u0631\u0648\u0634\u0646/\u062E\u0627\u0645\u0648\u0634 \u06A9\u0631\u062F\u0646 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631",
-    pauseAutoUpdate: "\u0645\u06A9\u062B \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647 \u0645\u062F\u062A 5 \u062F\u0642\u06CC\u0642\u0647"
+    toggleAutomaticDates: "\u0631\u0648\u0634\u0646 \u06CC\u0627 \u062E\u0627\u0645\u0648\u0634 \u06A9\u0631\u062F\u0646 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631",
+    pauseAutomaticDates: "\u0645\u06A9\u062B \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647 \u0645\u062F\u062A 5 \u062F\u0642\u06CC\u0642\u0647"
   },
   statusBar: {
-    paused: "\u0645\u062A\u0648\u0642\u0641\u200C\u0634\u062F\u0647",
-    pausedWithMinutes: "\u0645\u062A\u0648\u0642\u0641\u200C\u0634\u062F\u0647 ({remaining} \u062F\u0642\u06CC\u0642\u0647)"
+    on: "FDM: \u0631\u0648\u0634\u0646",
+    off: "FDM: \u062E\u0627\u0645\u0648\u0634",
+    pausedWithMinutes: "FDM: \u0645\u062A\u0648\u0642\u0641\u200C\u0634\u062F\u0647 ({remaining} \u062F\u0642\u06CC\u0642\u0647)",
+    tooltip: "Frontmatter Date Manager: \u0628\u0631\u0627\u06CC \u0631\u0648\u0634\u0646 \u06CC\u0627 \u062E\u0627\u0645\u0648\u0634 \u06A9\u0631\u062F\u0646 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u06A9\u0644\u06CC\u06A9 \u06A9\u0646\u06CC\u062F"
   },
   notices: {
     inversionDetectedAndFixed: "Frontmatter Date Manager: \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0646\u0627\u0645\u0631\u062A\u0628 \u0634\u0646\u0627\u0633\u0627\u06CC\u06CC \u0648 \u0627\u0635\u0644\u0627\u062D \u0634\u062F\u0646\u062F. \u0628\u0631\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC \u0627\u0632 \xAB\u06CC\u0627\u0641\u062A\u0646 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0646\u0627\u0645\u0631\u062A\u0628\xBB \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u06A9\u0646\u06CC\u062F.",
@@ -8191,17 +8257,19 @@ var STRINGS_FA = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u0647\u0645\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0627\u0632 \u067E\u06CC\u0634 \u067E\u0631 \u0634\u062F\u0647\u200C\u0627\u0646\u062F \u0648 \u0645\u062D\u062A\u0648\u0627\u06CC \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u0627\u0632 \u0622\u062E\u0631\u06CC\u0646 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u063A\u06CC\u06CC\u0631 \u0646\u06A9\u0631\u062F\u0647 \u0627\u0633\u062A.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062F: {reason}",
     failedToUpdate: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062F.",
-    autoUpdateEnabled: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0641\u0639\u0627\u0644 \u0634\u062F",
-    autoUpdateDisabled: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u063A\u06CC\u0631\u0641\u0639\u0627\u0644 \u0634\u062F",
-    autoUpdatePausedForMinutes: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647 \u0645\u062F\u062A {minutes} \u062F\u0642\u06CC\u0642\u0647 \u0645\u062A\u0648\u0642\u0641 \u0634\u062F. \u0628\u0647\u200C\u0637\u0648\u0631 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u0632 \u0633\u0631 \u06AF\u0631\u0641\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.",
-    autoUpdateResumed: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u0632 \u0633\u0631 \u06AF\u0631\u0641\u062A\u0647 \u0634\u062F.",
+    automaticDatesOn: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0631\u0648\u0634\u0646 \u0634\u062F\u0646\u062F.",
+    automaticDatesOff: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u062E\u0627\u0645\u0648\u0634 \u0634\u062F\u0646\u062F. \u0627\u06A9\u0646\u0648\u0646 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0641\u0642\u0637 \u0627\u0632 \u0637\u0631\u06CC\u0642 \u067E\u0627\u0644\u062A \u0641\u0631\u0645\u0627\u0646 \u0648 \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06CC \u06AF\u0631\u0648\u0647\u06CC \u062A\u063A\u06CC\u06CC\u0631 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F.",
+    automaticDatesPausedForMinutes: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647 \u0645\u062F\u062A {minutes} \u062F\u0642\u06CC\u0642\u0647 \u0645\u062A\u0648\u0642\u0641 \u0634\u062F\u0646\u062F. \u062E\u0648\u062F\u0634\u0627\u0646 \u0627\u0632 \u0633\u0631 \u06AF\u0631\u0641\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F.",
+    automaticDatesResumed: "Frontmatter Date Manager: \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u0632 \u0633\u0631 \u06AF\u0631\u0641\u062A\u0647 \u0634\u062F\u0646\u062F.",
+    nothingToPause: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u062E\u0627\u0645\u0648\u0634 \u0647\u0633\u062A\u0646\u062F\u060C \u067E\u0633 \u0686\u06CC\u0632\u06CC \u0628\u0631\u0627\u06CC \u0645\u06A9\u062B \u0648\u062C\u0648\u062F \u0646\u062F\u0627\u0631\u062F.",
+    automaticDatesOffSkipped: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u062E\u0627\u0645\u0648\u0634 \u0647\u0633\u062A\u0646\u062F\u060C \u067E\u0633 \u0627\u06CC\u0646 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u0646\u0634\u062F.",
     malformedFrontmatter: "Frontmatter Date Manager \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062F\n\u0648\u06CC\u0698\u06AF\u06CC\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A \u062F\u0631 \u0627\u06CC\u0646 \u067E\u0631\u0648\u0646\u062F\u0647: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -8232,9 +8300,14 @@ var STRINGS_FA = {
     },
     dates: {
       enableNoneHint: "\u0628\u0631\u0627\u06CC \u0631\u0627\u0647\u200C\u0627\u0646\u062F\u0627\u0632\u06CC \u0627\u0641\u0632\u0648\u0646\u0647\u060C \u062F\u0633\u062A\u200C\u06A9\u0645 \u06CC\u06A9\u06CC \u0627\u0632 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0628\u0627\u0644\u0627 \u0631\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646\u06CC\u062F.",
+      automatic: {
+        name: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631",
+        desc: "\u0627\u062C\u0627\u0632\u0647 \u0628\u062F\u0647 \u0627\u0641\u0632\u0648\u0646\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0632\u06CC\u0631 \u0631\u0627 \u062E\u0648\u062F\u0634 \u0628\u0647\u200C\u0631\u0648\u0632 \u0646\u06AF\u0647 \u062F\u0627\u0631\u062F: \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F \u062F\u0631 \u0646\u062E\u0633\u062A\u06CC\u0646 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u0627\u0641\u0632\u0648\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F\u060C \u062A\u0627\u0631\u06CC\u062E \u0622\u062E\u0631\u06CC\u0646 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u062F\u0631 \u0647\u0631 \u0648\u06CC\u0631\u0627\u06CC\u0634\u060C \u0648 \u062A\u0627\u0631\u06CC\u062E \u0622\u062E\u0631\u06CC\u0646 \u0628\u0627\u0632\u06A9\u0631\u062F\u0646 \u0647\u0646\u06AF\u0627\u0645 \u0628\u0627\u0632\u06A9\u0631\u062F\u0646 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A. \u0648\u0642\u062A\u06CC \u062E\u0627\u0645\u0648\u0634 \u0628\u0627\u0634\u062F\u060C \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0641\u0642\u0637 \u0627\u0632 \u0637\u0631\u06CC\u0642 \u0641\u0631\u0645\u0627\u0646 \xAB\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u062F\u0631 \u067E\u0631\u0648\u0646\u062F\u0647 \u0641\u0639\u0644\u06CC\xBB \u0648 \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06CC \u06AF\u0631\u0648\u0647\u06CC \u062A\u063A\u06CC\u06CC\u0631 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F.",
+        offHint: "\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u062E\u0627\u0645\u0648\u0634 \u0647\u0633\u062A\u0646\u062F\u060C \u067E\u0633 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0628\u0627\u0644\u0627 \u062E\u0648\u062F\u0634\u0627\u0646 \u0627\u0641\u0632\u0648\u062F\u0647 \u06CC\u0627 \u0628\u0647\u200C\u0631\u0648\u0632 \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F. \xAB\u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631\xBB \u0631\u0627 \u062F\u0631 \u0628\u0627\u0644\u0627 \u0631\u0648\u0634\u0646 \u06A9\u0646\u06CC\u062F\u060C \u06CC\u0627 \u0627\u0632 \u0641\u0631\u0645\u0627\u0646 \xAB\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u062F\u0631 \u067E\u0631\u0648\u0646\u062F\u0647 \u0641\u0639\u0644\u06CC\xBB \u06CC\u0627 \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06CC \u06AF\u0631\u0648\u0647\u06CC \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u06A9\u0646\u06CC\u062F."
+      },
       created: {
         enableName: "\u0631\u062F\u06CC\u0627\u0628\u06CC \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F",
-        enableDesc: "\u0627\u0641\u0632\u0648\u062F\u0646 \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F \u0628\u0647 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0647\u0646\u0648\u0632 \u0622\u0646 \u0631\u0627 \u0646\u062F\u0627\u0631\u0646\u062F.",
+        enableDesc: "\u0627\u0641\u0632\u0648\u062F\u0646 \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F \u0628\u0647 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0647\u0646\u0648\u0632 \u0622\u0646 \u0631\u0627 \u0646\u062F\u0627\u0631\u0646\u062F. \u062F\u0631 \u0646\u062E\u0633\u062A\u06CC\u0646 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u0627\u0641\u0632\u0648\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.",
         propertyName: "\u0648\u06CC\u0698\u06AF\u06CC \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F",
         propertyDesc: "\u0646\u0627\u0645 \u0648\u06CC\u0698\u06AF\u06CC\u200C\u0627\u06CC \u06A9\u0647 \u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F \u062F\u0631 \u0622\u0646 \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.",
         propertyPlaceholder: "Created"
@@ -8285,9 +8358,12 @@ var STRINGS_FA = {
     },
     behavior: {
       heading: "\u0631\u0641\u062A\u0627\u0631",
-      autoUpdate: {
-        name: "\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631",
-        desc: "\u0647\u0646\u06AF\u0627\u0645 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u060C \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627 \u0631\u0627 \u0628\u0647\u200C\u0637\u0648\u0631 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647\u200C\u0631\u0648\u0632 \u06A9\u0646. \u0627\u0632 \u067E\u0627\u0644\u062A \u0641\u0631\u0645\u0627\u0646 \u0646\u06CC\u0632 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0627\u0633\u062A."
+      statusBarMode: {
+        name: "\u0646\u0634\u0627\u0646\u06AF\u0631 \u0646\u0648\u0627\u0631 \u0648\u0636\u0639\u06CC\u062A",
+        desc: "\u0686\u0647 \u0632\u0645\u0627\u0646\u06CC \u062F\u0631 \u0646\u0648\u0627\u0631 \u0648\u0636\u0639\u06CC\u062A \u0646\u0634\u0627\u0646 \u062F\u0627\u062F\u0647 \u0634\u0648\u062F \u06A9\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0631\u0648\u0634\u0646 \u0647\u0633\u062A\u0646\u062F \u06CC\u0627 \u0646\u0647. \u0628\u0631\u0627\u06CC \u0631\u0648\u0634\u0646 \u06CC\u0627 \u062E\u0627\u0645\u0648\u0634 \u06A9\u0631\u062F\u0646 \u0622\u0646\u200C\u0647\u0627 \u0631\u0648\u06CC \u0646\u0634\u0627\u0646\u06AF\u0631 \u06A9\u0644\u06CC\u06A9 \u06A9\u0646\u06CC\u062F. \u0646\u0648\u0627\u0631 \u0648\u0636\u0639\u06CC\u062A \u062F\u0631 \u0645\u0648\u0628\u0627\u06CC\u0644 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0646\u06CC\u0633\u062A.",
+        optionAlways: "\u0647\u0645\u06CC\u0634\u0647",
+        optionWhenInactive: "\u0641\u0642\u0637 \u0648\u0642\u062A\u06CC \u062E\u0627\u0645\u0648\u0634 \u06CC\u0627 \u0645\u062A\u0648\u0642\u0641 \u0627\u0633\u062A",
+        optionNever: "\u0647\u0631\u06AF\u0632"
       },
       minSeconds: {
         name: "\u062D\u062F\u0627\u0642\u0644 \u062B\u0627\u0646\u06CC\u0647 \u0628\u06CC\u0646 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC\u200C\u0647\u0627",
@@ -8469,8 +8545,8 @@ var STRINGS_FA = {
       overrideDesc: "\u0641\u0642\u0637 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0645\u0648\u062C\u0648\u062F\u0646\u0628\u0648\u062F\u0647 \u0631\u0627 \u067E\u0631 \u06A9\u0646\u060C \u06CC\u0627 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0645\u0648\u062C\u0648\u062F \u0631\u0627 \u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u06A9\u0646.",
       overrideOptionFillMissing: "\u0641\u0642\u0637 \u0645\u0648\u0627\u0631\u062F \u0645\u0648\u062C\u0648\u062F\u0646\u0628\u0648\u062F\u0647 (\u0627\u06CC\u0645\u0646)",
       overrideOptionOverwriteAll: "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0647\u0645\u0647 (\u0645\u0648\u062C\u0648\u062F\u0647\u0627 \u0631\u0627 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0645\u06CC\u200C\u06A9\u0646\u062F)",
-      autoUpdateNoteTitle: "\u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u06CC \u062F\u0631\u0628\u0627\u0631\u0647 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631:",
-      autoUpdateNoteBody: "\u0627\u06AF\u0631 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0641\u0639\u0627\u0644 \u0628\u0648\u062F\u0647 \u0628\u0627\u0634\u062F\u060C \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F \u067E\u0631\u0648\u0646\u062F\u0647 \u0631\u0648\u06CC \u062F\u06CC\u0633\u06A9 \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0627\u0632 \u067E\u06CC\u0634 \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u062E\u0648\u062F \u0627\u0641\u0632\u0648\u0646\u0647 \u0631\u0627 \u0628\u0627\u0632\u062A\u0627\u0628 \u062F\u0647\u0646\u062F\u060C \u0646\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0627\u0635\u0644\u06CC \u0631\u0627. \u0628\u0631\u0627\u06CC \u0628\u0647\u062A\u0631\u06CC\u0646 \u0646\u062A\u06CC\u062C\u0647\u060C \u0627\u0632 \u0627\u06CC\u0646 \u0648\u06CC\u0698\u06AF\u06CC \u067E\u06CC\u0634 \u0627\u0632 \u0641\u0639\u0627\u0644\u200C\u06A9\u0631\u062F\u0646 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u06CC\u0627 \u062F\u0631\u0633\u062A \u067E\u0633 \u0627\u0632 \u0646\u0635\u0628 \u0627\u0641\u0632\u0648\u0646\u0647 \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u06A9\u0646\u06CC\u062F.",
+      autoUpdateNoteTitle: "\u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u06CC \u062F\u0631\u0628\u0627\u0631\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631:",
+      autoUpdateNoteBody: "\u0627\u06AF\u0631 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u0631\u0648\u0634\u0646 \u0628\u0648\u062F\u0647 \u0628\u0627\u0634\u0646\u062F\u060C \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F \u067E\u0631\u0648\u0646\u062F\u0647 \u0631\u0648\u06CC \u062F\u06CC\u0633\u06A9 \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0627\u0632 \u067E\u06CC\u0634 \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u062E\u0648\u062F \u0627\u0641\u0632\u0648\u0646\u0647 \u0631\u0627 \u0628\u0627\u0632\u062A\u0627\u0628 \u062F\u0647\u0646\u062F\u060C \u0646\u0647 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u0627\u0635\u0644\u06CC \u0631\u0627. \u0628\u0631\u0627\u06CC \u0628\u0647\u062A\u0631\u06CC\u0646 \u0646\u062A\u06CC\u062C\u0647\u060C \u0627\u0632 \u0627\u06CC\u0646 \u0648\u06CC\u0698\u06AF\u06CC \u067E\u06CC\u0634 \u0627\u0632 \u0631\u0648\u0634\u0646\u200C\u06A9\u0631\u062F\u0646 \u062A\u0627\u0631\u06CC\u062E\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u06A9\u0627\u0631 \u06CC\u0627 \u062F\u0631\u0633\u062A \u067E\u0633 \u0627\u0632 \u0646\u0635\u0628 \u0627\u0641\u0632\u0648\u0646\u0647 \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u06A9\u0646\u06CC\u062F.",
       warningTitleCreatedUnreliable: "\u062A\u0627\u0631\u06CC\u062E \u0627\u06CC\u062C\u0627\u062F \u067E\u0631\u0648\u0646\u062F\u0647 \u062F\u0631 \u0628\u0631\u062E\u06CC \u0633\u06A9\u0648\u0647\u0627 \u0642\u0627\u0628\u0644 \u0627\u0639\u062A\u0645\u0627\u062F \u0646\u06CC\u0633\u062A",
       warningTitlePlatformNote: "\u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u062F\u0631\u0628\u0627\u0631\u0647 \u0633\u06A9\u0648",
       platformMacWin: "macOS / Windows",
@@ -8613,12 +8689,14 @@ var STRINGS_FR = {
   },
   commands: {
     updateCurrentFile: "Mettre \xE0 jour les dates du fichier actuel",
-    toggleAutoUpdate: "Activer/d\xE9sactiver la mise \xE0 jour automatique",
-    pauseAutoUpdate: "Suspendre la mise \xE0 jour automatique pendant 5 minutes"
+    toggleAutomaticDates: "Activer ou d\xE9sactiver les dates automatiques",
+    pauseAutomaticDates: "Suspendre les dates automatiques pendant 5 minutes"
   },
   statusBar: {
-    paused: "En pause",
-    pausedWithMinutes: "En pause ({remaining}min)"
+    on: "FDM : activ\xE9",
+    off: "FDM : d\xE9sactiv\xE9",
+    pausedWithMinutes: "FDM : en pause ({remaining}min)",
+    tooltip: "Frontmatter Date Manager : cliquez pour activer ou d\xE9sactiver les dates automatiques"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager : des dates dans le d\xE9sordre ont \xE9t\xE9 d\xE9tect\xE9es et corrig\xE9es. Utilisez "Trouver les dates dans le d\xE9sordre" dans les param\xE8tres pour v\xE9rifier.',
@@ -8629,17 +8707,19 @@ var STRINGS_FR = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Toutes les dates sont d\xE9j\xE0 renseign\xE9es, et la note n\u2019a pas chang\xE9 depuis la derni\xE8re mise \xE0 jour.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\xC9chec de la mise \xE0 jour des dates : {reason}",
     failedToUpdate: "\xC9chec de la mise \xE0 jour des dates.",
-    autoUpdateEnabled: "Mise \xE0 jour automatique activ\xE9e",
-    autoUpdateDisabled: "Mise \xE0 jour automatique d\xE9sactiv\xE9e",
-    autoUpdatePausedForMinutes: "Mise \xE0 jour automatique suspendue pendant {minutes} minutes. Elle reprendra automatiquement.",
-    autoUpdateResumed: "Mise \xE0 jour automatique reprise.",
+    automaticDatesOn: "Dates automatiques activ\xE9es.",
+    automaticDatesOff: "Dates automatiques d\xE9sactiv\xE9es. Les dates ne changent d\xE9sormais que via la palette de commandes et les outils group\xE9s.",
+    automaticDatesPausedForMinutes: "Dates automatiques suspendues pendant {minutes} minutes. Elles reprendront automatiquement.",
+    automaticDatesResumed: "Frontmatter Date Manager : dates automatiques reprises.",
+    nothingToPause: "Les dates automatiques sont d\xE9sactiv\xE9es, il n\u2019y a donc rien \xE0 suspendre.",
+    automaticDatesOffSkipped: "Les dates automatiques sont d\xE9sactiv\xE9es, cette note n\u2019a donc pas \xE9t\xE9 mise \xE0 jour.",
     malformedFrontmatter: "\xC9chec de Frontmatter Date Manager\nPropri\xE9t\xE9s mal form\xE9es dans ce fichier : {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -8670,9 +8750,14 @@ var STRINGS_FR = {
     },
     dates: {
       enableNoneHint: "Activez au moins une date ci-dessus pour configurer le module.",
+      automatic: {
+        name: "Dates automatiques",
+        desc: 'Laissez le module maintenir automatiquement les dates ci-dessous \xE0 jour : la date de cr\xE9ation est ajout\xE9e lors de la premi\xE8re modification d\u2019une note, la date de derni\xE8re modification \xE0 chaque modification, et la date de derni\xE8re ouverture lorsque vous ouvrez une note. Lorsque d\xE9sactiv\xE9, les dates ne changent que via la commande "Mettre \xE0 jour les dates du fichier actuel" et les outils group\xE9s.',
+        offHint: 'Les dates automatiques sont d\xE9sactiv\xE9es, les dates ci-dessus ne sont donc pas ajout\xE9es ni mises \xE0 jour automatiquement. Activez "Dates automatiques" ci-dessus, ou utilisez la commande "Mettre \xE0 jour les dates du fichier actuel" ou les outils group\xE9s.'
+      },
       created: {
         enableName: "Suivre la date de cr\xE9ation",
-        enableDesc: "Ajouter une date de cr\xE9ation aux notes qui n\u2019en ont pas encore.",
+        enableDesc: "Ajouter une date de cr\xE9ation aux notes qui n\u2019en ont pas encore. Elle est ajout\xE9e lors de la premi\xE8re modification de la note.",
         propertyName: "Propri\xE9t\xE9 de cr\xE9ation",
         propertyDesc: "Nom de la propri\xE9t\xE9 o\xF9 la date de cr\xE9ation est enregistr\xE9e.",
         propertyPlaceholder: "Created"
@@ -8723,9 +8808,12 @@ var STRINGS_FR = {
     },
     behavior: {
       heading: "Comportement",
-      autoUpdate: {
-        name: "Mise \xE0 jour automatique",
-        desc: "Mettre \xE0 jour automatiquement les dates quand vous modifiez une note. \xC9galement disponible depuis la palette de commandes."
+      statusBarMode: {
+        name: "Indicateur de la barre d\u2019\xE9tat",
+        desc: "Quand afficher dans la barre d\u2019\xE9tat si les dates automatiques sont activ\xE9es. Cliquez sur l\u2019indicateur pour les activer ou les d\xE9sactiver. La barre d\u2019\xE9tat n\u2019est pas disponible sur mobile.",
+        optionAlways: "Toujours",
+        optionWhenInactive: "Seulement si d\xE9sactiv\xE9es ou en pause",
+        optionNever: "Jamais"
       },
       minSeconds: {
         name: "Secondes minimum entre les mises \xE0 jour",
@@ -8907,8 +8995,8 @@ var STRINGS_FR = {
       overrideDesc: "Remplir uniquement les dates manquantes, ou \xE9craser celles qui existent.",
       overrideOptionFillMissing: "Manquantes seulement (s\xFBr)",
       overrideOptionOverwriteAll: "Tout \xE9craser (remplace les valeurs existantes)",
-      autoUpdateNoteTitle: "Remarque sur la mise \xE0 jour automatique :",
-      autoUpdateNoteBody: "Si la mise \xE0 jour automatique a \xE9t\xE9 active, les dates du fichier sur le disque peuvent d\xE9j\xE0 refl\xE9ter les modifications du module, et non les dates d\u2019origine. Pour de meilleurs r\xE9sultats, utilisez cette fonction avant d\u2019activer la mise \xE0 jour automatique ou juste apr\xE8s l\u2019installation du module.",
+      autoUpdateNoteTitle: "Remarque sur les dates automatiques :",
+      autoUpdateNoteBody: "Si les dates automatiques ont \xE9t\xE9 activ\xE9es, les dates du fichier sur le disque peuvent d\xE9j\xE0 refl\xE9ter les modifications du module, et non les dates d\u2019origine. Pour de meilleurs r\xE9sultats, utilisez cette fonction avant d\u2019activer les dates automatiques ou juste apr\xE8s l\u2019installation du module.",
       warningTitleCreatedUnreliable: "La date de cr\xE9ation du fichier n\u2019est pas fiable sur certaines plateformes",
       warningTitlePlatformNote: "Remarque sur la plateforme",
       platformMacWin: "macOS / Windows",
@@ -9051,12 +9139,14 @@ var STRINGS_ID = {
   },
   commands: {
     updateCurrentFile: "Perbarui tanggal untuk berkas saat ini",
-    toggleAutoUpdate: "Aktifkan/nonaktifkan pembaruan otomatis",
-    pauseAutoUpdate: "Jeda pembaruan otomatis selama 5 menit"
+    toggleAutomaticDates: "Aktifkan atau nonaktifkan tanggal otomatis",
+    pauseAutomaticDates: "Jeda tanggal otomatis selama 5 menit"
   },
   statusBar: {
-    paused: "Dijeda",
-    pausedWithMinutes: "Dijeda ({remaining}m)"
+    on: "FDM: aktif",
+    off: "FDM: nonaktif",
+    pausedWithMinutes: "FDM: dijeda ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: klik untuk mengaktifkan atau menonaktifkan tanggal otomatis"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: tanggal yang tidak urut terdeteksi dan diperbaiki. Gunakan "Cari tanggal yang tidak urut" di pengaturan untuk meninjau.',
@@ -9067,17 +9157,19 @@ var STRINGS_ID = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Semua tanggal sudah terisi, dan catatan tidak berubah sejak pembaruan terakhir.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Gagal memperbarui tanggal: {reason}",
     failedToUpdate: "Gagal memperbarui tanggal.",
-    autoUpdateEnabled: "Pembaruan otomatis aktif",
-    autoUpdateDisabled: "Pembaruan otomatis nonaktif",
-    autoUpdatePausedForMinutes: "Pembaruan otomatis dijeda selama {minutes} menit. Akan dilanjutkan otomatis.",
-    autoUpdateResumed: "Pembaruan otomatis dilanjutkan.",
+    automaticDatesOn: "Tanggal otomatis diaktifkan.",
+    automaticDatesOff: "Tanggal otomatis dinonaktifkan. Tanggal kini hanya berubah melalui palet perintah dan alat massal.",
+    automaticDatesPausedForMinutes: "Tanggal otomatis dijeda selama {minutes} menit. Akan dilanjutkan secara otomatis.",
+    automaticDatesResumed: "Frontmatter Date Manager: tanggal otomatis dilanjutkan.",
+    nothingToPause: "Tanggal otomatis nonaktif, jadi tidak ada yang perlu dijeda.",
+    automaticDatesOffSkipped: "Tanggal otomatis nonaktif, jadi catatan ini tidak diperbarui.",
     malformedFrontmatter: "Frontmatter Date Manager gagal\nProperti rusak pada berkas ini: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -9108,9 +9200,14 @@ var STRINGS_ID = {
     },
     dates: {
       enableNoneHint: "Aktifkan setidaknya satu tanggal di atas untuk menyiapkan plugin.",
+      automatic: {
+        name: "Tanggal otomatis",
+        desc: 'Biarkan plugin menjaga tanggal di bawah tetap terkini secara otomatis: tanggal pembuatan ditambahkan saat pengeditan pertama catatan, tanggal terakhir diedit pada setiap suntingan, dan tanggal terakhir dibuka saat Anda membuka catatan. Saat nonaktif, tanggal hanya berubah melalui perintah "Perbarui tanggal untuk berkas saat ini" dan alat massal.',
+        offHint: 'Tanggal otomatis nonaktif, jadi tanggal di atas tidak ditambahkan atau diperbarui secara otomatis. Aktifkan "Tanggal otomatis" di atas, atau gunakan perintah "Perbarui tanggal untuk berkas saat ini" atau alat massal.'
+      },
       created: {
         enableName: "Lacak tanggal pembuatan",
-        enableDesc: "Tambahkan tanggal pembuatan ke catatan yang belum memilikinya.",
+        enableDesc: "Tambahkan tanggal pembuatan ke catatan yang belum memilikinya. Ditambahkan saat pengeditan pertama catatan.",
         propertyName: "Properti dibuat",
         propertyDesc: "Nama properti tempat tanggal pembuatan disimpan.",
         propertyPlaceholder: "Created"
@@ -9161,9 +9258,12 @@ var STRINGS_ID = {
     },
     behavior: {
       heading: "Perilaku",
-      autoUpdate: {
-        name: "Pembaruan otomatis",
-        desc: "Perbarui tanggal secara otomatis saat Anda mengedit catatan. Juga tersedia dari palet perintah."
+      statusBarMode: {
+        name: "Indikator bilah status",
+        desc: "Kapan menampilkan di bilah status apakah tanggal otomatis aktif. Klik indikator untuk mengaktifkan atau menonaktifkannya. Bilah status tidak tersedia di perangkat seluler.",
+        optionAlways: "Selalu",
+        optionWhenInactive: "Hanya saat nonaktif atau dijeda",
+        optionNever: "Tidak pernah"
       },
       minSeconds: {
         name: "Detik minimum antar pembaruan",
@@ -9345,8 +9445,8 @@ var STRINGS_ID = {
       overrideDesc: "Isi hanya tanggal yang hilang, atau timpa yang sudah ada.",
       overrideOptionFillMissing: "Hanya isi yang hilang (aman)",
       overrideOptionOverwriteAll: "Timpa semua (mengganti yang ada)",
-      autoUpdateNoteTitle: "Catatan tentang pembaruan otomatis:",
-      autoUpdateNoteBody: "Jika pembaruan otomatis telah aktif, tanggal milik berkas di disk mungkin sudah mencerminkan suntingan plugin sendiri, bukan tanggal asli. Untuk hasil terbaik, gunakan fitur ini sebelum mengaktifkan pembaruan otomatis atau segera setelah memasang plugin.",
+      autoUpdateNoteTitle: "Catatan tentang tanggal otomatis:",
+      autoUpdateNoteBody: "Jika tanggal otomatis telah aktif, tanggal milik berkas di disk mungkin sudah mencerminkan suntingan plugin sendiri, bukan tanggal asli. Untuk hasil terbaik, gunakan fitur ini sebelum mengaktifkan tanggal otomatis atau segera setelah memasang plugin.",
       warningTitleCreatedUnreliable: "Tanggal pembuatan berkas tidak andal pada beberapa platform",
       warningTitlePlatformNote: "Catatan platform",
       platformMacWin: "macOS / Windows",
@@ -9489,12 +9589,14 @@ var STRINGS_IT = {
   },
   commands: {
     updateCurrentFile: "Aggiorna le date del file corrente",
-    toggleAutoUpdate: "Attiva/disattiva aggiornamento automatico",
-    pauseAutoUpdate: "Sospendi aggiornamento automatico per 5 minuti"
+    toggleAutomaticDates: "Attiva o disattiva le date automatiche",
+    pauseAutomaticDates: "Sospendi le date automatiche per 5 minuti"
   },
   statusBar: {
-    paused: "In pausa",
-    pausedWithMinutes: "In pausa ({remaining}m)"
+    on: "FDM: attivato",
+    off: "FDM: disattivato",
+    pausedWithMinutes: "FDM: in pausa ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: fai clic per attivare o disattivare le date automatiche"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: sono state rilevate e corrette date in ordine errato. Usa "Trova date in ordine errato" nelle impostazioni per verificarle.',
@@ -9505,17 +9607,19 @@ var STRINGS_IT = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Tutte le date sono gi\xE0 compilate e la nota non \xE8 cambiata dall\u2019ultimo aggiornamento.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Impossibile aggiornare le date: {reason}",
     failedToUpdate: "Impossibile aggiornare le date.",
-    autoUpdateEnabled: "Aggiornamento automatico attivato",
-    autoUpdateDisabled: "Aggiornamento automatico disattivato",
-    autoUpdatePausedForMinutes: "Aggiornamento automatico sospeso per {minutes} minuti. Riprender\xE0 automaticamente.",
-    autoUpdateResumed: "Aggiornamento automatico ripreso.",
+    automaticDatesOn: "Date automatiche attivate.",
+    automaticDatesOff: "Date automatiche disattivate. Ora le date cambiano solo tramite la tavolozza dei comandi e gli strumenti in blocco.",
+    automaticDatesPausedForMinutes: "Date automatiche sospese per {minutes} minuti. Riprenderanno automaticamente.",
+    automaticDatesResumed: "Frontmatter Date Manager: date automatiche riprese.",
+    nothingToPause: "Le date automatiche sono disattivate, quindi non c\u2019\xE8 nulla da sospendere.",
+    automaticDatesOffSkipped: "Le date automatiche sono disattivate, quindi questa nota non \xE8 stata aggiornata.",
     malformedFrontmatter: "Frontmatter Date Manager non \xE8 riuscito\nPropriet\xE0 non valide in questo file: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -9546,9 +9650,14 @@ var STRINGS_IT = {
     },
     dates: {
       enableNoneHint: "Attiva almeno una data qui sopra per configurare il plugin.",
+      automatic: {
+        name: "Date automatiche",
+        desc: 'Lascia che il plugin mantenga aggiornate da solo le date qui sotto: la data di creazione viene aggiunta alla prima modifica di una nota, la data di ultima modifica a ogni modifica e la data di ultima apertura quando apri una nota. Quando \xE8 disattivato, le date cambiano solo tramite il comando "Aggiorna le date del file corrente" e gli strumenti in blocco.',
+        offHint: 'Le date automatiche sono disattivate, quindi le date qui sopra non vengono aggiunte o aggiornate da sole. Attiva "Date automatiche" qui sopra, oppure usa il comando "Aggiorna le date del file corrente" o gli strumenti in blocco.'
+      },
       created: {
         enableName: "Traccia la data di creazione",
-        enableDesc: "Aggiunge una data di creazione alle note che non l\u2019hanno ancora.",
+        enableDesc: "Aggiunge una data di creazione alle note che non l\u2019hanno ancora. Viene aggiunta alla prima modifica della nota.",
         propertyName: "Propriet\xE0 di creazione",
         propertyDesc: "Nome della propriet\xE0 in cui viene salvata la data di creazione.",
         propertyPlaceholder: "Created"
@@ -9599,9 +9708,12 @@ var STRINGS_IT = {
     },
     behavior: {
       heading: "Comportamento",
-      autoUpdate: {
-        name: "Aggiornamento automatico",
-        desc: "Aggiorna automaticamente le date quando modifichi una nota. Disponibile anche dalla tavolozza dei comandi."
+      statusBarMode: {
+        name: "Indicatore nella barra di stato",
+        desc: "Quando mostrare nella barra di stato se le date automatiche sono attive. Fai clic sull\u2019indicatore per attivarle o disattivarle. La barra di stato non \xE8 disponibile su dispositivi mobili.",
+        optionAlways: "Sempre",
+        optionWhenInactive: "Solo quando disattivate o in pausa",
+        optionNever: "Mai"
       },
       minSeconds: {
         name: "Secondi minimi tra gli aggiornamenti",
@@ -9783,8 +9895,8 @@ var STRINGS_IT = {
       overrideDesc: "Compila solo le date mancanti o sovrascrivi quelle esistenti.",
       overrideOptionFillMissing: "Solo quelle mancanti (sicuro)",
       overrideOptionOverwriteAll: "Sovrascrivi tutte (sostituisce quelle esistenti)",
-      autoUpdateNoteTitle: "Nota sull\u2019aggiornamento automatico:",
-      autoUpdateNoteBody: "Se l\u2019aggiornamento automatico \xE8 stato attivo, le date proprie del file sul disco potrebbero gi\xE0 riflettere le modifiche del plugin stesso, non le date originali. Per risultati ottimali, usa questa funzione prima di attivare l\u2019aggiornamento automatico o subito dopo aver installato il plugin.",
+      autoUpdateNoteTitle: "Nota sulle date automatiche:",
+      autoUpdateNoteBody: "Se le date automatiche sono state attive, le date proprie del file sul disco potrebbero gi\xE0 riflettere le modifiche del plugin stesso, non le date originali. Per risultati ottimali, usa questa funzione prima di attivare le date automatiche o subito dopo aver installato il plugin.",
       warningTitleCreatedUnreliable: "La data di creazione del file \xE8 inaffidabile su alcune piattaforme",
       warningTitlePlatformNote: "Nota sulla piattaforma",
       platformMacWin: "macOS / Windows",
@@ -9927,12 +10039,14 @@ var STRINGS_JA = {
   },
   commands: {
     updateCurrentFile: "\u73FE\u5728\u306E\u30D5\u30A1\u30A4\u30EB\u306E\u65E5\u4ED8\u3092\u66F4\u65B0",
-    toggleAutoUpdate: "\u81EA\u52D5\u66F4\u65B0\u306E\u30AA\u30F3/\u30AA\u30D5\u3092\u5207\u308A\u66FF\u3048",
-    pauseAutoUpdate: "\u81EA\u52D5\u66F4\u65B0\u30925\u5206\u9593\u505C\u6B62"
+    toggleAutomaticDates: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092\u30AA\u30F3\u307E\u305F\u306F\u30AA\u30D5\u306B\u5207\u308A\u66FF\u3048",
+    pauseAutomaticDates: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u30925\u5206\u9593\u505C\u6B62"
   },
   statusBar: {
-    paused: "\u505C\u6B62\u4E2D",
-    pausedWithMinutes: "\u505C\u6B62\u4E2D ({remaining}\u5206)"
+    on: "FDM: \u30AA\u30F3",
+    off: "FDM: \u30AA\u30D5",
+    pausedWithMinutes: "FDM: \u505C\u6B62\u4E2D ({remaining}\u5206)",
+    tooltip: "Frontmatter Date Manager: \u30AF\u30EA\u30C3\u30AF\u3057\u3066\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u306E\u30AA\u30F3\u30FB\u30AA\u30D5\u3092\u5207\u308A\u66FF\u3048"
   },
   notices: {
     inversionDetectedAndFixed: "Frontmatter Date Manager: \u9806\u5E8F\u304C\u9006\u306E\u65E5\u4ED8\u3092\u691C\u51FA\u3057\u3066\u4FEE\u6B63\u3057\u307E\u3057\u305F\u3002\u8A2D\u5B9A\u306E\u300C\u9806\u5E8F\u304C\u9006\u306E\u65E5\u4ED8\u3092\u691C\u7D22\u300D\u3067\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
@@ -9943,17 +10057,19 @@ var STRINGS_JA = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u3059\u3079\u3066\u306E\u65E5\u4ED8\u306F\u5165\u529B\u6E08\u307F\u3067\u3001\u524D\u56DE\u306E\u66F4\u65B0\u4EE5\u964D\u30CE\u30FC\u30C8\u306F\u5909\u66F4\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u65E5\u4ED8\u306E\u66F4\u65B0\u306B\u5931\u6557\u3057\u307E\u3057\u305F: {reason}",
     failedToUpdate: "\u65E5\u4ED8\u306E\u66F4\u65B0\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002",
-    autoUpdateEnabled: "\u81EA\u52D5\u66F4\u65B0\u3092\u6709\u52B9\u306B\u3057\u307E\u3057\u305F",
-    autoUpdateDisabled: "\u81EA\u52D5\u66F4\u65B0\u3092\u7121\u52B9\u306B\u3057\u307E\u3057\u305F",
-    autoUpdatePausedForMinutes: "\u81EA\u52D5\u66F4\u65B0\u3092{minutes}\u5206\u9593\u505C\u6B62\u3057\u307E\u3057\u305F\u3002\u81EA\u52D5\u7684\u306B\u518D\u958B\u3057\u307E\u3059\u3002",
-    autoUpdateResumed: "\u81EA\u52D5\u66F4\u65B0\u3092\u518D\u958B\u3057\u307E\u3057\u305F\u3002",
+    automaticDatesOn: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092\u30AA\u30F3\u306B\u3057\u307E\u3057\u305F\u3002",
+    automaticDatesOff: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092\u30AA\u30D5\u306B\u3057\u307E\u3057\u305F\u3002\u65E5\u4ED8\u306F\u30B3\u30DE\u30F3\u30C9\u30D1\u30EC\u30C3\u30C8\u3068\u4E00\u62EC\u64CD\u4F5C\u304B\u3089\u306E\u307F\u5909\u66F4\u3055\u308C\u307E\u3059\u3002",
+    automaticDatesPausedForMinutes: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092{minutes}\u5206\u9593\u505C\u6B62\u3057\u307E\u3057\u305F\u3002\u81EA\u52D5\u7684\u306B\u518D\u958B\u3057\u307E\u3059\u3002",
+    automaticDatesResumed: "Frontmatter Date Manager: \u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092\u518D\u958B\u3057\u307E\u3057\u305F\u3002",
+    nothingToPause: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u306F\u30AA\u30D5\u306B\u306A\u3063\u3066\u3044\u308B\u305F\u3081\u3001\u505C\u6B62\u3059\u308B\u3082\u306E\u306F\u3042\u308A\u307E\u305B\u3093\u3002",
+    automaticDatesOffSkipped: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u306F\u30AA\u30D5\u306B\u306A\u3063\u3066\u3044\u308B\u305F\u3081\u3001\u3053\u306E\u30CE\u30FC\u30C8\u306F\u66F4\u65B0\u3055\u308C\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
     malformedFrontmatter: "Frontmatter Date Manager: \u5931\u6557\u3057\u307E\u3057\u305F\n\u3053\u306E\u30D5\u30A1\u30A4\u30EB\u306E\u30D7\u30ED\u30D1\u30C6\u30A3\u304C\u4E0D\u6B63\u3067\u3059: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -9984,9 +10100,14 @@ var STRINGS_JA = {
     },
     dates: {
       enableNoneHint: "\u30D7\u30E9\u30B0\u30A4\u30F3\u3092\u8A2D\u5B9A\u3059\u308B\u306B\u306F\u3001\u4E0A\u306E\u65E5\u4ED8\u3092\u5C11\u306A\u304F\u3068\u30821\u3064\u6709\u52B9\u306B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+      automatic: {
+        name: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0",
+        desc: "\u30D7\u30E9\u30B0\u30A4\u30F3\u304C\u4EE5\u4E0B\u306E\u65E5\u4ED8\u3092\u81EA\u52D5\u7684\u306B\u6700\u65B0\u306E\u72B6\u614B\u306B\u4FDD\u3064\u3088\u3046\u306B\u3057\u307E\u3059: \u4F5C\u6210\u65E5\u306F\u30CE\u30FC\u30C8\u306E\u6700\u521D\u306E\u7DE8\u96C6\u6642\u306B\u8FFD\u52A0\u3055\u308C\u3001\u6700\u7D42\u7DE8\u96C6\u65E5\u306F\u7DE8\u96C6\u306E\u305F\u3073\u306B\u3001\u6700\u7D42\u95B2\u89A7\u65E5\u306F\u30CE\u30FC\u30C8\u3092\u958B\u3044\u305F\u3068\u304D\u306B\u8FFD\u52A0\u3055\u308C\u307E\u3059\u3002\u30AA\u30D5\u306E\u5834\u5408\u3001\u65E5\u4ED8\u306F\u300C\u73FE\u5728\u306E\u30D5\u30A1\u30A4\u30EB\u306E\u65E5\u4ED8\u3092\u66F4\u65B0\u300D\u30B3\u30DE\u30F3\u30C9\u3068\u4E00\u62EC\u64CD\u4F5C\u304B\u3089\u306E\u307F\u5909\u66F4\u3055\u308C\u307E\u3059\u3002",
+        offHint: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u306F\u30AA\u30D5\u306B\u306A\u3063\u3066\u3044\u308B\u305F\u3081\u3001\u4E0A\u306E\u65E5\u4ED8\u306F\u81EA\u52D5\u7684\u306B\u8FFD\u52A0\u30FB\u66F4\u65B0\u3055\u308C\u307E\u305B\u3093\u3002\u4E0A\u306E\u300C\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u300D\u3092\u30AA\u30F3\u306B\u3059\u308B\u304B\u3001\u300C\u73FE\u5728\u306E\u30D5\u30A1\u30A4\u30EB\u306E\u65E5\u4ED8\u3092\u66F4\u65B0\u300D\u30B3\u30DE\u30F3\u30C9\u307E\u305F\u306F\u4E00\u62EC\u64CD\u4F5C\u3092\u4F7F\u3063\u3066\u304F\u3060\u3055\u3044\u3002"
+      },
       created: {
         enableName: "\u4F5C\u6210\u65E5\u3092\u8FFD\u8DE1",
-        enableDesc: "\u307E\u3060\u4F5C\u6210\u65E5\u306E\u306A\u3044\u30CE\u30FC\u30C8\u306B\u4F5C\u6210\u65E5\u3092\u8FFD\u52A0\u3057\u307E\u3059\u3002",
+        enableDesc: "\u307E\u3060\u4F5C\u6210\u65E5\u306E\u306A\u3044\u30CE\u30FC\u30C8\u306B\u4F5C\u6210\u65E5\u3092\u8FFD\u52A0\u3057\u307E\u3059\u3002\u30CE\u30FC\u30C8\u306E\u6700\u521D\u306E\u7DE8\u96C6\u6642\u306B\u8FFD\u52A0\u3055\u308C\u307E\u3059\u3002",
         propertyName: "\u4F5C\u6210\u65E5\u306E\u30D7\u30ED\u30D1\u30C6\u30A3",
         propertyDesc: "\u4F5C\u6210\u65E5\u3092\u4FDD\u5B58\u3059\u308B\u30D7\u30ED\u30D1\u30C6\u30A3\u540D\u3002",
         propertyPlaceholder: "Created"
@@ -10037,9 +10158,12 @@ var STRINGS_JA = {
     },
     behavior: {
       heading: "\u52D5\u4F5C",
-      autoUpdate: {
-        name: "\u81EA\u52D5\u66F4\u65B0",
-        desc: "\u30CE\u30FC\u30C8\u3092\u7DE8\u96C6\u3057\u305F\u3068\u304D\u306B\u81EA\u52D5\u7684\u306B\u65E5\u4ED8\u3092\u66F4\u65B0\u3057\u307E\u3059\u3002\u30B3\u30DE\u30F3\u30C9\u30D1\u30EC\u30C3\u30C8\u304B\u3089\u3082\u5229\u7528\u3067\u304D\u307E\u3059\u3002"
+      statusBarMode: {
+        name: "\u30B9\u30C6\u30FC\u30BF\u30B9\u30D0\u30FC\u306E\u8868\u793A",
+        desc: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u304C\u30AA\u30F3\u304B\u3069\u3046\u304B\u3092\u30B9\u30C6\u30FC\u30BF\u30B9\u30D0\u30FC\u306B\u3044\u3064\u8868\u793A\u3059\u308B\u304B\u3002\u30A4\u30F3\u30B8\u30B1\u30FC\u30BF\u30FC\u3092\u30AF\u30EA\u30C3\u30AF\u3059\u308B\u3068\u30AA\u30F3\u30FB\u30AA\u30D5\u3092\u5207\u308A\u66FF\u3048\u3089\u308C\u307E\u3059\u3002\u30B9\u30C6\u30FC\u30BF\u30B9\u30D0\u30FC\u306F\u30E2\u30D0\u30A4\u30EB\u3067\u306F\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002",
+        optionAlways: "\u5E38\u306B",
+        optionWhenInactive: "\u30AA\u30D5\u307E\u305F\u306F\u505C\u6B62\u4E2D\u306E\u307F",
+        optionNever: "\u8868\u793A\u3057\u306A\u3044"
       },
       minSeconds: {
         name: "\u66F4\u65B0\u9593\u9694\u306E\u6700\u5C0F\u79D2\u6570",
@@ -10221,8 +10345,8 @@ var STRINGS_JA = {
       overrideDesc: "\u4E0D\u8DB3\u3057\u3066\u3044\u308B\u65E5\u4ED8\u3060\u3051\u3092\u57CB\u3081\u308B\u304B\u3001\u65E2\u5B58\u306E\u65E5\u4ED8\u3092\u4E0A\u66F8\u304D\u3057\u307E\u3059\u3002",
       overrideOptionFillMissing: "\u4E0D\u8DB3\u5206\u306E\u307F\u57CB\u3081\u308B (\u5B89\u5168)",
       overrideOptionOverwriteAll: "\u3059\u3079\u3066\u4E0A\u66F8\u304D (\u65E2\u5B58\u3092\u7F6E\u304D\u63DB\u3048)",
-      autoUpdateNoteTitle: "\u81EA\u52D5\u66F4\u65B0\u306B\u3064\u3044\u3066\u306E\u6CE8\u610F:",
-      autoUpdateNoteBody: "\u81EA\u52D5\u66F4\u65B0\u304C\u6709\u52B9\u3060\u3063\u305F\u5834\u5408\u3001\u30C7\u30A3\u30B9\u30AF\u4E0A\u306E\u30D5\u30A1\u30A4\u30EB\u81EA\u8EAB\u306E\u65E5\u4ED8\u306F\u3001\u5143\u306E\u65E5\u4ED8\u3067\u306F\u306A\u304F\u30D7\u30E9\u30B0\u30A4\u30F3\u81EA\u8EAB\u306E\u7DE8\u96C6\u3092\u65E2\u306B\u53CD\u6620\u3057\u3066\u3044\u308B\u3053\u3068\u304C\u3042\u308A\u307E\u3059\u3002\u6700\u826F\u306E\u7D50\u679C\u3092\u5F97\u308B\u306B\u306F\u3001\u81EA\u52D5\u66F4\u65B0\u3092\u6709\u52B9\u306B\u3059\u308B\u524D\u304B\u3001\u30D7\u30E9\u30B0\u30A4\u30F3\u306E\u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u76F4\u5F8C\u306B\u3053\u306E\u6A5F\u80FD\u3092\u4F7F\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
+      autoUpdateNoteTitle: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u306B\u3064\u3044\u3066\u306E\u6CE8\u610F:",
+      autoUpdateNoteBody: "\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u304C\u6709\u52B9\u3060\u3063\u305F\u5834\u5408\u3001\u30C7\u30A3\u30B9\u30AF\u4E0A\u306E\u30D5\u30A1\u30A4\u30EB\u81EA\u8EAB\u306E\u65E5\u4ED8\u306F\u3001\u5143\u306E\u65E5\u4ED8\u3067\u306F\u306A\u304F\u30D7\u30E9\u30B0\u30A4\u30F3\u81EA\u8EAB\u306E\u7DE8\u96C6\u3092\u65E2\u306B\u53CD\u6620\u3057\u3066\u3044\u308B\u3053\u3068\u304C\u3042\u308A\u307E\u3059\u3002\u6700\u826F\u306E\u7D50\u679C\u3092\u5F97\u308B\u306B\u306F\u3001\u81EA\u52D5\u65E5\u4ED8\u66F4\u65B0\u3092\u6709\u52B9\u306B\u3059\u308B\u524D\u304B\u3001\u30D7\u30E9\u30B0\u30A4\u30F3\u306E\u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u76F4\u5F8C\u306B\u3053\u306E\u6A5F\u80FD\u3092\u4F7F\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
       warningTitleCreatedUnreliable: "\u4E00\u90E8\u306E\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0\u3067\u306F\u30D5\u30A1\u30A4\u30EB\u306E\u4F5C\u6210\u65E5\u306F\u4FE1\u983C\u3067\u304D\u307E\u305B\u3093",
       warningTitlePlatformNote: "\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0\u306B\u95A2\u3059\u308B\u6CE8\u610F",
       platformMacWin: "macOS / Windows",
@@ -10365,12 +10489,14 @@ var STRINGS_KO = {
   },
   commands: {
     updateCurrentFile: "\uD604\uC7AC \uD30C\uC77C\uC758 \uB0A0\uC9DC \uC5C5\uB370\uC774\uD2B8",
-    toggleAutoUpdate: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8 \uCF1C\uAE30/\uB044\uAE30",
-    pauseAutoUpdate: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8 5\uBD84\uAC04 \uC77C\uC2DC \uC911\uC9C0"
+    toggleAutomaticDates: "\uC790\uB3D9 \uB0A0\uC9DC \uCF1C\uAE30 \uB610\uB294 \uB044\uAE30",
+    pauseAutomaticDates: "\uC790\uB3D9 \uB0A0\uC9DC 5\uBD84\uAC04 \uC77C\uC2DC \uC911\uC9C0"
   },
   statusBar: {
-    paused: "\uC77C\uC2DC \uC911\uC9C0\uB428",
-    pausedWithMinutes: "\uC77C\uC2DC \uC911\uC9C0\uB428 ({remaining}\uBD84)"
+    on: "FDM: \uCF1C\uC9D0",
+    off: "FDM: \uAEBC\uC9D0",
+    pausedWithMinutes: "FDM: \uC77C\uC2DC \uC911\uC9C0\uB428 ({remaining}\uBD84)",
+    tooltip: "Frontmatter Date Manager: \uD074\uB9AD\uD558\uC5EC \uC790\uB3D9 \uB0A0\uC9DC\uB97C \uCF1C\uAC70\uB098 \uB044\uC138\uC694"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \uC21C\uC11C\uAC00 \uC798\uBABB\uB41C \uB0A0\uC9DC\uB97C \uAC10\uC9C0\uD558\uC5EC \uC218\uC815\uD588\uC2B5\uB2C8\uB2E4. \uD655\uC778\uD558\uB824\uBA74 \uC124\uC815\uC5D0\uC11C "\uC21C\uC11C\uAC00 \uC798\uBABB\uB41C \uB0A0\uC9DC \uCC3E\uAE30"\uB97C \uC0AC\uC6A9\uD558\uC138\uC694.',
@@ -10381,17 +10507,19 @@ var STRINGS_KO = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\uBAA8\uB4E0 \uB0A0\uC9DC\uAC00 \uC774\uBBF8 \uCC44\uC6CC\uC838 \uC788\uACE0, \uB9C8\uC9C0\uB9C9 \uC5C5\uB370\uC774\uD2B8 \uC774\uD6C4 \uB178\uD2B8\uAC00 \uBCC0\uACBD\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\uB0A0\uC9DC\uB97C \uC5C5\uB370\uC774\uD2B8\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4: {reason}",
     failedToUpdate: "\uB0A0\uC9DC\uB97C \uC5C5\uB370\uC774\uD2B8\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
-    autoUpdateEnabled: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8 \uCF1C\uC9D0",
-    autoUpdateDisabled: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8 \uAEBC\uC9D0",
-    autoUpdatePausedForMinutes: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8\uAC00 {minutes}\uBD84\uAC04 \uC77C\uC2DC \uC911\uC9C0\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uC790\uB3D9\uC73C\uB85C \uB2E4\uC2DC \uC2DC\uC791\uB429\uB2C8\uB2E4.",
-    autoUpdateResumed: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8\uAC00 \uB2E4\uC2DC \uC2DC\uC791\uB418\uC5C8\uC2B5\uB2C8\uB2E4.",
+    automaticDatesOn: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uCF1C\uC84C\uC2B5\uB2C8\uB2E4.",
+    automaticDatesOff: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uAEBC\uC84C\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uB0A0\uC9DC\uB294 \uBA85\uB839\uC5B4 \uD314\uB808\uD2B8\uC640 \uC77C\uAD04 \uC791\uC5C5\uC744 \uD1B5\uD574\uC11C\uB9CC \uBCC0\uACBD\uB429\uB2C8\uB2E4.",
+    automaticDatesPausedForMinutes: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 {minutes}\uBD84\uAC04 \uC77C\uC2DC \uC911\uC9C0\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uC790\uB3D9\uC73C\uB85C \uB2E4\uC2DC \uC2DC\uC791\uB429\uB2C8\uB2E4.",
+    automaticDatesResumed: "Frontmatter Date Manager: \uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uB2E4\uC2DC \uC2DC\uC791\uB418\uC5C8\uC2B5\uB2C8\uB2E4.",
+    nothingToPause: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC77C\uC2DC \uC911\uC9C0\uD560 \uAC83\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    automaticDatesOffSkipped: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC774 \uB178\uD2B8\uB294 \uC5C5\uB370\uC774\uD2B8\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.",
     malformedFrontmatter: "Frontmatter Date Manager \uC2E4\uD328\n\uC774 \uD30C\uC77C\uC758 \uC18D\uC131 \uD615\uC2DD\uC774 \uC798\uBABB\uB418\uC5C8\uC2B5\uB2C8\uB2E4: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -10422,9 +10550,14 @@ var STRINGS_KO = {
     },
     dates: {
       enableNoneHint: "\uD50C\uB7EC\uADF8\uC778\uC744 \uC124\uC815\uD558\uB824\uBA74 \uC704\uC5D0\uC11C \uB0A0\uC9DC\uB97C \uD558\uB098 \uC774\uC0C1 \uCF1C\uC138\uC694.",
+      automatic: {
+        name: "\uC790\uB3D9 \uB0A0\uC9DC",
+        desc: '\uD50C\uB7EC\uADF8\uC778\uC774 \uC544\uB798 \uB0A0\uC9DC\uB97C \uC2A4\uC2A4\uB85C \uCD5C\uC2E0 \uC0C1\uD0DC\uB85C \uC720\uC9C0\uD558\uB3C4\uB85D \uD569\uB2C8\uB2E4: \uC0DD\uC131 \uB0A0\uC9DC\uB294 \uB178\uD2B8\uB97C \uCC98\uC74C \uD3B8\uC9D1\uD560 \uB54C \uCD94\uAC00\uB418\uACE0, \uCD5C\uC885 \uD3B8\uC9D1 \uB0A0\uC9DC\uB294 \uD3B8\uC9D1\uD560 \uB54C\uB9C8\uB2E4, \uCD5C\uC885 \uC5F4\uB78C \uB0A0\uC9DC\uB294 \uB178\uD2B8\uB97C \uC5F4 \uB54C \uCD94\uAC00\uB429\uB2C8\uB2E4. \uAEBC\uC838 \uC788\uC73C\uBA74 \uB0A0\uC9DC\uB294 "\uD604\uC7AC \uD30C\uC77C\uC758 \uB0A0\uC9DC \uC5C5\uB370\uC774\uD2B8" \uBA85\uB839\uACFC \uC77C\uAD04 \uC791\uC5C5\uC744 \uD1B5\uD574\uC11C\uB9CC \uBCC0\uACBD\uB429\uB2C8\uB2E4.',
+        offHint: '\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC704\uC758 \uB0A0\uC9DC\uAC00 \uC2A4\uC2A4\uB85C \uCD94\uAC00\uB418\uAC70\uB098 \uC5C5\uB370\uC774\uD2B8\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC704\uC758 "\uC790\uB3D9 \uB0A0\uC9DC"\uB97C \uCF1C\uAC70\uB098, "\uD604\uC7AC \uD30C\uC77C\uC758 \uB0A0\uC9DC \uC5C5\uB370\uC774\uD2B8" \uBA85\uB839 \uB610\uB294 \uC77C\uAD04 \uC791\uC5C5\uC744 \uC0AC\uC6A9\uD558\uC138\uC694.'
+      },
       created: {
         enableName: "\uC0DD\uC131 \uB0A0\uC9DC \uCD94\uC801",
-        enableDesc: "\uC544\uC9C1 \uC0DD\uC131 \uB0A0\uC9DC\uAC00 \uC5C6\uB294 \uB178\uD2B8\uC5D0 \uC0DD\uC131 \uB0A0\uC9DC\uB97C \uCD94\uAC00\uD569\uB2C8\uB2E4.",
+        enableDesc: "\uC544\uC9C1 \uC0DD\uC131 \uB0A0\uC9DC\uAC00 \uC5C6\uB294 \uB178\uD2B8\uC5D0 \uC0DD\uC131 \uB0A0\uC9DC\uB97C \uCD94\uAC00\uD569\uB2C8\uB2E4. \uB178\uD2B8\uB97C \uCC98\uC74C \uD3B8\uC9D1\uD560 \uB54C \uCD94\uAC00\uB429\uB2C8\uB2E4.",
         propertyName: "\uC0DD\uC131 \uB0A0\uC9DC \uC18D\uC131",
         propertyDesc: "\uC0DD\uC131 \uB0A0\uC9DC\uAC00 \uC800\uC7A5\uB418\uB294 \uC18D\uC131 \uC774\uB984.",
         propertyPlaceholder: "Created"
@@ -10475,9 +10608,12 @@ var STRINGS_KO = {
     },
     behavior: {
       heading: "\uB3D9\uC791",
-      autoUpdate: {
-        name: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8",
-        desc: "\uB178\uD2B8\uB97C \uD3B8\uC9D1\uD560 \uB54C \uB0A0\uC9DC\uB97C \uC790\uB3D9\uC73C\uB85C \uC5C5\uB370\uC774\uD2B8\uD569\uB2C8\uB2E4. \uBA85\uB839\uC5B4 \uD314\uB808\uD2B8\uC5D0\uC11C\uB3C4 \uC0AC\uC6A9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+      statusBarMode: {
+        name: "\uC0C1\uD0DC \uD45C\uC2DC\uC904 \uD45C\uC2DC\uAE30",
+        desc: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uCF1C\uC838 \uC788\uB294\uC9C0\uB97C \uC0C1\uD0DC \uD45C\uC2DC\uC904\uC5D0 \uC5B8\uC81C \uD45C\uC2DC\uD560\uC9C0 \uC124\uC815\uD569\uB2C8\uB2E4. \uD45C\uC2DC\uAE30\uB97C \uD074\uB9AD\uD558\uBA74 \uCF1C\uAC70\uB098 \uB04C \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC0C1\uD0DC \uD45C\uC2DC\uC904\uC740 \uBAA8\uBC14\uC77C\uC5D0\uC11C \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+        optionAlways: "\uD56D\uC0C1",
+        optionWhenInactive: "\uAEBC\uC838 \uC788\uAC70\uB098 \uC77C\uC2DC \uC911\uC9C0\uB41C \uACBD\uC6B0\uC5D0\uB9CC",
+        optionNever: "\uD45C\uC2DC \uC548 \uD568"
       },
       minSeconds: {
         name: "\uC5C5\uB370\uC774\uD2B8 \uC0AC\uC774 \uCD5C\uC18C \uCD08",
@@ -10659,8 +10795,8 @@ var STRINGS_KO = {
       overrideDesc: "\uC5C6\uB294 \uB0A0\uC9DC\uB9CC \uCC44\uC6B0\uAC70\uB098 \uAE30\uC874 \uB0A0\uC9DC\uB97C \uB36E\uC5B4\uC501\uB2C8\uB2E4.",
       overrideOptionFillMissing: "\uC5C6\uB294 \uAC83\uB9CC \uCC44\uC6B0\uAE30 (\uC548\uC804)",
       overrideOptionOverwriteAll: "\uC804\uBD80 \uB36E\uC5B4\uC4F0\uAE30 (\uAE30\uC874 \uAC12 \uB300\uCCB4)",
-      autoUpdateNoteTitle: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8\uC5D0 \uAD00\uD55C \uCC38\uACE0:",
-      autoUpdateNoteBody: "\uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8\uAC00 \uD65C\uC131\uD654\uB418\uC5B4 \uC788\uC5C8\uB2E4\uBA74, \uB514\uC2A4\uD06C\uC0C1\uC758 \uD30C\uC77C \uC790\uCCB4 \uB0A0\uC9DC\uAC00 \uC6D0\uB798 \uB0A0\uC9DC\uAC00 \uC544\uB2C8\uB77C \uD50C\uB7EC\uADF8\uC778 \uC790\uCCB4 \uD3B8\uC9D1\uC744 \uC774\uBBF8 \uBC18\uC601\uD558\uACE0 \uC788\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uCD5C\uC0C1\uC758 \uACB0\uACFC\uB97C \uC704\uD574, \uC790\uB3D9 \uC5C5\uB370\uC774\uD2B8\uB97C \uCF1C\uAE30 \uC804\uC774\uB098 \uD50C\uB7EC\uADF8\uC778\uC744 \uC124\uCE58\uD55C \uC9C1\uD6C4\uC5D0 \uC774 \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD558\uC138\uC694.",
+      autoUpdateNoteTitle: "\uC790\uB3D9 \uB0A0\uC9DC\uC5D0 \uAD00\uD55C \uCC38\uACE0:",
+      autoUpdateNoteBody: "\uC790\uB3D9 \uB0A0\uC9DC\uAC00 \uCF1C\uC838 \uC788\uC5C8\uB2E4\uBA74, \uB514\uC2A4\uD06C\uC0C1\uC758 \uD30C\uC77C \uC790\uCCB4 \uB0A0\uC9DC\uAC00 \uC6D0\uB798 \uB0A0\uC9DC\uAC00 \uC544\uB2C8\uB77C \uD50C\uB7EC\uADF8\uC778 \uC790\uCCB4 \uD3B8\uC9D1\uC744 \uC774\uBBF8 \uBC18\uC601\uD558\uACE0 \uC788\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uCD5C\uC0C1\uC758 \uACB0\uACFC\uB97C \uC704\uD574, \uC790\uB3D9 \uB0A0\uC9DC\uB97C \uCF1C\uAE30 \uC804\uC774\uB098 \uD50C\uB7EC\uADF8\uC778\uC744 \uC124\uCE58\uD55C \uC9C1\uD6C4\uC5D0 \uC774 \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD558\uC138\uC694.",
       warningTitleCreatedUnreliable: "\uD30C\uC77C \uC0DD\uC131 \uB0A0\uC9DC\uB294 \uC77C\uBD80 \uD50C\uB7AB\uD3FC\uC5D0\uC11C \uC2E0\uB8B0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4",
       warningTitlePlatformNote: "\uD50C\uB7AB\uD3FC \uCC38\uACE0",
       platformMacWin: "macOS / Windows",
@@ -10803,12 +10939,14 @@ var STRINGS_NL = {
   },
   commands: {
     updateCurrentFile: "Datums in huidig bestand bijwerken",
-    toggleAutoUpdate: "Automatisch bijwerken aan/uit",
-    pauseAutoUpdate: "Automatisch bijwerken 5 minuten pauzeren"
+    toggleAutomaticDates: "Automatische datums in- of uitschakelen",
+    pauseAutomaticDates: "Automatische datums 5 minuten pauzeren"
   },
   statusBar: {
-    paused: "Gepauzeerd",
-    pausedWithMinutes: "Gepauzeerd ({remaining}m)"
+    on: "FDM: aan",
+    off: "FDM: uit",
+    pausedWithMinutes: "FDM: gepauzeerd ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: klik om automatische datums in of uit te schakelen"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: datums in verkeerde volgorde zijn gevonden en hersteld. Gebruik "Datums in verkeerde volgorde zoeken" in de instellingen om te controleren.',
@@ -10819,17 +10957,19 @@ var STRINGS_NL = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Alle datums zijn al ingevuld en de notitie is niet gewijzigd sinds de laatste update.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Datums bijwerken mislukt: {reason}",
     failedToUpdate: "Datums bijwerken mislukt.",
-    autoUpdateEnabled: "Automatisch bijwerken ingeschakeld",
-    autoUpdateDisabled: "Automatisch bijwerken uitgeschakeld",
-    autoUpdatePausedForMinutes: "Automatisch bijwerken gepauzeerd voor {minutes} minuten. Wordt automatisch hervat.",
-    autoUpdateResumed: "Automatisch bijwerken hervat.",
+    automaticDatesOn: "Automatische datums ingeschakeld.",
+    automaticDatesOff: "Automatische datums uitgeschakeld. Datums veranderen nu alleen via het opdrachtenpalet en de bulkbewerkingen.",
+    automaticDatesPausedForMinutes: "Automatische datums gepauzeerd voor {minutes} minuten. Ze worden automatisch hervat.",
+    automaticDatesResumed: "Frontmatter Date Manager: automatische datums hervat.",
+    nothingToPause: "Automatische datums zijn uitgeschakeld, dus er is niets om te pauzeren.",
+    automaticDatesOffSkipped: "Automatische datums zijn uitgeschakeld, dus deze notitie is niet bijgewerkt.",
     malformedFrontmatter: "Frontmatter Date Manager: mislukt\nOnjuiste eigenschappen in dit bestand: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -10860,9 +11000,14 @@ var STRINGS_NL = {
     },
     dates: {
       enableNoneHint: "Schakel hierboven minstens \xE9\xE9n datum in om de plug-in in te stellen.",
+      automatic: {
+        name: "Automatische datums",
+        desc: 'Laat de plug-in de onderstaande datums zelf actueel houden: de aanmaakdatum wordt toegevoegd bij de eerste bewerking van een notitie, de laatst-bewerkt-datum bij elke bewerking en de laatst-geopend-datum wanneer u een notitie opent. Als dit is uitgeschakeld, veranderen datums alleen via de opdracht "Datums in huidig bestand bijwerken" en de bulkbewerkingen.',
+        offHint: 'Automatische datums zijn uitgeschakeld, dus de datums hierboven worden niet vanzelf toegevoegd of bijgewerkt. Schakel "Automatische datums" hierboven in, of gebruik de opdracht "Datums in huidig bestand bijwerken" of de bulkbewerkingen.'
+      },
       created: {
         enableName: "Aanmaakdatum bijhouden",
-        enableDesc: "Voeg een aanmaakdatum toe aan notities die er nog geen hebben.",
+        enableDesc: "Voeg een aanmaakdatum toe aan notities die er nog geen hebben. Deze wordt toegevoegd bij de eerste bewerking van de notitie.",
         propertyName: "Eigenschap voor aanmaakdatum",
         propertyDesc: "Naam van de eigenschap waarin de aanmaakdatum wordt opgeslagen.",
         propertyPlaceholder: "Created"
@@ -10913,9 +11058,12 @@ var STRINGS_NL = {
     },
     behavior: {
       heading: "Gedrag",
-      autoUpdate: {
-        name: "Automatisch bijwerken",
-        desc: "Datums automatisch bijwerken wanneer u een notitie bewerkt. Ook beschikbaar vanuit het opdrachtenpalet."
+      statusBarMode: {
+        name: "Statusbalkindicator",
+        desc: "Wanneer in de statusbalk wordt getoond of automatische datums zijn ingeschakeld. Klik op de indicator om ze in of uit te schakelen. De statusbalk is niet beschikbaar op mobiel.",
+        optionAlways: "Altijd",
+        optionWhenInactive: "Alleen wanneer uitgeschakeld of gepauzeerd",
+        optionNever: "Nooit"
       },
       minSeconds: {
         name: "Minimaal aantal seconden tussen updates",
@@ -11097,8 +11245,8 @@ var STRINGS_NL = {
       overrideDesc: "Vul alleen de ontbrekende datums in, of overschrijf de bestaande.",
       overrideOptionFillMissing: "Alleen ontbrekende invullen (veilig)",
       overrideOptionOverwriteAll: "Alles overschrijven (vervangt bestaande)",
-      autoUpdateNoteTitle: "Opmerking over automatisch bijwerken:",
-      autoUpdateNoteBody: "Als automatisch bijwerken actief is geweest, weerspiegelen de eigen datums van het bestand op schijf mogelijk al de bewerkingen van de plug-in zelf, niet de oorspronkelijke datums. Gebruik deze functie voor het beste resultaat voordat u automatisch bijwerken inschakelt of direct na het installeren van de plug-in.",
+      autoUpdateNoteTitle: "Opmerking over automatische datums:",
+      autoUpdateNoteBody: "Als automatische datums ingeschakeld zijn geweest, weerspiegelen de eigen datums van het bestand op schijf mogelijk al de bewerkingen van de plug-in zelf, niet de oorspronkelijke datums. Gebruik deze functie voor het beste resultaat voordat u automatische datums inschakelt of direct na het installeren van de plug-in.",
       warningTitleCreatedUnreliable: "De aanmaakdatum van het bestand is onbetrouwbaar op sommige platforms",
       warningTitlePlatformNote: "Platformopmerking",
       platformMacWin: "macOS / Windows",
@@ -11241,12 +11389,14 @@ var STRINGS_PL = {
   },
   commands: {
     updateCurrentFile: "Zaktualizuj daty w bie\u017C\u0105cym pliku",
-    toggleAutoUpdate: "W\u0142\u0105cz/wy\u0142\u0105cz automatyczn\u0105 aktualizacj\u0119",
-    pauseAutoUpdate: "Wstrzymaj automatyczn\u0105 aktualizacj\u0119 na 5 minut"
+    toggleAutomaticDates: "W\u0142\u0105cz lub wy\u0142\u0105cz automatyczne daty",
+    pauseAutomaticDates: "Wstrzymaj automatyczne daty na 5 minut"
   },
   statusBar: {
-    paused: "Wstrzymano",
-    pausedWithMinutes: "Wstrzymano ({remaining}m)"
+    on: "FDM: w\u0142\u0105czone",
+    off: "FDM: wy\u0142\u0105czone",
+    pausedWithMinutes: "FDM: wstrzymano ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: kliknij, aby w\u0142\u0105czy\u0107 lub wy\u0142\u0105czy\u0107 automatyczne daty"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: wykryto i poprawiono daty w z\u0142ej kolejno\u015Bci. Otw\xF3rz "Znajd\u017A daty w z\u0142ej kolejno\u015Bci" w ustawieniach, aby je przejrze\u0107.',
@@ -11257,17 +11407,19 @@ var STRINGS_PL = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Wszystkie daty s\u0105 ju\u017C uzupe\u0142nione, a notatka nie zmieni\u0142a si\u0119 od ostatniej aktualizacji.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Nie uda\u0142o si\u0119 zaktualizowa\u0107 dat: {reason}",
     failedToUpdate: "Nie uda\u0142o si\u0119 zaktualizowa\u0107 dat.",
-    autoUpdateEnabled: "Automatyczna aktualizacja w\u0142\u0105czona",
-    autoUpdateDisabled: "Automatyczna aktualizacja wy\u0142\u0105czona",
-    autoUpdatePausedForMinutes: "Automatyczna aktualizacja wstrzymana na {minutes} minut. Wznowi si\u0119 automatycznie.",
-    autoUpdateResumed: "Automatyczna aktualizacja wznowiona.",
+    automaticDatesOn: "Automatyczne daty w\u0142\u0105czone.",
+    automaticDatesOff: "Automatyczne daty wy\u0142\u0105czone. Daty zmieniaj\u0105 si\u0119 teraz tylko przez palet\u0119 polece\u0144 i narz\u0119dzia zbiorcze.",
+    automaticDatesPausedForMinutes: "Automatyczne daty wstrzymane na {minutes} minut. Wznowi\u0105 si\u0119 automatycznie.",
+    automaticDatesResumed: "Frontmatter Date Manager: automatyczne daty wznowione.",
+    nothingToPause: "Automatyczne daty s\u0105 wy\u0142\u0105czone, wi\u0119c nie ma nic do wstrzymania.",
+    automaticDatesOffSkipped: "Automatyczne daty s\u0105 wy\u0142\u0105czone, wi\u0119c ta notatka nie zosta\u0142a zaktualizowana.",
     malformedFrontmatter: "Frontmatter Date Manager: niepowodzenie\nNieprawid\u0142owe w\u0142a\u015Bciwo\u015Bci w pliku: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -11298,9 +11450,14 @@ var STRINGS_PL = {
     },
     dates: {
       enableNoneHint: "W\u0142\u0105cz powy\u017Cej co najmniej jedn\u0105 dat\u0119, aby skonfigurowa\u0107 wtyczk\u0119.",
+      automatic: {
+        name: "Automatyczne daty",
+        desc: 'Pozw\xF3l wtyczce samodzielnie aktualizowa\u0107 poni\u017Csze daty: data utworzenia jest dodawana przy pierwszej edycji notatki, data ostatniej edycji przy ka\u017Cdej edycji, a data ostatniego otwarcia przy otwarciu notatki. Gdy wy\u0142\u0105czone, daty zmieniaj\u0105 si\u0119 tylko przez polecenie "Zaktualizuj daty w bie\u017C\u0105cym pliku" i narz\u0119dzia zbiorcze.',
+        offHint: 'Automatyczne daty s\u0105 wy\u0142\u0105czone, wi\u0119c powy\u017Csze daty nie s\u0105 dodawane ani aktualizowane samodzielnie. W\u0142\u0105cz powy\u017Cej "Automatyczne daty" lub u\u017Cyj polecenia "Zaktualizuj daty w bie\u017C\u0105cym pliku" albo narz\u0119dzi zbiorczych.'
+      },
       created: {
         enableName: "\u015Aled\u017A dat\u0119 utworzenia",
-        enableDesc: "Dodaj dat\u0119 utworzenia notatkom, kt\xF3re jej jeszcze nie maj\u0105.",
+        enableDesc: "Dodaj dat\u0119 utworzenia notatkom, kt\xF3re jej jeszcze nie maj\u0105. Jest dodawana przy pierwszej edycji notatki.",
         propertyName: "W\u0142a\u015Bciwo\u015B\u0107 daty utworzenia",
         propertyDesc: "Nazwa w\u0142a\u015Bciwo\u015Bci, w kt\xF3rej zapisywana jest data utworzenia.",
         propertyPlaceholder: "Created"
@@ -11351,9 +11508,12 @@ var STRINGS_PL = {
     },
     behavior: {
       heading: "Zachowanie",
-      autoUpdate: {
-        name: "Automatyczna aktualizacja",
-        desc: "Automatycznie aktualizuj daty przy edycji notatki. Dost\u0119pne tak\u017Ce z palety polece\u0144."
+      statusBarMode: {
+        name: "Wska\u017Anik na pasku stanu",
+        desc: "Kiedy pokazywa\u0107 na pasku stanu, czy automatyczne daty s\u0105 w\u0142\u0105czone. Kliknij wska\u017Anik, aby je w\u0142\u0105czy\u0107 lub wy\u0142\u0105czy\u0107. Pasek stanu nie jest dost\u0119pny na urz\u0105dzeniach mobilnych.",
+        optionAlways: "Zawsze",
+        optionWhenInactive: "Tylko gdy wy\u0142\u0105czone lub wstrzymane",
+        optionNever: "Nigdy"
       },
       minSeconds: {
         name: "Minimalna liczba sekund mi\u0119dzy aktualizacjami",
@@ -11535,8 +11695,8 @@ var STRINGS_PL = {
       overrideDesc: "Wype\u0142nij tylko brakuj\u0105ce daty lub nadpisz istniej\u0105ce.",
       overrideOptionFillMissing: "Tylko brakuj\u0105ce (bezpiecznie)",
       overrideOptionOverwriteAll: "Nadpisz wszystkie (zast\u0119puje istniej\u0105ce)",
-      autoUpdateNoteTitle: "Uwaga o automatycznej aktualizacji:",
-      autoUpdateNoteBody: "Je\u015Bli automatyczna aktualizacja by\u0142a aktywna, w\u0142asne daty pliku na dysku mog\u0105 ju\u017C odzwierciedla\u0107 edycje samej wtyczki, a nie pierwotne daty. Dla najlepszych wynik\xF3w u\u017Cyj tej funkcji przed w\u0142\u0105czeniem automatycznej aktualizacji lub zaraz po instalacji wtyczki.",
+      autoUpdateNoteTitle: "Uwaga o automatycznych datach:",
+      autoUpdateNoteBody: "Je\u015Bli automatyczne daty by\u0142y w\u0142\u0105czone, w\u0142asne daty pliku na dysku mog\u0105 ju\u017C odzwierciedla\u0107 edycje samej wtyczki, a nie pierwotne daty. Dla najlepszych wynik\xF3w u\u017Cyj tej funkcji przed w\u0142\u0105czeniem automatycznych dat lub zaraz po instalacji wtyczki.",
       warningTitleCreatedUnreliable: "Data utworzenia pliku jest niewiarygodna na niekt\xF3rych platformach",
       warningTitlePlatformNote: "Uwaga o platformie",
       platformMacWin: "macOS / Windows",
@@ -11679,12 +11839,14 @@ var STRINGS_PT = {
   },
   commands: {
     updateCurrentFile: "Atualizar datas no ficheiro atual",
-    toggleAutoUpdate: "Ativar/desativar atualiza\xE7\xE3o autom\xE1tica",
-    pauseAutoUpdate: "Pausar a atualiza\xE7\xE3o autom\xE1tica durante 5 minutos"
+    toggleAutomaticDates: "Ativar ou desativar as datas autom\xE1ticas",
+    pauseAutomaticDates: "Pausar as datas autom\xE1ticas durante 5 minutos"
   },
   statusBar: {
-    paused: "Em pausa",
-    pausedWithMinutes: "Em pausa ({remaining}m)"
+    on: "FDM: ativado",
+    off: "FDM: desativado",
+    pausedWithMinutes: "FDM: em pausa ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: clique para ativar ou desativar as datas autom\xE1ticas"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: foram detetadas e corrigidas datas fora de ordem. Use "Encontrar datas fora de ordem" nas defini\xE7\xF5es para rever.',
@@ -11695,17 +11857,19 @@ var STRINGS_PT = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Todas as datas j\xE1 est\xE3o preenchidas e a nota n\xE3o foi alterada desde a \xFAltima atualiza\xE7\xE3o.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Falha ao atualizar as datas: {reason}",
     failedToUpdate: "Falha ao atualizar as datas.",
-    autoUpdateEnabled: "Atualiza\xE7\xE3o autom\xE1tica ativada",
-    autoUpdateDisabled: "Atualiza\xE7\xE3o autom\xE1tica desativada",
-    autoUpdatePausedForMinutes: "Atualiza\xE7\xE3o autom\xE1tica em pausa durante {minutes} minutos. Ser\xE1 retomada automaticamente.",
-    autoUpdateResumed: "Atualiza\xE7\xE3o autom\xE1tica retomada.",
+    automaticDatesOn: "Datas autom\xE1ticas ativadas.",
+    automaticDatesOff: "Datas autom\xE1ticas desativadas. As datas agora s\xF3 mudam atrav\xE9s da paleta de comandos e das ferramentas em massa.",
+    automaticDatesPausedForMinutes: "Datas autom\xE1ticas em pausa durante {minutes} minutos. Ser\xE3o retomadas automaticamente.",
+    automaticDatesResumed: "Frontmatter Date Manager: datas autom\xE1ticas retomadas.",
+    nothingToPause: "As datas autom\xE1ticas est\xE3o desativadas, por isso n\xE3o h\xE1 nada para pausar.",
+    automaticDatesOffSkipped: "As datas autom\xE1ticas est\xE3o desativadas, por isso esta nota n\xE3o foi atualizada.",
     malformedFrontmatter: "Frontmatter Date Manager: falhou\nPropriedades malformadas neste ficheiro: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -11736,9 +11900,14 @@ var STRINGS_PT = {
     },
     dates: {
       enableNoneHint: "Ative pelo menos uma data acima para configurar o plugin.",
+      automatic: {
+        name: "Datas autom\xE1ticas",
+        desc: 'Permita que o plugin mantenha as datas abaixo atualizadas por conta pr\xF3pria: a data de cria\xE7\xE3o \xE9 adicionada na primeira edi\xE7\xE3o de uma nota, a data de \xFAltima edi\xE7\xE3o em cada edi\xE7\xE3o, e a data de \xFAltima abertura quando abre uma nota. Quando desativado, as datas s\xF3 mudam atrav\xE9s do comando "Atualizar datas no ficheiro atual" e das ferramentas em massa.',
+        offHint: 'As datas autom\xE1ticas est\xE3o desativadas, por isso as datas acima n\xE3o s\xE3o adicionadas nem atualizadas por conta pr\xF3pria. Ative "Datas autom\xE1ticas" acima, ou use o comando "Atualizar datas no ficheiro atual" ou as ferramentas em massa.'
+      },
       created: {
         enableName: "Acompanhar a data de cria\xE7\xE3o",
-        enableDesc: "Adicionar uma data de cria\xE7\xE3o \xE0s notas que ainda n\xE3o a t\xEAm.",
+        enableDesc: "Adicionar uma data de cria\xE7\xE3o \xE0s notas que ainda n\xE3o a t\xEAm. \xC9 adicionada na primeira edi\xE7\xE3o da nota.",
         propertyName: "Propriedade de cria\xE7\xE3o",
         propertyDesc: "Nome da propriedade onde \xE9 guardada a data de cria\xE7\xE3o.",
         propertyPlaceholder: "Created"
@@ -11789,9 +11958,12 @@ var STRINGS_PT = {
     },
     behavior: {
       heading: "Comportamento",
-      autoUpdate: {
-        name: "Atualiza\xE7\xE3o autom\xE1tica",
-        desc: "Atualizar automaticamente as datas quando editar uma nota. Tamb\xE9m dispon\xEDvel na paleta de comandos."
+      statusBarMode: {
+        name: "Indicador da barra de estado",
+        desc: "Quando mostrar na barra de estado se as datas autom\xE1ticas est\xE3o ativadas. Clique no indicador para as ativar ou desativar. A barra de estado n\xE3o est\xE1 dispon\xEDvel em dispositivos m\xF3veis.",
+        optionAlways: "Sempre",
+        optionWhenInactive: "Apenas quando desativadas ou em pausa",
+        optionNever: "Nunca"
       },
       minSeconds: {
         name: "M\xEDnimo de segundos entre atualiza\xE7\xF5es",
@@ -11973,8 +12145,8 @@ var STRINGS_PT = {
       overrideDesc: "Preencher s\xF3 as datas em falta ou substituir as existentes.",
       overrideOptionFillMissing: "S\xF3 preencher em falta (seguro)",
       overrideOptionOverwriteAll: "Substituir tudo (substitui as existentes)",
-      autoUpdateNoteTitle: "Nota sobre a atualiza\xE7\xE3o autom\xE1tica:",
-      autoUpdateNoteBody: "Se a atualiza\xE7\xE3o autom\xE1tica esteve ativa, as pr\xF3prias datas do ficheiro no disco podem j\xE1 refletir as edi\xE7\xF5es do pr\xF3prio plugin, e n\xE3o as datas originais. Para melhores resultados, use esta funcionalidade antes de ativar a atualiza\xE7\xE3o autom\xE1tica ou logo ap\xF3s instalar o plugin.",
+      autoUpdateNoteTitle: "Nota sobre as datas autom\xE1ticas:",
+      autoUpdateNoteBody: "Se as datas autom\xE1ticas estiveram ativadas, as pr\xF3prias datas do ficheiro no disco podem j\xE1 refletir as edi\xE7\xF5es do pr\xF3prio plugin, e n\xE3o as datas originais. Para melhores resultados, use esta funcionalidade antes de ativar as datas autom\xE1ticas ou logo ap\xF3s instalar o plugin.",
       warningTitleCreatedUnreliable: "A data de cria\xE7\xE3o do ficheiro n\xE3o \xE9 fi\xE1vel em algumas plataformas",
       warningTitlePlatformNote: "Nota sobre a plataforma",
       platformMacWin: "macOS / Windows",
@@ -12117,12 +12289,14 @@ var STRINGS_PT_BR = {
   },
   commands: {
     updateCurrentFile: "Atualizar datas do arquivo atual",
-    toggleAutoUpdate: "Ativar/desativar atualiza\xE7\xE3o autom\xE1tica",
-    pauseAutoUpdate: "Pausar atualiza\xE7\xE3o autom\xE1tica por 5 minutos"
+    toggleAutomaticDates: "Ativar ou desativar as datas autom\xE1ticas",
+    pauseAutomaticDates: "Pausar as datas autom\xE1ticas por 5 minutos"
   },
   statusBar: {
-    paused: "Pausado",
-    pausedWithMinutes: "Pausado ({remaining}m)"
+    on: "FDM: ativado",
+    off: "FDM: desativado",
+    pausedWithMinutes: "FDM: pausado ({remaining}m)",
+    tooltip: "Frontmatter Date Manager: clique para ativar ou desativar as datas autom\xE1ticas"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: foram detectadas e corrigidas datas fora de ordem. Use "Encontrar datas fora de ordem" nas configura\xE7\xF5es para revisar.',
@@ -12133,17 +12307,19 @@ var STRINGS_PT_BR = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "Todas as datas j\xE1 est\xE3o preenchidas, e a nota n\xE3o mudou desde a \xFAltima atualiza\xE7\xE3o.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Falha ao atualizar as datas: {reason}",
     failedToUpdate: "Falha ao atualizar as datas.",
-    autoUpdateEnabled: "Atualiza\xE7\xE3o autom\xE1tica ativada",
-    autoUpdateDisabled: "Atualiza\xE7\xE3o autom\xE1tica desativada",
-    autoUpdatePausedForMinutes: "Atualiza\xE7\xE3o autom\xE1tica pausada por {minutes} minutos. Ser\xE1 retomada automaticamente.",
-    autoUpdateResumed: "Atualiza\xE7\xE3o autom\xE1tica retomada.",
+    automaticDatesOn: "Datas autom\xE1ticas ativadas.",
+    automaticDatesOff: "Datas autom\xE1ticas desativadas. As datas agora s\xF3 mudam pela paleta de comandos e pelas ferramentas em massa.",
+    automaticDatesPausedForMinutes: "Datas autom\xE1ticas pausadas por {minutes} minutos. Ser\xE3o retomadas automaticamente.",
+    automaticDatesResumed: "Frontmatter Date Manager: datas autom\xE1ticas retomadas.",
+    nothingToPause: "As datas autom\xE1ticas est\xE3o desativadas, ent\xE3o n\xE3o h\xE1 nada para pausar.",
+    automaticDatesOffSkipped: "As datas autom\xE1ticas est\xE3o desativadas, ent\xE3o esta nota n\xE3o foi atualizada.",
     malformedFrontmatter: "Frontmatter Date Manager falhou\nPropriedades malformadas neste arquivo: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -12174,9 +12350,14 @@ var STRINGS_PT_BR = {
     },
     dates: {
       enableNoneHint: "Ative pelo menos uma data acima para configurar o plugin.",
+      automatic: {
+        name: "Datas autom\xE1ticas",
+        desc: 'Deixe o plugin manter as datas abaixo atualizadas sozinho: a data de cria\xE7\xE3o \xE9 adicionada na primeira edi\xE7\xE3o de uma nota, a data de \xFAltima edi\xE7\xE3o a cada edi\xE7\xE3o, e a data da \xFAltima abertura quando voc\xEA abre uma nota. Quando desativado, as datas s\xF3 mudam pelo comando "Atualizar datas do arquivo atual" e pelas ferramentas em massa.',
+        offHint: 'As datas autom\xE1ticas est\xE3o desativadas, ent\xE3o as datas acima n\xE3o s\xE3o adicionadas nem atualizadas sozinhas. Ative "Datas autom\xE1ticas" acima, ou use o comando "Atualizar datas do arquivo atual" ou as ferramentas em massa.'
+      },
       created: {
         enableName: "Rastrear data de cria\xE7\xE3o",
-        enableDesc: "Adicionar uma data de cria\xE7\xE3o \xE0s notas que ainda n\xE3o t\xEAm.",
+        enableDesc: "Adicionar uma data de cria\xE7\xE3o \xE0s notas que ainda n\xE3o t\xEAm. Ela \xE9 adicionada na primeira edi\xE7\xE3o da nota.",
         propertyName: "Propriedade de cria\xE7\xE3o",
         propertyDesc: "Nome da propriedade onde a data de cria\xE7\xE3o \xE9 salva.",
         propertyPlaceholder: "Created"
@@ -12227,9 +12408,12 @@ var STRINGS_PT_BR = {
     },
     behavior: {
       heading: "Comportamento",
-      autoUpdate: {
-        name: "Atualiza\xE7\xE3o autom\xE1tica",
-        desc: "Atualizar as datas automaticamente quando voc\xEA edita uma nota. Tamb\xE9m dispon\xEDvel na paleta de comandos."
+      statusBarMode: {
+        name: "Indicador da barra de status",
+        desc: "Quando mostrar na barra de status se as datas autom\xE1ticas est\xE3o ativadas. Clique no indicador para ativ\xE1-las ou desativ\xE1-las. A barra de status n\xE3o est\xE1 dispon\xEDvel em dispositivos m\xF3veis.",
+        optionAlways: "Sempre",
+        optionWhenInactive: "Somente quando desativadas ou pausadas",
+        optionNever: "Nunca"
       },
       minSeconds: {
         name: "M\xEDnimo de segundos entre atualiza\xE7\xF5es",
@@ -12411,8 +12595,8 @@ var STRINGS_PT_BR = {
       overrideDesc: "Preencher apenas as datas que faltam ou sobrescrever as existentes.",
       overrideOptionFillMissing: "Preencher s\xF3 as que faltam (seguro)",
       overrideOptionOverwriteAll: "Sobrescrever tudo (substitui as existentes)",
-      autoUpdateNoteTitle: "Observa\xE7\xE3o sobre a atualiza\xE7\xE3o autom\xE1tica:",
-      autoUpdateNoteBody: "Se a atualiza\xE7\xE3o autom\xE1tica estava ativa, as pr\xF3prias datas do arquivo no disco podem j\xE1 refletir as edi\xE7\xF5es do pr\xF3prio plugin, e n\xE3o as datas originais. Para melhores resultados, use este recurso antes de ativar a atualiza\xE7\xE3o autom\xE1tica ou logo ap\xF3s instalar o plugin.",
+      autoUpdateNoteTitle: "Observa\xE7\xE3o sobre as datas autom\xE1ticas:",
+      autoUpdateNoteBody: "Se as datas autom\xE1ticas estavam ativadas, as pr\xF3prias datas do arquivo no disco podem j\xE1 refletir as edi\xE7\xF5es do pr\xF3prio plugin, e n\xE3o as datas originais. Para melhores resultados, use este recurso antes de ativar as datas autom\xE1ticas ou logo ap\xF3s instalar o plugin.",
       warningTitleCreatedUnreliable: "A data de cria\xE7\xE3o do arquivo n\xE3o \xE9 confi\xE1vel em algumas plataformas",
       warningTitlePlatformNote: "Observa\xE7\xE3o sobre a plataforma",
       platformMacWin: "macOS / Windows",
@@ -12555,12 +12739,14 @@ var STRINGS_TH = {
   },
   commands: {
     updateCurrentFile: "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E43\u0E19\u0E44\u0E1F\u0E25\u0E4C\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19",
-    toggleAutoUpdate: "\u0E40\u0E1B\u0E34\u0E14/\u0E1B\u0E34\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
-    pauseAutoUpdate: "\u0E2B\u0E22\u0E38\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 5 \u0E19\u0E32\u0E17\u0E35"
+    toggleAutomaticDates: "\u0E40\u0E1B\u0E34\u0E14\u0E2B\u0E23\u0E37\u0E2D\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
+    pauseAutomaticDates: "\u0E2B\u0E22\u0E38\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 5 \u0E19\u0E32\u0E17\u0E35"
   },
   statusBar: {
-    paused: "\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27",
-    pausedWithMinutes: "\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 ({remaining} \u0E19\u0E32\u0E17\u0E35)"
+    on: "FDM: \u0E40\u0E1B\u0E34\u0E14",
+    off: "FDM: \u0E1B\u0E34\u0E14",
+    pausedWithMinutes: "FDM: \u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 ({remaining} \u0E19\u0E32\u0E17\u0E35)",
+    tooltip: "Frontmatter Date Manager: \u0E04\u0E25\u0E34\u0E01\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E40\u0E1B\u0E34\u0E14\u0E2B\u0E23\u0E37\u0E2D\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \u0E15\u0E23\u0E27\u0E08\u0E1E\u0E1A\u0E41\u0E25\u0E30\u0E41\u0E01\u0E49\u0E44\u0E02\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E1C\u0E34\u0E14\u0E25\u0E33\u0E14\u0E31\u0E1A\u0E41\u0E25\u0E49\u0E27 \u0E43\u0E0A\u0E49 "\u0E04\u0E49\u0E19\u0E2B\u0E32\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E1C\u0E34\u0E14\u0E25\u0E33\u0E14\u0E31\u0E1A" \u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E2D\u0E1A',
@@ -12571,17 +12757,19 @@ var STRINGS_TH = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E16\u0E39\u0E01\u0E01\u0E23\u0E2D\u0E01\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u0E41\u0E25\u0E30\u0E42\u0E19\u0E49\u0E15\u0E19\u0E35\u0E49\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07\u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E04\u0E23\u0E31\u0E49\u0E07\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: {reason}",
     failedToUpdate: "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08",
-    autoUpdateEnabled: "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27",
-    autoUpdateDisabled: "\u0E1B\u0E34\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27",
-    autoUpdatePausedForMinutes: "\u0E2B\u0E22\u0E38\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 {minutes} \u0E19\u0E32\u0E17\u0E35 \u0E08\u0E30\u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E17\u0E33\u0E07\u0E32\u0E19\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
-    autoUpdateResumed: "\u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27",
+    automaticDatesOn: "\u0E40\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27",
+    automaticDatesOff: "\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27 \u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E08\u0E30\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07\u0E1C\u0E48\u0E32\u0E19\u0E41\u0E16\u0E1A\u0E04\u0E33\u0E2A\u0E31\u0E48\u0E07\u0E41\u0E25\u0E30\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E21\u0E37\u0E2D\u0E41\u0E1A\u0E1A\u0E01\u0E25\u0E38\u0E48\u0E21\u0E40\u0E17\u0E48\u0E32\u0E19\u0E31\u0E49\u0E19",
+    automaticDatesPausedForMinutes: "\u0E2B\u0E22\u0E38\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27 {minutes} \u0E19\u0E32\u0E17\u0E35 \u0E08\u0E30\u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E17\u0E33\u0E07\u0E32\u0E19\u0E40\u0E2D\u0E07\u0E42\u0E14\u0E22\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
+    automaticDatesResumed: "Frontmatter Date Manager: \u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E43\u0E0A\u0E49\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E41\u0E25\u0E49\u0E27",
+    nothingToPause: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48 \u0E08\u0E36\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E2D\u0E30\u0E44\u0E23\u0E43\u0E2B\u0E49\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27",
+    automaticDatesOffSkipped: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48 \u0E42\u0E19\u0E49\u0E15\u0E19\u0E35\u0E49\u0E08\u0E36\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15",
     malformedFrontmatter: "Frontmatter Date Manager \u0E17\u0E33\u0E07\u0E32\u0E19\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08\n\u0E04\u0E38\u0E13\u0E2A\u0E21\u0E1A\u0E31\u0E15\u0E34\u0E43\u0E19\u0E44\u0E1F\u0E25\u0E4C\u0E19\u0E35\u0E49\u0E44\u0E21\u0E48\u0E16\u0E39\u0E01\u0E15\u0E49\u0E2D\u0E07: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -12612,9 +12800,14 @@ var STRINGS_TH = {
     },
     dates: {
       enableNoneHint: "\u0E40\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E19\u0E49\u0E2D\u0E22\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19",
+      automatic: {
+        name: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
+        desc: '\u0E43\u0E2B\u0E49\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E31\u0E19\u0E2A\u0E21\u0E31\u0E22\u0E2D\u0E22\u0E39\u0E48\u0E40\u0E2A\u0E21\u0E2D\u0E42\u0E14\u0E22\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34: \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E08\u0E30\u0E16\u0E39\u0E01\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E41\u0E01\u0E49\u0E44\u0E02\u0E42\u0E19\u0E49\u0E15\u0E04\u0E23\u0E31\u0E49\u0E07\u0E41\u0E23\u0E01 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E41\u0E01\u0E49\u0E44\u0E02\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14\u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E41\u0E01\u0E49\u0E44\u0E02 \u0E41\u0E25\u0E30\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E34\u0E14\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E04\u0E38\u0E13\u0E40\u0E1B\u0E34\u0E14\u0E42\u0E19\u0E49\u0E15 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E08\u0E30\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07\u0E1C\u0E48\u0E32\u0E19\u0E04\u0E33\u0E2A\u0E31\u0E48\u0E07 "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E43\u0E19\u0E44\u0E1F\u0E25\u0E4C\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19" \u0E41\u0E25\u0E30\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E21\u0E37\u0E2D\u0E41\u0E1A\u0E1A\u0E01\u0E25\u0E38\u0E48\u0E21\u0E40\u0E17\u0E48\u0E32\u0E19\u0E31\u0E49\u0E19',
+        offHint: '\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19\u0E08\u0E36\u0E07\u0E44\u0E21\u0E48\u0E16\u0E39\u0E01\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E23\u0E37\u0E2D\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E40\u0E2D\u0E07 \u0E40\u0E1B\u0E34\u0E14 "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34" \u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19 \u0E2B\u0E23\u0E37\u0E2D\u0E43\u0E0A\u0E49\u0E04\u0E33\u0E2A\u0E31\u0E48\u0E07 "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E43\u0E19\u0E44\u0E1F\u0E25\u0E4C\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19" \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E21\u0E37\u0E2D\u0E41\u0E1A\u0E1A\u0E01\u0E25\u0E38\u0E48\u0E21'
+      },
       created: {
         enableName: "\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07",
-        enableDesc: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E42\u0E19\u0E49\u0E15\u0E17\u0E35\u0E48\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35",
+        enableDesc: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E42\u0E19\u0E49\u0E15\u0E17\u0E35\u0E48\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E19\u0E35\u0E49\u0E08\u0E30\u0E16\u0E39\u0E01\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E41\u0E01\u0E49\u0E44\u0E02\u0E42\u0E19\u0E49\u0E15\u0E04\u0E23\u0E31\u0E49\u0E07\u0E41\u0E23\u0E01",
         propertyName: "\u0E04\u0E38\u0E13\u0E2A\u0E21\u0E1A\u0E31\u0E15\u0E34\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07",
         propertyDesc: "\u0E0A\u0E37\u0E48\u0E2D\u0E04\u0E38\u0E13\u0E2A\u0E21\u0E1A\u0E31\u0E15\u0E34\u0E17\u0E35\u0E48\u0E1A\u0E31\u0E19\u0E17\u0E36\u0E01\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07",
         propertyPlaceholder: "Created"
@@ -12665,9 +12858,12 @@ var STRINGS_TH = {
     },
     behavior: {
       heading: "\u0E1E\u0E24\u0E15\u0E34\u0E01\u0E23\u0E23\u0E21",
-      autoUpdate: {
-        name: "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
-        desc: "\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E04\u0E38\u0E13\u0E41\u0E01\u0E49\u0E44\u0E02\u0E42\u0E19\u0E49\u0E15 \u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19\u0E44\u0E14\u0E49\u0E08\u0E32\u0E01\u0E41\u0E16\u0E1A\u0E04\u0E33\u0E2A\u0E31\u0E48\u0E07\u0E14\u0E49\u0E27\u0E22"
+      statusBarMode: {
+        name: "\u0E15\u0E31\u0E27\u0E1A\u0E48\u0E07\u0E0A\u0E35\u0E49\u0E41\u0E16\u0E1A\u0E2A\u0E16\u0E32\u0E19\u0E30",
+        desc: "\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E27\u0E48\u0E32\u0E08\u0E30\u0E41\u0E2A\u0E14\u0E07\u0E43\u0E19\u0E41\u0E16\u0E1A\u0E2A\u0E16\u0E32\u0E19\u0E30\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E14\u0E27\u0E48\u0E32\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E40\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48\u0E2B\u0E23\u0E37\u0E2D\u0E44\u0E21\u0E48 \u0E04\u0E25\u0E34\u0E01\u0E17\u0E35\u0E48\u0E15\u0E31\u0E27\u0E1A\u0E48\u0E07\u0E0A\u0E35\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E40\u0E1B\u0E34\u0E14\u0E2B\u0E23\u0E37\u0E2D\u0E1B\u0E34\u0E14 \u0E41\u0E16\u0E1A\u0E2A\u0E16\u0E32\u0E19\u0E30\u0E44\u0E21\u0E48\u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19\u0E1A\u0E19\u0E21\u0E37\u0E2D\u0E16\u0E37\u0E2D",
+        optionAlways: "\u0E40\u0E2A\u0E21\u0E2D",
+        optionWhenInactive: "\u0E40\u0E09\u0E1E\u0E32\u0E30\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E1B\u0E34\u0E14\u0E2B\u0E23\u0E37\u0E2D\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27",
+        optionNever: "\u0E44\u0E21\u0E48\u0E41\u0E2A\u0E14\u0E07\u0E40\u0E25\u0E22"
       },
       minSeconds: {
         name: "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E27\u0E34\u0E19\u0E32\u0E17\u0E35\u0E02\u0E31\u0E49\u0E19\u0E15\u0E48\u0E33\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15",
@@ -12849,8 +13045,8 @@ var STRINGS_TH = {
       overrideDesc: "\u0E40\u0E15\u0E34\u0E21\u0E40\u0E09\u0E1E\u0E32\u0E30\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E17\u0E35\u0E48\u0E02\u0E32\u0E14\u0E2B\u0E32\u0E22\u0E44\u0E1B \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E02\u0E35\u0E22\u0E19\u0E17\u0E31\u0E1A\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E17\u0E35\u0E48\u0E21\u0E35\u0E2D\u0E22\u0E39\u0E48",
       overrideOptionFillMissing: "\u0E40\u0E15\u0E34\u0E21\u0E40\u0E09\u0E1E\u0E32\u0E30\u0E17\u0E35\u0E48\u0E02\u0E32\u0E14\u0E2B\u0E32\u0E22\u0E44\u0E1B (\u0E1B\u0E25\u0E2D\u0E14\u0E20\u0E31\u0E22)",
       overrideOptionOverwriteAll: "\u0E40\u0E02\u0E35\u0E22\u0E19\u0E17\u0E31\u0E1A\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 (\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48\u0E17\u0E35\u0E48\u0E21\u0E35\u0E2D\u0E22\u0E39\u0E48)",
-      autoUpdateNoteTitle: "\u0E2B\u0E21\u0E32\u0E22\u0E40\u0E2B\u0E15\u0E38\u0E40\u0E01\u0E35\u0E48\u0E22\u0E27\u0E01\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34:",
-      autoUpdateNoteBody: "\u0E2B\u0E32\u0E01\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E17\u0E33\u0E07\u0E32\u0E19\u0E2D\u0E22\u0E39\u0E48 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E07\u0E44\u0E1F\u0E25\u0E4C\u0E40\u0E2D\u0E07\u0E1A\u0E19\u0E14\u0E34\u0E2A\u0E01\u0E4C\u0E2D\u0E32\u0E08\u0E2A\u0E30\u0E17\u0E49\u0E2D\u0E19\u0E01\u0E32\u0E23\u0E41\u0E01\u0E49\u0E44\u0E02\u0E02\u0E2D\u0E07\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E41\u0E25\u0E49\u0E27 \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E14\u0E31\u0E49\u0E07\u0E40\u0E14\u0E34\u0E21 \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C\u0E17\u0E35\u0E48\u0E14\u0E35\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14 \u0E43\u0E0A\u0E49\u0E04\u0E38\u0E13\u0E2A\u0E21\u0E1A\u0E31\u0E15\u0E34\u0E19\u0E35\u0E49\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E32\u0E23\u0E2D\u0E31\u0E1B\u0E40\u0E14\u0E15\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34 \u0E2B\u0E23\u0E37\u0E2D\u0E17\u0E31\u0E19\u0E17\u0E35\u0E2B\u0E25\u0E31\u0E07\u0E15\u0E34\u0E14\u0E15\u0E31\u0E49\u0E07\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19",
+      autoUpdateNoteTitle: "\u0E2B\u0E21\u0E32\u0E22\u0E40\u0E2B\u0E15\u0E38\u0E40\u0E01\u0E35\u0E48\u0E22\u0E27\u0E01\u0E31\u0E1A\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34:",
+      autoUpdateNoteBody: "\u0E2B\u0E32\u0E01\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34\u0E40\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E07\u0E44\u0E1F\u0E25\u0E4C\u0E40\u0E2D\u0E07\u0E1A\u0E19\u0E14\u0E34\u0E2A\u0E01\u0E4C\u0E2D\u0E32\u0E08\u0E2A\u0E30\u0E17\u0E49\u0E2D\u0E19\u0E01\u0E32\u0E23\u0E41\u0E01\u0E49\u0E44\u0E02\u0E02\u0E2D\u0E07\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E41\u0E25\u0E49\u0E27 \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E14\u0E31\u0E49\u0E07\u0E40\u0E14\u0E34\u0E21 \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C\u0E17\u0E35\u0E48\u0E14\u0E35\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14 \u0E43\u0E0A\u0E49\u0E04\u0E38\u0E13\u0E2A\u0E21\u0E1A\u0E31\u0E15\u0E34\u0E19\u0E35\u0E49\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34 \u0E2B\u0E23\u0E37\u0E2D\u0E17\u0E31\u0E19\u0E17\u0E35\u0E2B\u0E25\u0E31\u0E07\u0E15\u0E34\u0E14\u0E15\u0E31\u0E49\u0E07\u0E1B\u0E25\u0E31\u0E4A\u0E01\u0E2D\u0E34\u0E19",
       warningTitleCreatedUnreliable: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E44\u0E1F\u0E25\u0E4C\u0E44\u0E21\u0E48\u0E19\u0E48\u0E32\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E16\u0E37\u0E2D\u0E1A\u0E19\u0E1A\u0E32\u0E07\u0E41\u0E1E\u0E25\u0E15\u0E1F\u0E2D\u0E23\u0E4C\u0E21",
       warningTitlePlatformNote: "\u0E2B\u0E21\u0E32\u0E22\u0E40\u0E2B\u0E15\u0E38\u0E40\u0E01\u0E35\u0E48\u0E22\u0E27\u0E01\u0E31\u0E1A\u0E41\u0E1E\u0E25\u0E15\u0E1F\u0E2D\u0E23\u0E4C\u0E21",
       platformMacWin: "macOS / Windows",
@@ -12993,12 +13189,14 @@ var STRINGS_TR = {
   },
   commands: {
     updateCurrentFile: "Ge\xE7erli dosyadaki tarihleri g\xFCncelle",
-    toggleAutoUpdate: "Otomatik g\xFCncellemeyi a\xE7/kapat",
-    pauseAutoUpdate: "Otomatik g\xFCncellemeyi 5 dakika duraklat"
+    toggleAutomaticDates: "Otomatik tarihleri a\xE7 veya kapat",
+    pauseAutomaticDates: "Otomatik tarihleri 5 dakika duraklat"
   },
   statusBar: {
-    paused: "Duraklat\u0131ld\u0131",
-    pausedWithMinutes: "Duraklat\u0131ld\u0131 ({remaining}d)"
+    on: "FDM: a\xE7\u0131k",
+    off: "FDM: kapal\u0131",
+    pausedWithMinutes: "FDM: duraklat\u0131ld\u0131 ({remaining}d)",
+    tooltip: "Frontmatter Date Manager: otomatik tarihleri a\xE7mak veya kapatmak i\xE7in t\u0131klay\u0131n"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: s\u0131ralamas\u0131 yanl\u0131\u015F tarihler bulundu ve d\xFCzeltildi. \u0130ncelemek i\xE7in ayarlardaki "S\u0131ralamas\u0131 yanl\u0131\u015F tarihleri bul" se\xE7ene\u011Fini kullan\u0131n.',
@@ -13009,17 +13207,19 @@ var STRINGS_TR = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "T\xFCm tarihler zaten dolu ve not son g\xFCncellemeden bu yana de\u011Fi\u015Fmedi.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Tarihler g\xFCncellenemedi: {reason}",
     failedToUpdate: "Tarihler g\xFCncellenemedi.",
-    autoUpdateEnabled: "Otomatik g\xFCncelleme a\xE7\u0131k",
-    autoUpdateDisabled: "Otomatik g\xFCncelleme kapal\u0131",
-    autoUpdatePausedForMinutes: "Otomatik g\xFCncelleme {minutes} dakika duraklat\u0131ld\u0131. Otomatik olarak devam edecek.",
-    autoUpdateResumed: "Otomatik g\xFCncelleme devam ettirildi.",
+    automaticDatesOn: "Otomatik tarihler a\xE7\u0131ld\u0131.",
+    automaticDatesOff: "Otomatik tarihler kapat\u0131ld\u0131. Tarihler art\u0131k yaln\u0131zca komut paleti ve toplu ara\xE7lar \xFCzerinden de\u011Fi\u015Fir.",
+    automaticDatesPausedForMinutes: "Otomatik tarihler {minutes} dakika duraklat\u0131ld\u0131. Kendili\u011Finden devam edecek.",
+    automaticDatesResumed: "Frontmatter Date Manager: otomatik tarihler devam ettirildi.",
+    nothingToPause: "Otomatik tarihler kapal\u0131 oldu\u011Fundan duraklat\u0131lacak bir \u015Fey yok.",
+    automaticDatesOffSkipped: "Otomatik tarihler kapal\u0131 oldu\u011Fundan bu not g\xFCncellenmedi.",
     malformedFrontmatter: "Frontmatter Date Manager ba\u015Far\u0131s\u0131z oldu\nBu dosyada bozuk \xF6zellikler var: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -13050,9 +13250,14 @@ var STRINGS_TR = {
     },
     dates: {
       enableNoneHint: "Eklentiyi kurmak i\xE7in yukar\u0131daki tarihlerden en az birini a\xE7\u0131n.",
+      automatic: {
+        name: "Otomatik tarihler",
+        desc: 'Eklentinin a\u015Fa\u011F\u0131daki tarihleri kendili\u011Finden g\xFCncel tutmas\u0131na izin verin: olu\u015Fturma tarihi bir notun ilk d\xFCzenlemesinde eklenir, son d\xFCzenleme tarihi her d\xFCzenlemede ve son a\xE7\u0131lma tarihi bir notu a\xE7t\u0131\u011F\u0131n\u0131zda eklenir. Kapal\u0131yken tarihler yaln\u0131zca "Ge\xE7erli dosyadaki tarihleri g\xFCncelle" komutu ve toplu ara\xE7lar \xFCzerinden de\u011Fi\u015Fir.',
+        offHint: 'Otomatik tarihler kapal\u0131 oldu\u011Fundan yukar\u0131daki tarihler kendili\u011Finden eklenmez veya g\xFCncellenmez. Yukar\u0131dan "Otomatik tarihler"i a\xE7\u0131n veya "Ge\xE7erli dosyadaki tarihleri g\xFCncelle" komutunu ya da toplu ara\xE7lar\u0131 kullan\u0131n.'
+      },
       created: {
         enableName: "Olu\u015Fturma tarihini izle",
-        enableDesc: "Hen\xFCz olu\u015Fturma tarihi olmayan notlara bir tarih ekle.",
+        enableDesc: "Hen\xFCz olu\u015Fturma tarihi olmayan notlara bir tarih ekle. Notun ilk d\xFCzenlemesinde eklenir.",
         propertyName: "Olu\u015Fturma \xF6zelli\u011Fi",
         propertyDesc: "Olu\u015Fturma tarihinin kaydedildi\u011Fi \xF6zellik ad\u0131.",
         propertyPlaceholder: "Created"
@@ -13103,9 +13308,12 @@ var STRINGS_TR = {
     },
     behavior: {
       heading: "Davran\u0131\u015F",
-      autoUpdate: {
-        name: "Otomatik g\xFCncelleme",
-        desc: "Bir notu d\xFCzenledi\u011Finizde tarihleri otomatik olarak g\xFCncelle. Komut paletinden de kullan\u0131labilir."
+      statusBarMode: {
+        name: "Durum \xE7ubu\u011Fu g\xF6stergesi",
+        desc: "Otomatik tarihlerin a\xE7\u0131k olup olmad\u0131\u011F\u0131n\u0131n durum \xE7ubu\u011Funda ne zaman g\xF6sterilece\u011Fi. A\xE7mak veya kapatmak i\xE7in g\xF6stergeye t\u0131klay\u0131n. Durum \xE7ubu\u011Fu mobilde kullan\u0131lamaz.",
+        optionAlways: "Her zaman",
+        optionWhenInactive: "Yaln\u0131zca kapal\u0131 veya duraklat\u0131lm\u0131\u015Fken",
+        optionNever: "Hi\xE7bir zaman"
       },
       minSeconds: {
         name: "G\xFCncellemeler aras\u0131ndaki en az saniye",
@@ -13287,8 +13495,8 @@ var STRINGS_TR = {
       overrideDesc: "Yaln\u0131zca eksik tarihleri doldur veya mevcut olanlar\u0131n \xFCzerine yaz.",
       overrideOptionFillMissing: "Yaln\u0131zca eksik olanlar\u0131 doldur (g\xFCvenli)",
       overrideOptionOverwriteAll: "T\xFCm\xFCn\xFCn \xFCzerine yaz (mevcut olanlar\u0131 de\u011Fi\u015Ftirir)",
-      autoUpdateNoteTitle: "Otomatik g\xFCncelleme hakk\u0131nda not:",
-      autoUpdateNoteBody: "Otomatik g\xFCncelleme etkinse, dosyan\u0131n diskteki kendi tarihleri \xF6zg\xFCn tarihleri de\u011Fil, eklentinin kendi d\xFCzenlemelerini yans\u0131t\u0131yor olabilir. En iyi sonu\xE7 i\xE7in bu \xF6zelli\u011Fi otomatik g\xFCncellemeyi a\xE7madan \xF6nce veya eklentiyi kurduktan hemen sonra kullan\u0131n.",
+      autoUpdateNoteTitle: "Otomatik tarihler hakk\u0131nda not:",
+      autoUpdateNoteBody: "Otomatik tarihler a\xE7\u0131ksa, dosyan\u0131n diskteki kendi tarihleri \xF6zg\xFCn tarihleri de\u011Fil, eklentinin kendi d\xFCzenlemelerini yans\u0131t\u0131yor olabilir. En iyi sonu\xE7 i\xE7in bu \xF6zelli\u011Fi otomatik tarihleri a\xE7madan \xF6nce veya eklentiyi kurduktan hemen sonra kullan\u0131n.",
       warningTitleCreatedUnreliable: "Dosyan\u0131n olu\u015Fturma tarihi baz\u0131 platformlarda g\xFCvenilir de\u011Fil",
       warningTitlePlatformNote: "Platform notu",
       platformMacWin: "macOS / Windows",
@@ -13431,12 +13639,14 @@ var STRINGS_UK = {
   },
   commands: {
     updateCurrentFile: "\u041E\u043D\u043E\u0432\u0438\u0442\u0438 \u0434\u0430\u0442\u0438 \u0432 \u043F\u043E\u0442\u043E\u0447\u043D\u043E\u043C\u0443 \u0444\u0430\u0439\u043B\u0456",
-    toggleAutoUpdate: "\u0423\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438/\u0432\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F",
-    pauseAutoUpdate: "\u041F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0438\u0442\u0438 \u0430\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u043D\u0430 5 \u0445\u0432\u0438\u043B\u0438\u043D"
+    toggleAutomaticDates: "\u0423\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0431\u043E \u0432\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438",
+    pauseAutomaticDates: "\u041F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0438\u0442\u0438 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u043D\u0430 5 \u0445\u0432\u0438\u043B\u0438\u043D"
   },
   statusBar: {
-    paused: "\u041F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E",
-    pausedWithMinutes: "\u041F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E ({remaining}\u0445\u0432)"
+    on: "FDM: \u0443\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E",
+    off: "FDM: \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+    pausedWithMinutes: "FDM: \u043F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E ({remaining}\u0445\u0432)",
+    tooltip: "Frontmatter Date Manager: \u043D\u0430\u0442\u0438\u0441\u043D\u0456\u0442\u044C, \u0449\u043E\u0431 \u0443\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0431\u043E \u0432\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \u0432\u0438\u044F\u0432\u043B\u0435\u043D\u043E \u0442\u0430 \u0432\u0438\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u043E \u0434\u0430\u0442\u0438 \u0432 \u043D\u0435\u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u043C\u0443 \u043F\u043E\u0440\u044F\u0434\u043A\u0443. \u0412\u0456\u0434\u043A\u0440\u0438\u0439\u0442\u0435 "\u0417\u043D\u0430\u0439\u0442\u0438 \u0434\u0430\u0442\u0438 \u0432 \u043D\u0435\u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u043C\u0443 \u043F\u043E\u0440\u044F\u0434\u043A\u0443" \u0432 \u043D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u043D\u043D\u044F\u0445 \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u043A\u0438.',
@@ -13447,17 +13657,19 @@ var STRINGS_UK = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u0423\u0441\u0456 \u0434\u0430\u0442\u0438 \u0432\u0436\u0435 \u0437\u0430\u043F\u043E\u0432\u043D\u0435\u043D\u0456, \u0430 \u043D\u043E\u0442\u0430\u0442\u043A\u0430 \u043D\u0435 \u0437\u043C\u0456\u043D\u044E\u0432\u0430\u043B\u0430\u0441\u044F \u0437 \u043C\u043E\u043C\u0435\u043D\u0442\u0443 \u043E\u0441\u0442\u0430\u043D\u043D\u044C\u043E\u0433\u043E \u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043E\u043D\u043E\u0432\u0438\u0442\u0438 \u0434\u0430\u0442\u0438: {reason}",
     failedToUpdate: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043E\u043D\u043E\u0432\u0438\u0442\u0438 \u0434\u0430\u0442\u0438.",
-    autoUpdateEnabled: "\u0410\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0443\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E",
-    autoUpdateDisabled: "\u0410\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
-    autoUpdatePausedForMinutes: "\u0410\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u043F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E \u043D\u0430 {minutes} \u0445\u0432\u0438\u043B\u0438\u043D. \u0412\u0456\u0434\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u043E.",
-    autoUpdateResumed: "\u0410\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u0435\u043D\u043E.",
+    automaticDatesOn: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0443\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E.",
+    automaticDatesOff: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E. \u0422\u0435\u043F\u0435\u0440 \u0434\u0430\u0442\u0438 \u0437\u043C\u0456\u043D\u044E\u044E\u0442\u044C\u0441\u044F \u043B\u0438\u0448\u0435 \u0447\u0435\u0440\u0435\u0437 \u043F\u0430\u043B\u0456\u0442\u0440\u0443 \u043A\u043E\u043C\u0430\u043D\u0434 \u0456 \u043C\u0430\u0441\u043E\u0432\u0456 \u0456\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0438.",
+    automaticDatesPausedForMinutes: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u043F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E \u043D\u0430 {minutes} \u0445\u0432\u0438\u043B\u0438\u043D. \u0412\u043E\u043D\u0438 \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u044F\u0442\u044C\u0441\u044F \u0441\u0430\u043C\u043E\u0441\u0442\u0456\u0439\u043D\u043E.",
+    automaticDatesResumed: "Frontmatter Date Manager: \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u0435\u043D\u043E.",
+    nothingToPause: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E, \u0442\u043E\u043C\u0443 \u043F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u044F\u0442\u0438 \u043D\u0435\u043C\u0430 \u0447\u043E\u0433\u043E.",
+    automaticDatesOffSkipped: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E, \u0442\u043E\u043C\u0443 \u0446\u044E \u043D\u043E\u0442\u0430\u0442\u043A\u0443 \u043D\u0435 \u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043E.",
     malformedFrontmatter: "Frontmatter Date Manager: \u0437\u0431\u0456\u0439\n\u041D\u0435\u043A\u043E\u0440\u0435\u043A\u0442\u043D\u0456 \u0432\u043B\u0430\u0441\u0442\u0438\u0432\u043E\u0441\u0442\u0456 \u0443 \u0444\u0430\u0439\u043B\u0456: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -13488,9 +13700,14 @@ var STRINGS_UK = {
     },
     dates: {
       enableNoneHint: "\u0423\u0432\u0456\u043C\u043A\u043D\u0456\u0442\u044C \u0445\u043E\u0447\u0430 \u0431 \u043E\u0434\u043D\u0443 \u0434\u0430\u0442\u0443 \u0432\u0438\u0449\u0435, \u0449\u043E\u0431 \u043D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u0442\u0438 \u043F\u043B\u0430\u0433\u0456\u043D.",
+      automatic: {
+        name: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438",
+        desc: '\u0414\u043E\u0437\u0432\u043E\u043B\u044F\u0454 \u043F\u043B\u0430\u0433\u0456\u043D\u0443 \u0441\u0430\u043C\u043E\u0441\u0442\u0456\u0439\u043D\u043E \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u0443\u0432\u0430\u0442\u0438 \u0434\u0430\u0442\u0438 \u043D\u0438\u0436\u0447\u0435 \u0432 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E\u043C\u0443 \u0441\u0442\u0430\u043D\u0456: \u0434\u0430\u0442\u0430 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F \u0434\u043E\u0434\u0430\u0454\u0442\u044C\u0441\u044F \u043F\u0456\u0434 \u0447\u0430\u0441 \u043F\u0435\u0440\u0448\u043E\u0433\u043E \u0440\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u043D\u043D\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0438, \u0434\u0430\u0442\u0430 \u043E\u0441\u0442\u0430\u043D\u043D\u044C\u043E\u0433\u043E \u0440\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u043D\u043D\u044F - \u043F\u0456\u0434 \u0447\u0430\u0441 \u043A\u043E\u0436\u043D\u043E\u0433\u043E \u0440\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u043D\u043D\u044F, \u0430 \u0434\u0430\u0442\u0430 \u043E\u0441\u0442\u0430\u043D\u043D\u044C\u043E\u0433\u043E \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u0442\u044F - \u043F\u0456\u0434 \u0447\u0430\u0441 \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u0442\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0438. \u041A\u043E\u043B\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E, \u0434\u0430\u0442\u0438 \u0437\u043C\u0456\u043D\u044E\u044E\u0442\u044C\u0441\u044F \u043B\u0438\u0448\u0435 \u0447\u0435\u0440\u0435\u0437 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 "\u041E\u043D\u043E\u0432\u0438\u0442\u0438 \u0434\u0430\u0442\u0438 \u0432 \u043F\u043E\u0442\u043E\u0447\u043D\u043E\u043C\u0443 \u0444\u0430\u0439\u043B\u0456" \u0442\u0430 \u043C\u0430\u0441\u043E\u0432\u0456 \u0456\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0438.',
+        offHint: '\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E, \u0442\u043E\u043C\u0443 \u0434\u0430\u0442\u0438 \u0432\u0438\u0449\u0435 \u043D\u0435 \u0434\u043E\u0434\u0430\u044E\u0442\u044C\u0441\u044F \u0442\u0430 \u043D\u0435 \u043E\u043D\u043E\u0432\u043B\u044E\u044E\u0442\u044C\u0441\u044F \u0441\u0430\u043C\u043E\u0441\u0442\u0456\u0439\u043D\u043E. \u0423\u0432\u0456\u043C\u043A\u043D\u0456\u0442\u044C "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438" \u0432\u0438\u0449\u0435 \u0430\u0431\u043E \u0441\u043A\u043E\u0440\u0438\u0441\u0442\u0430\u0439\u0442\u0435\u0441\u044F \u043A\u043E\u043C\u0430\u043D\u0434\u043E\u044E "\u041E\u043D\u043E\u0432\u0438\u0442\u0438 \u0434\u0430\u0442\u0438 \u0432 \u043F\u043E\u0442\u043E\u0447\u043D\u043E\u043C\u0443 \u0444\u0430\u0439\u043B\u0456" \u0447\u0438 \u043C\u0430\u0441\u043E\u0432\u0438\u043C\u0438 \u0456\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0430\u043C\u0438.'
+      },
       created: {
         enableName: "\u0412\u0456\u0434\u0441\u0442\u0435\u0436\u0443\u0432\u0430\u0442\u0438 \u0434\u0430\u0442\u0443 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F",
-        enableDesc: "\u0414\u043E\u0434\u0430\u0432\u0430\u0442\u0438 \u0434\u0430\u0442\u0443 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0430\u043C, \u0443 \u044F\u043A\u0438\u0445 \u0457\u0457 \u0449\u0435 \u043D\u0435\u043C\u0430\u0454.",
+        enableDesc: "\u0414\u043E\u0434\u0430\u0432\u0430\u0442\u0438 \u0434\u0430\u0442\u0443 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0430\u043C, \u0443 \u044F\u043A\u0438\u0445 \u0457\u0457 \u0449\u0435 \u043D\u0435\u043C\u0430\u0454. \u0412\u043E\u043D\u0430 \u0434\u043E\u0434\u0430\u0454\u0442\u044C\u0441\u044F \u043F\u0456\u0434 \u0447\u0430\u0441 \u043F\u0435\u0440\u0448\u043E\u0433\u043E \u0440\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u043D\u043D\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0438.",
         propertyName: "\u0412\u043B\u0430\u0441\u0442\u0438\u0432\u0456\u0441\u0442\u044C \u0434\u043B\u044F \u0434\u0430\u0442\u0438 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F",
         propertyDesc: "\u0406\u043C'\u044F \u0432\u043B\u0430\u0441\u0442\u0438\u0432\u043E\u0441\u0442\u0456, \u0443 \u044F\u043A\u0443 \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u0454\u0442\u044C\u0441\u044F \u0434\u0430\u0442\u0430 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F.",
         propertyPlaceholder: "Created"
@@ -13541,9 +13758,12 @@ var STRINGS_UK = {
     },
     behavior: {
       heading: "\u041F\u043E\u0432\u0435\u0434\u0456\u043D\u043A\u0430",
-      autoUpdate: {
-        name: "\u0410\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F",
-        desc: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u043E \u043E\u043D\u043E\u0432\u043B\u044E\u0432\u0430\u0442\u0438 \u0434\u0430\u0442\u0438 \u043F\u0456\u0434 \u0447\u0430\u0441 \u0440\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u043D\u043D\u044F \u043D\u043E\u0442\u0430\u0442\u043A\u0438. \u0422\u0430\u043A\u043E\u0436 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u0437 \u043F\u0430\u043B\u0456\u0442\u0440\u0438 \u043A\u043E\u043C\u0430\u043D\u0434."
+      statusBarMode: {
+        name: "\u0406\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440 \u0443 \u0440\u044F\u0434\u043A\u0443 \u0441\u0442\u0430\u043D\u0443",
+        desc: "\u041A\u043E\u043B\u0438 \u043F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0432 \u0440\u044F\u0434\u043A\u0443 \u0441\u0442\u0430\u043D\u0443, \u0447\u0438 \u0432\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438. \u041D\u0430\u0442\u0438\u0441\u043D\u0456\u0442\u044C \u043D\u0430 \u0456\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440, \u0449\u043E\u0431 \u0443\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438 \u0430\u0431\u043E \u0432\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0457\u0445. \u0420\u044F\u0434\u043E\u043A \u0441\u0442\u0430\u043D\u0443 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0438\u0439 \u043D\u0430 \u043C\u043E\u0431\u0456\u043B\u044C\u043D\u0438\u0445 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u044F\u0445.",
+        optionAlways: "\u0417\u0430\u0432\u0436\u0434\u0438",
+        optionWhenInactive: "\u041B\u0438\u0448\u0435 \u043A\u043E\u043B\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E \u0430\u0431\u043E \u043F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0435\u043D\u043E",
+        optionNever: "\u041D\u0456\u043A\u043E\u043B\u0438"
       },
       minSeconds: {
         name: "\u041C\u0456\u043D\u0456\u043C\u0443\u043C \u0441\u0435\u043A\u0443\u043D\u0434 \u043C\u0456\u0436 \u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F\u043C\u0438",
@@ -13725,8 +13945,8 @@ var STRINGS_UK = {
       overrideDesc: "\u0417\u0430\u043F\u043E\u0432\u043D\u0438\u0442\u0438 \u043B\u0438\u0448\u0435 \u0432\u0456\u0434\u0441\u0443\u0442\u043D\u0456 \u0434\u0430\u0442\u0438 \u0430\u0431\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u043F\u0438\u0441\u0430\u0442\u0438 \u043D\u0430\u044F\u0432\u043D\u0456.",
       overrideOptionFillMissing: "\u041B\u0438\u0448\u0435 \u0432\u0456\u0434\u0441\u0443\u0442\u043D\u0456 (\u0431\u0435\u0437\u043F\u0435\u0447\u043D\u043E)",
       overrideOptionOverwriteAll: "\u041F\u0435\u0440\u0435\u0437\u0430\u043F\u0438\u0441\u0430\u0442\u0438 \u0432\u0441\u0456 (\u0437\u0430\u043C\u0456\u043D\u044E\u0454 \u043D\u0430\u044F\u0432\u043D\u0456)",
-      autoUpdateNoteTitle: "\u041F\u0440\u0438\u043C\u0456\u0442\u043A\u0430 \u043F\u0440\u043E \u0430\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F:",
-      autoUpdateNoteBody: "\u042F\u043A\u0449\u043E \u0430\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0431\u0443\u043B\u043E \u0430\u043A\u0442\u0438\u0432\u043D\u0438\u043C, \u0432\u043B\u0430\u0441\u043D\u0456 \u0434\u0430\u0442\u0438 \u0444\u0430\u0439\u043B\u0443 \u043D\u0430 \u0434\u0438\u0441\u043A\u0443 \u043C\u043E\u0436\u0443\u0442\u044C \u0443\u0436\u0435 \u0432\u0456\u0434\u043E\u0431\u0440\u0430\u0436\u0430\u0442\u0438 \u043F\u0440\u0430\u0432\u043A\u0438 \u0441\u0430\u043C\u043E\u0433\u043E \u043F\u043B\u0430\u0433\u0456\u043D\u0430, \u0430 \u043D\u0435 \u043F\u043E\u0447\u0430\u0442\u043A\u043E\u0432\u0456 \u0434\u0430\u0442\u0438. \u0414\u043B\u044F \u043D\u0430\u0439\u043A\u0440\u0430\u0449\u043E\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0443 \u0432\u0438\u043A\u043E\u0440\u0438\u0441\u0442\u043E\u0432\u0443\u0439\u0442\u0435 \u0446\u044E \u0444\u0443\u043D\u043A\u0446\u0456\u044E \u0434\u043E \u0432\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043D\u044F \u0430\u0432\u0442\u043E\u043E\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u0430\u0431\u043E \u043E\u0434\u0440\u0430\u0437\u0443 \u043F\u0456\u0441\u043B\u044F \u0432\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u043F\u043B\u0430\u0433\u0456\u043D\u0430.",
+      autoUpdateNoteTitle: "\u041F\u0440\u0438\u043C\u0456\u0442\u043A\u0430 \u043F\u0440\u043E \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438:",
+      autoUpdateNoteBody: "\u042F\u043A\u0449\u043E \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0456 \u0434\u0430\u0442\u0438 \u0431\u0443\u043B\u0438 \u0432\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u0456, \u0432\u043B\u0430\u0441\u043D\u0456 \u0434\u0430\u0442\u0438 \u0444\u0430\u0439\u043B\u0443 \u043D\u0430 \u0434\u0438\u0441\u043A\u0443 \u043C\u043E\u0436\u0443\u0442\u044C \u0443\u0436\u0435 \u0432\u0456\u0434\u043E\u0431\u0440\u0430\u0436\u0430\u0442\u0438 \u043F\u0440\u0430\u0432\u043A\u0438 \u0441\u0430\u043C\u043E\u0433\u043E \u043F\u043B\u0430\u0433\u0456\u043D\u0430, \u0430 \u043D\u0435 \u043F\u043E\u0447\u0430\u0442\u043A\u043E\u0432\u0456 \u0434\u0430\u0442\u0438. \u0414\u043B\u044F \u043D\u0430\u0439\u043A\u0440\u0430\u0449\u043E\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0443 \u0432\u0438\u043A\u043E\u0440\u0438\u0441\u0442\u043E\u0432\u0443\u0439\u0442\u0435 \u0446\u044E \u0444\u0443\u043D\u043A\u0446\u0456\u044E \u0434\u043E \u0432\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043D\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u0438\u0445 \u0434\u0430\u0442 \u0430\u0431\u043E \u043E\u0434\u0440\u0430\u0437\u0443 \u043F\u0456\u0441\u043B\u044F \u0432\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F \u043F\u043B\u0430\u0433\u0456\u043D\u0430.",
       warningTitleCreatedUnreliable: "\u0414\u0430\u0442\u0430 \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F \u0444\u0430\u0439\u043B\u0443 \u043D\u0435\u043D\u0430\u0434\u0456\u0439\u043D\u0430 \u043D\u0430 \u0434\u0435\u044F\u043A\u0438\u0445 \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0430\u0445",
       warningTitlePlatformNote: "\u041F\u0440\u0438\u043C\u0456\u0442\u043A\u0430 \u043F\u0440\u043E \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0443",
       platformMacWin: "macOS / Windows",
@@ -13869,12 +14089,14 @@ var STRINGS_VI = {
   },
   commands: {
     updateCurrentFile: "C\u1EADp nh\u1EADt ng\xE0y cho t\u1EC7p hi\u1EC7n t\u1EA1i",
-    toggleAutoUpdate: "B\u1EADt/t\u1EAFt t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt",
-    pauseAutoUpdate: "T\u1EA1m d\u1EEBng t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt trong 5 ph\xFAt"
+    toggleAutomaticDates: "B\u1EADt ho\u1EB7c t\u1EAFt ng\xE0y t\u1EF1 \u0111\u1ED9ng",
+    pauseAutomaticDates: "T\u1EA1m d\u1EEBng ng\xE0y t\u1EF1 \u0111\u1ED9ng trong 5 ph\xFAt"
   },
   statusBar: {
-    paused: "\u0110\xE3 t\u1EA1m d\u1EEBng",
-    pausedWithMinutes: "\u0110\xE3 t\u1EA1m d\u1EEBng ({remaining} ph\xFAt)"
+    on: "FDM: b\u1EADt",
+    off: "FDM: t\u1EAFt",
+    pausedWithMinutes: "FDM: \u0111\xE3 t\u1EA1m d\u1EEBng ({remaining} ph\xFAt)",
+    tooltip: "Frontmatter Date Manager: nh\u1EA5p \u0111\u1EC3 b\u1EADt ho\u1EB7c t\u1EAFt ng\xE0y t\u1EF1 \u0111\u1ED9ng"
   },
   notices: {
     inversionDetectedAndFixed: 'Frontmatter Date Manager: \u0111\xE3 ph\xE1t hi\u1EC7n v\xE0 s\u1EEDa c\xE1c ng\xE0y sai th\u1EE9 t\u1EF1. D\xF9ng "T\xECm c\xE1c ng\xE0y sai th\u1EE9 t\u1EF1" trong c\xE0i \u0111\u1EB7t \u0111\u1EC3 xem l\u1EA1i.',
@@ -13885,17 +14107,19 @@ var STRINGS_VI = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "T\u1EA5t c\u1EA3 c\xE1c ng\xE0y \u0111\xE3 \u0111\u01B0\u1EE3c \u0111i\u1EC1n \u0111\u1EA7y \u0111\u1EE7, v\xE0 ghi ch\xFA kh\xF4ng thay \u0111\u1ED5i k\u1EC3 t\u1EEB l\u1EA7n c\u1EADp nh\u1EADt g\u1EA7n nh\u1EA5t.",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "Kh\xF4ng th\u1EC3 c\u1EADp nh\u1EADt ng\xE0y: {reason}",
     failedToUpdate: "Kh\xF4ng th\u1EC3 c\u1EADp nh\u1EADt ng\xE0y.",
-    autoUpdateEnabled: "\u0110\xE3 b\u1EADt t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt",
-    autoUpdateDisabled: "\u0110\xE3 t\u1EAFt t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt",
-    autoUpdatePausedForMinutes: "\u0110\xE3 t\u1EA1m d\u1EEBng t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt trong {minutes} ph\xFAt. S\u1EBD t\u1EF1 \u0111\u1ED9ng ti\u1EBFp t\u1EE5c.",
-    autoUpdateResumed: "\u0110\xE3 ti\u1EBFp t\u1EE5c t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt.",
+    automaticDatesOn: "\u0110\xE3 b\u1EADt ng\xE0y t\u1EF1 \u0111\u1ED9ng.",
+    automaticDatesOff: "\u0110\xE3 t\u1EAFt ng\xE0y t\u1EF1 \u0111\u1ED9ng. Ng\xE0y gi\u1EDD \u0111\xE2y ch\u1EC9 thay \u0111\u1ED5i qua b\u1EA3ng l\u1EC7nh v\xE0 c\xE1c c\xF4ng c\u1EE5 h\xE0ng lo\u1EA1t.",
+    automaticDatesPausedForMinutes: "\u0110\xE3 t\u1EA1m d\u1EEBng ng\xE0y t\u1EF1 \u0111\u1ED9ng trong {minutes} ph\xFAt. S\u1EBD t\u1EF1 ti\u1EBFp t\u1EE5c.",
+    automaticDatesResumed: "Frontmatter Date Manager: \u0111\xE3 ti\u1EBFp t\u1EE5c ng\xE0y t\u1EF1 \u0111\u1ED9ng.",
+    nothingToPause: "Ng\xE0y t\u1EF1 \u0111\u1ED9ng \u0111ang t\u1EAFt, n\xEAn kh\xF4ng c\xF3 g\xEC \u0111\u1EC3 t\u1EA1m d\u1EEBng.",
+    automaticDatesOffSkipped: "Ng\xE0y t\u1EF1 \u0111\u1ED9ng \u0111ang t\u1EAFt, n\xEAn ghi ch\xFA n\xE0y kh\xF4ng \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt.",
     malformedFrontmatter: "Frontmatter Date Manager th\u1EA5t b\u1EA1i\nThu\u1ED9c t\xEDnh b\u1ECB l\u1ED7i \u0111\u1ECBnh d\u1EA1ng trong t\u1EC7p n\xE0y: {filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -13926,9 +14150,14 @@ var STRINGS_VI = {
     },
     dates: {
       enableNoneHint: "B\u1EADt \xEDt nh\u1EA5t m\u1ED9t ng\xE0y \u1EDF tr\xEAn \u0111\u1EC3 thi\u1EBFt l\u1EADp plugin.",
+      automatic: {
+        name: "Ng\xE0y t\u1EF1 \u0111\u1ED9ng",
+        desc: '\u0110\u1EC3 plugin t\u1EF1 gi\u1EEF c\xE1c ng\xE0y b\xEAn d\u01B0\u1EDBi lu\xF4n c\u1EADp nh\u1EADt: ng\xE0y t\u1EA1o \u0111\u01B0\u1EE3c th\xEAm v\xE0o l\u1EA7n ch\u1EC9nh s\u1EEDa \u0111\u1EA7u ti\xEAn c\u1EE7a ghi ch\xFA, ng\xE0y ch\u1EC9nh s\u1EEDa cu\u1ED1i \u1EDF m\u1ED7i l\u1EA7n ch\u1EC9nh s\u1EEDa, v\xE0 ng\xE0y m\u1EDF cu\u1ED1i khi b\u1EA1n m\u1EDF ghi ch\xFA. Khi t\u1EAFt, ng\xE0y ch\u1EC9 thay \u0111\u1ED5i qua l\u1EC7nh "C\u1EADp nh\u1EADt ng\xE0y cho t\u1EC7p hi\u1EC7n t\u1EA1i" v\xE0 c\xE1c c\xF4ng c\u1EE5 h\xE0ng lo\u1EA1t.',
+        offHint: 'Ng\xE0y t\u1EF1 \u0111\u1ED9ng \u0111ang t\u1EAFt, n\xEAn c\xE1c ng\xE0y \u1EDF tr\xEAn kh\xF4ng t\u1EF1 th\xEAm ho\u1EB7c c\u1EADp nh\u1EADt. H\xE3y b\u1EADt "Ng\xE0y t\u1EF1 \u0111\u1ED9ng" \u1EDF tr\xEAn, ho\u1EB7c d\xF9ng l\u1EC7nh "C\u1EADp nh\u1EADt ng\xE0y cho t\u1EC7p hi\u1EC7n t\u1EA1i" hay c\xE1c c\xF4ng c\u1EE5 h\xE0ng lo\u1EA1t.'
+      },
       created: {
         enableName: "Theo d\xF5i ng\xE0y t\u1EA1o",
-        enableDesc: "Th\xEAm ng\xE0y t\u1EA1o cho c\xE1c ghi ch\xFA ch\u01B0a c\xF3.",
+        enableDesc: "Th\xEAm ng\xE0y t\u1EA1o cho c\xE1c ghi ch\xFA ch\u01B0a c\xF3. Ng\xE0y n\xE0y \u0111\u01B0\u1EE3c th\xEAm v\xE0o l\u1EA7n ch\u1EC9nh s\u1EEDa \u0111\u1EA7u ti\xEAn c\u1EE7a ghi ch\xFA.",
         propertyName: "Thu\u1ED9c t\xEDnh ng\xE0y t\u1EA1o",
         propertyDesc: "T\xEAn thu\u1ED9c t\xEDnh n\u01A1i l\u01B0u ng\xE0y t\u1EA1o.",
         propertyPlaceholder: "Created"
@@ -13979,9 +14208,12 @@ var STRINGS_VI = {
     },
     behavior: {
       heading: "H\xE0nh vi",
-      autoUpdate: {
-        name: "T\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt",
-        desc: "T\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt ng\xE0y khi b\u1EA1n ch\u1EC9nh s\u1EEDa ghi ch\xFA. C\u0169ng c\xF3 s\u1EB5n t\u1EEB b\u1EA3ng l\u1EC7nh."
+      statusBarMode: {
+        name: "Ch\u1EC9 b\xE1o thanh tr\u1EA1ng th\xE1i",
+        desc: "Khi n\xE0o hi\u1EC3n th\u1ECB tr\xEAn thanh tr\u1EA1ng th\xE1i vi\u1EC7c ng\xE0y t\u1EF1 \u0111\u1ED9ng c\xF3 \u0111ang b\u1EADt hay kh\xF4ng. Nh\u1EA5p v\xE0o ch\u1EC9 b\xE1o \u0111\u1EC3 b\u1EADt ho\u1EB7c t\u1EAFt. Thanh tr\u1EA1ng th\xE1i kh\xF4ng c\xF3 tr\xEAn di \u0111\u1ED9ng.",
+        optionAlways: "Lu\xF4n lu\xF4n",
+        optionWhenInactive: "Ch\u1EC9 khi t\u1EAFt ho\u1EB7c t\u1EA1m d\u1EEBng",
+        optionNever: "Kh\xF4ng bao gi\u1EDD"
       },
       minSeconds: {
         name: "S\u1ED1 gi\xE2y t\u1ED1i thi\u1EC3u gi\u1EEFa c\xE1c l\u1EA7n c\u1EADp nh\u1EADt",
@@ -14163,8 +14395,8 @@ var STRINGS_VI = {
       overrideDesc: "Ch\u1EC9 \u0111i\u1EC1n c\xE1c ng\xE0y c\xF2n thi\u1EBFu, ho\u1EB7c ghi \u0111\xE8 c\xE1c ng\xE0y hi\u1EC7n c\xF3.",
       overrideOptionFillMissing: "Ch\u1EC9 \u0111i\u1EC1n ng\xE0y thi\u1EBFu (an to\xE0n)",
       overrideOptionOverwriteAll: "Ghi \u0111\xE8 t\u1EA5t c\u1EA3 (thay th\u1EBF ng\xE0y hi\u1EC7n c\xF3)",
-      autoUpdateNoteTitle: "L\u01B0u \xFD v\u1EC1 t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt:",
-      autoUpdateNoteBody: "N\u1EBFu t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt \u0111\xE3 ho\u1EA1t \u0111\u1ED9ng, ng\xE0y c\u1EE7a ch\xEDnh t\u1EC7p tr\xEAn \u0111\u0129a c\xF3 th\u1EC3 \u0111\xE3 ph\u1EA3n \xE1nh c\xE1c ch\u1EC9nh s\u1EEDa c\u1EE7a plugin, kh\xF4ng ph\u1EA3i ng\xE0y g\u1ED1c. \u0110\u1EC3 c\xF3 k\u1EBFt qu\u1EA3 t\u1ED1t nh\u1EA5t, h\xE3y d\xF9ng t\xEDnh n\u0103ng n\xE0y tr\u01B0\u1EDBc khi b\u1EADt t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt ho\u1EB7c ngay sau khi c\xE0i plugin.",
+      autoUpdateNoteTitle: "L\u01B0u \xFD v\u1EC1 ng\xE0y t\u1EF1 \u0111\u1ED9ng:",
+      autoUpdateNoteBody: "N\u1EBFu ng\xE0y t\u1EF1 \u0111\u1ED9ng \u0111\xE3 b\u1EADt, ng\xE0y c\u1EE7a ch\xEDnh t\u1EC7p tr\xEAn \u0111\u0129a c\xF3 th\u1EC3 \u0111\xE3 ph\u1EA3n \xE1nh c\xE1c ch\u1EC9nh s\u1EEDa c\u1EE7a plugin, kh\xF4ng ph\u1EA3i ng\xE0y g\u1ED1c. \u0110\u1EC3 c\xF3 k\u1EBFt qu\u1EA3 t\u1ED1t nh\u1EA5t, h\xE3y d\xF9ng t\xEDnh n\u0103ng n\xE0y tr\u01B0\u1EDBc khi b\u1EADt ng\xE0y t\u1EF1 \u0111\u1ED9ng ho\u1EB7c ngay sau khi c\xE0i plugin.",
       warningTitleCreatedUnreliable: "Ng\xE0y t\u1EA1o c\u1EE7a t\u1EC7p kh\xF4ng \u0111\xE1ng tin c\u1EADy tr\xEAn m\u1ED9t s\u1ED1 n\u1EC1n t\u1EA3ng",
       warningTitlePlatformNote: "L\u01B0u \xFD v\u1EC1 n\u1EC1n t\u1EA3ng",
       platformMacWin: "macOS / Windows",
@@ -14307,12 +14539,14 @@ var STRINGS_ZH_CN = {
   },
   commands: {
     updateCurrentFile: "\u66F4\u65B0\u5F53\u524D\u6587\u4EF6\u7684\u65E5\u671F",
-    toggleAutoUpdate: "\u5F00\u542F/\u5173\u95ED\u81EA\u52A8\u66F4\u65B0",
-    pauseAutoUpdate: "\u6682\u505C\u81EA\u52A8\u66F4\u65B0 5 \u5206\u949F"
+    toggleAutomaticDates: "\u5F00\u542F\u6216\u5173\u95ED\u81EA\u52A8\u65E5\u671F",
+    pauseAutomaticDates: "\u6682\u505C\u81EA\u52A8\u65E5\u671F 5 \u5206\u949F"
   },
   statusBar: {
-    paused: "\u5DF2\u6682\u505C",
-    pausedWithMinutes: "\u5DF2\u6682\u505C\uFF08{remaining} \u5206\u949F\uFF09"
+    on: "FDM\uFF1A\u5F00\u542F",
+    off: "FDM\uFF1A\u5173\u95ED",
+    pausedWithMinutes: "FDM\uFF1A\u5DF2\u6682\u505C\uFF08{remaining} \u5206\u949F\uFF09",
+    tooltip: "Frontmatter Date Manager\uFF1A\u70B9\u51FB\u5F00\u542F\u6216\u5173\u95ED\u81EA\u52A8\u65E5\u671F"
   },
   notices: {
     inversionDetectedAndFixed: "Frontmatter Date Manager\uFF1A\u68C0\u6D4B\u5230\u5E76\u5DF2\u4FEE\u590D\u987A\u5E8F\u9519\u8BEF\u7684\u65E5\u671F\u3002\u8BF7\u5728\u8BBE\u7F6E\u4E2D\u4F7F\u7528\u201C\u67E5\u627E\u987A\u5E8F\u9519\u8BEF\u7684\u65E5\u671F\u201D\u8FDB\u884C\u6838\u67E5\u3002",
@@ -14323,17 +14557,19 @@ var STRINGS_ZH_CN = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u6240\u6709\u65E5\u671F\u5747\u5DF2\u586B\u5199\uFF0C\u4E14\u7B14\u8BB0\u81EA\u4E0A\u6B21\u66F4\u65B0\u4EE5\u6765\u672A\u53D1\u751F\u53D8\u5316\u3002",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u66F4\u65B0\u65E5\u671F\u5931\u8D25\uFF1A{reason}",
     failedToUpdate: "\u66F4\u65B0\u65E5\u671F\u5931\u8D25\u3002",
-    autoUpdateEnabled: "\u81EA\u52A8\u66F4\u65B0\u5DF2\u5F00\u542F",
-    autoUpdateDisabled: "\u81EA\u52A8\u66F4\u65B0\u5DF2\u5173\u95ED",
-    autoUpdatePausedForMinutes: "\u81EA\u52A8\u66F4\u65B0\u5DF2\u6682\u505C {minutes} \u5206\u949F\uFF0C\u5C06\u81EA\u52A8\u6062\u590D\u3002",
-    autoUpdateResumed: "\u81EA\u52A8\u66F4\u65B0\u5DF2\u6062\u590D\u3002",
+    automaticDatesOn: "\u81EA\u52A8\u65E5\u671F\u5DF2\u5F00\u542F\u3002",
+    automaticDatesOff: "\u81EA\u52A8\u65E5\u671F\u5DF2\u5173\u95ED\u3002\u73B0\u5728\u53EA\u80FD\u901A\u8FC7\u547D\u4EE4\u9762\u677F\u548C\u6279\u91CF\u5DE5\u5177\u66F4\u6539\u65E5\u671F\u3002",
+    automaticDatesPausedForMinutes: "\u81EA\u52A8\u65E5\u671F\u5DF2\u6682\u505C {minutes} \u5206\u949F\uFF0C\u5C06\u81EA\u52A8\u6062\u590D\u3002",
+    automaticDatesResumed: "Frontmatter Date Manager\uFF1A\u81EA\u52A8\u65E5\u671F\u5DF2\u6062\u590D\u3002",
+    nothingToPause: "\u81EA\u52A8\u65E5\u671F\u5DF2\u5173\u95ED\uFF0C\u6CA1\u6709\u53EF\u6682\u505C\u7684\u5185\u5BB9\u3002",
+    automaticDatesOffSkipped: "\u81EA\u52A8\u65E5\u671F\u5DF2\u5173\u95ED\uFF0C\u56E0\u6B64\u672A\u66F4\u65B0\u6B64\u7B14\u8BB0\u3002",
     malformedFrontmatter: "Frontmatter Date Manager \u5931\u8D25\n\u8BE5\u6587\u4EF6\u7684\u5C5E\u6027\u683C\u5F0F\u6709\u8BEF\uFF1A{filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -14364,9 +14600,14 @@ var STRINGS_ZH_CN = {
     },
     dates: {
       enableNoneHint: "\u8BF7\u81F3\u5C11\u5F00\u542F\u4E0A\u65B9\u7684\u4E00\u9879\u65E5\u671F\u6765\u8BBE\u7F6E\u63D2\u4EF6\u3002",
+      automatic: {
+        name: "\u81EA\u52A8\u65E5\u671F",
+        desc: "\u8BA9\u63D2\u4EF6\u81EA\u52A8\u4FDD\u6301\u4EE5\u4E0B\u65E5\u671F\u4E3A\u6700\u65B0\uFF1A\u521B\u5EFA\u65E5\u671F\u5728\u7B14\u8BB0\u9996\u6B21\u7F16\u8F91\u65F6\u6DFB\u52A0\uFF0C\u6700\u540E\u7F16\u8F91\u65E5\u671F\u5728\u6BCF\u6B21\u7F16\u8F91\u65F6\u66F4\u65B0\uFF0C\u6700\u540E\u6253\u5F00\u65E5\u671F\u5728\u6253\u5F00\u7B14\u8BB0\u65F6\u6DFB\u52A0\u3002\u5173\u95ED\u540E\uFF0C\u65E5\u671F\u53EA\u80FD\u901A\u8FC7\u201C\u66F4\u65B0\u5F53\u524D\u6587\u4EF6\u7684\u65E5\u671F\u201D\u547D\u4EE4\u548C\u6279\u91CF\u5DE5\u5177\u66F4\u6539\u3002",
+        offHint: "\u81EA\u52A8\u65E5\u671F\u5DF2\u5173\u95ED\uFF0C\u56E0\u6B64\u4E0A\u65B9\u7684\u65E5\u671F\u4E0D\u4F1A\u81EA\u52A8\u6DFB\u52A0\u6216\u66F4\u65B0\u3002\u8BF7\u5728\u4E0A\u65B9\u5F00\u542F\u201C\u81EA\u52A8\u65E5\u671F\u201D\uFF0C\u6216\u4F7F\u7528\u201C\u66F4\u65B0\u5F53\u524D\u6587\u4EF6\u7684\u65E5\u671F\u201D\u547D\u4EE4\u6216\u6279\u91CF\u5DE5\u5177\u3002"
+      },
       created: {
         enableName: "\u8DDF\u8E2A\u521B\u5EFA\u65E5\u671F",
-        enableDesc: "\u4E3A\u8FD8\u6CA1\u6709\u521B\u5EFA\u65E5\u671F\u7684\u7B14\u8BB0\u6DFB\u52A0\u521B\u5EFA\u65E5\u671F\u3002",
+        enableDesc: "\u4E3A\u8FD8\u6CA1\u6709\u521B\u5EFA\u65E5\u671F\u7684\u7B14\u8BB0\u6DFB\u52A0\u521B\u5EFA\u65E5\u671F\u3002\u8BE5\u65E5\u671F\u5728\u7B14\u8BB0\u9996\u6B21\u7F16\u8F91\u65F6\u6DFB\u52A0\u3002",
         propertyName: "\u521B\u5EFA\u65E5\u671F\u5C5E\u6027",
         propertyDesc: "\u4FDD\u5B58\u521B\u5EFA\u65E5\u671F\u7684\u5C5E\u6027\u540D\u3002",
         propertyPlaceholder: "Created"
@@ -14417,9 +14658,12 @@ var STRINGS_ZH_CN = {
     },
     behavior: {
       heading: "\u884C\u4E3A",
-      autoUpdate: {
-        name: "\u81EA\u52A8\u66F4\u65B0",
-        desc: "\u7F16\u8F91\u7B14\u8BB0\u65F6\u81EA\u52A8\u66F4\u65B0\u65E5\u671F\u3002\u4E5F\u53EF\u4ECE\u547D\u4EE4\u9762\u677F\u4F7F\u7528\u3002"
+      statusBarMode: {
+        name: "\u72B6\u6001\u680F\u6307\u793A\u5668",
+        desc: "\u4F55\u65F6\u5728\u72B6\u6001\u680F\u663E\u793A\u81EA\u52A8\u65E5\u671F\u662F\u5426\u5F00\u542F\u3002\u70B9\u51FB\u6307\u793A\u5668\u53EF\u5C06\u5176\u5F00\u542F\u6216\u5173\u95ED\u3002\u72B6\u6001\u680F\u5728\u79FB\u52A8\u7AEF\u4E0D\u53EF\u7528\u3002",
+        optionAlways: "\u59CB\u7EC8",
+        optionWhenInactive: "\u4EC5\u5728\u5173\u95ED\u6216\u6682\u505C\u65F6",
+        optionNever: "\u4ECE\u4E0D"
       },
       minSeconds: {
         name: "\u66F4\u65B0\u4E4B\u95F4\u7684\u6700\u5C11\u79D2\u6570",
@@ -14601,8 +14845,8 @@ var STRINGS_ZH_CN = {
       overrideDesc: "\u53EA\u586B\u5199\u7F3A\u5931\u7684\u65E5\u671F\uFF0C\u6216\u8986\u76D6\u5DF2\u6709\u7684\u65E5\u671F\u3002",
       overrideOptionFillMissing: "\u4EC5\u586B\u5199\u7F3A\u5931\uFF08\u5B89\u5168\uFF09",
       overrideOptionOverwriteAll: "\u5168\u90E8\u8986\u76D6\uFF08\u66FF\u6362\u5DF2\u6709\u7684\uFF09",
-      autoUpdateNoteTitle: "\u5173\u4E8E\u81EA\u52A8\u66F4\u65B0\u7684\u8BF4\u660E\uFF1A",
-      autoUpdateNoteBody: "\u5982\u679C\u81EA\u52A8\u66F4\u65B0\u4E00\u76F4\u5904\u4E8E\u6D3B\u52A8\u72B6\u6001\uFF0C\u6587\u4EF6\u5728\u78C1\u76D8\u4E0A\u81EA\u8EAB\u7684\u65E5\u671F\u53EF\u80FD\u5DF2\u7ECF\u53CD\u6620\u7684\u662F\u63D2\u4EF6\u81EA\u5DF1\u7684\u7F16\u8F91\uFF0C\u800C\u975E\u539F\u59CB\u65E5\u671F\u3002\u4E3A\u83B7\u5F97\u6700\u4F73\u6548\u679C\uFF0C\u8BF7\u5728\u5F00\u542F\u81EA\u52A8\u66F4\u65B0\u4E4B\u524D\uFF0C\u6216\u5B89\u88C5\u63D2\u4EF6\u540E\u7ACB\u5373\u4F7F\u7528\u6B64\u529F\u80FD\u3002",
+      autoUpdateNoteTitle: "\u5173\u4E8E\u81EA\u52A8\u65E5\u671F\u7684\u8BF4\u660E\uFF1A",
+      autoUpdateNoteBody: "\u5982\u679C\u81EA\u52A8\u65E5\u671F\u4E00\u76F4\u5904\u4E8E\u5F00\u542F\u72B6\u6001\uFF0C\u6587\u4EF6\u5728\u78C1\u76D8\u4E0A\u81EA\u8EAB\u7684\u65E5\u671F\u53EF\u80FD\u5DF2\u7ECF\u53CD\u6620\u7684\u662F\u63D2\u4EF6\u81EA\u5DF1\u7684\u7F16\u8F91\uFF0C\u800C\u975E\u539F\u59CB\u65E5\u671F\u3002\u4E3A\u83B7\u5F97\u6700\u4F73\u6548\u679C\uFF0C\u8BF7\u5728\u5F00\u542F\u81EA\u52A8\u65E5\u671F\u4E4B\u524D\uFF0C\u6216\u5B89\u88C5\u63D2\u4EF6\u540E\u7ACB\u5373\u4F7F\u7528\u6B64\u529F\u80FD\u3002",
       warningTitleCreatedUnreliable: "\u6587\u4EF6\u7684\u521B\u5EFA\u65E5\u671F\u5728\u67D0\u4E9B\u5E73\u53F0\u4E0A\u4E0D\u53EF\u9760",
       warningTitlePlatformNote: "\u5E73\u53F0\u8BF4\u660E",
       platformMacWin: "macOS / Windows",
@@ -14745,12 +14989,14 @@ var STRINGS_ZH_TW = {
   },
   commands: {
     updateCurrentFile: "\u66F4\u65B0\u76EE\u524D\u6A94\u6848\u7684\u65E5\u671F",
-    toggleAutoUpdate: "\u958B\u555F\uFF0F\u95DC\u9589\u81EA\u52D5\u66F4\u65B0",
-    pauseAutoUpdate: "\u66AB\u505C\u81EA\u52D5\u66F4\u65B0 5 \u5206\u9418"
+    toggleAutomaticDates: "\u958B\u555F\u6216\u95DC\u9589\u81EA\u52D5\u65E5\u671F",
+    pauseAutomaticDates: "\u66AB\u505C\u81EA\u52D5\u65E5\u671F 5 \u5206\u9418"
   },
   statusBar: {
-    paused: "\u5DF2\u66AB\u505C",
-    pausedWithMinutes: "\u5DF2\u66AB\u505C\uFF08{remaining} \u5206\u9418\uFF09"
+    on: "FDM\uFF1A\u958B\u555F",
+    off: "FDM\uFF1A\u95DC\u9589",
+    pausedWithMinutes: "FDM\uFF1A\u5DF2\u66AB\u505C\uFF08{remaining} \u5206\u9418\uFF09",
+    tooltip: "Frontmatter Date Manager\uFF1A\u6309\u4E00\u4E0B\u5373\u53EF\u958B\u555F\u6216\u95DC\u9589\u81EA\u52D5\u65E5\u671F"
   },
   notices: {
     inversionDetectedAndFixed: "Frontmatter Date Manager\uFF1A\u5075\u6E2C\u5230\u4E26\u5DF2\u4FEE\u6B63\u9806\u5E8F\u932F\u8AA4\u7684\u65E5\u671F\u3002\u8ACB\u5728\u8A2D\u5B9A\u4E2D\u4F7F\u7528\u300C\u5C0B\u627E\u9806\u5E8F\u932F\u8AA4\u7684\u65E5\u671F\u300D\u9032\u884C\u6AA2\u67E5\u3002",
@@ -14761,17 +15007,19 @@ var STRINGS_ZH_TW = {
     ignoredByFilterRule: "This file is excluded by a rule in 'Files and folders to skip'.",
     ignoredCanvas: "Canvas files are not supported.",
     ignoredEmpty: "This file is empty, so there is nothing to date.",
-    ignoredUnchanged: "No content change detected since the last update.",
+    ignoredUnchanged: "\u6240\u6709\u65E5\u671F\u90FD\u5DF2\u586B\u5BEB\u5B8C\u6210\uFF0C\u4E14\u6B64\u7B46\u8A18\u81EA\u4E0A\u6B21\u66F4\u65B0\u5F8C\u672A\u66FE\u8B8A\u66F4\u3002",
     ignoredNoDateKeys: "No date property names are configured in the plugin settings.",
     ignoredInvalidFileTimes: "The file's creation or modification time could not be read.",
     ignoredNotMarkdown: "Only Markdown notes get date properties.",
     excalidrawHasUnsavedChanges: "The drawing has unsaved changes - dates will update after Excalidraw saves it.",
     failedToUpdateWithReason: "\u66F4\u65B0\u65E5\u671F\u5931\u6557\uFF1A{reason}",
     failedToUpdate: "\u66F4\u65B0\u65E5\u671F\u5931\u6557\u3002",
-    autoUpdateEnabled: "\u81EA\u52D5\u66F4\u65B0\u5DF2\u958B\u555F",
-    autoUpdateDisabled: "\u81EA\u52D5\u66F4\u65B0\u5DF2\u95DC\u9589",
-    autoUpdatePausedForMinutes: "\u81EA\u52D5\u66F4\u65B0\u5DF2\u66AB\u505C {minutes} \u5206\u9418\uFF0C\u5C07\u81EA\u52D5\u6062\u5FA9\u3002",
-    autoUpdateResumed: "\u81EA\u52D5\u66F4\u65B0\u5DF2\u6062\u5FA9\u3002",
+    automaticDatesOn: "\u81EA\u52D5\u65E5\u671F\u5DF2\u958B\u555F\u3002",
+    automaticDatesOff: "\u81EA\u52D5\u65E5\u671F\u5DF2\u95DC\u9589\u3002\u65E5\u671F\u73FE\u5728\u50C5\u80FD\u900F\u904E\u547D\u4EE4\u9762\u677F\u548C\u6279\u6B21\u5DE5\u5177\u8B8A\u66F4\u3002",
+    automaticDatesPausedForMinutes: "\u81EA\u52D5\u65E5\u671F\u5DF2\u66AB\u505C {minutes} \u5206\u9418\uFF0C\u5C07\u81EA\u52D5\u6062\u5FA9\u3002",
+    automaticDatesResumed: "Frontmatter Date Manager\uFF1A\u81EA\u52D5\u65E5\u671F\u5DF2\u6062\u5FA9\u3002",
+    nothingToPause: "\u81EA\u52D5\u65E5\u671F\u5DF2\u95DC\u9589\uFF0C\u6C92\u6709\u53EF\u66AB\u505C\u7684\u9805\u76EE\u3002",
+    automaticDatesOffSkipped: "\u81EA\u52D5\u65E5\u671F\u5DF2\u95DC\u9589\uFF0C\u56E0\u6B64\u672A\u66F4\u65B0\u6B64\u7B46\u8A18\u3002",
     malformedFrontmatter: "Frontmatter Date Manager \u5931\u6557\n\u6B64\u6A94\u6848\u7684\u5C6C\u6027\u683C\u5F0F\u4E0D\u6B63\u78BA\uFF1A{filePath}\n\n{message}"
   },
   bulkChrome: {
@@ -14802,9 +15050,14 @@ var STRINGS_ZH_TW = {
     },
     dates: {
       enableNoneHint: "\u8ACB\u5728\u4E0A\u65B9\u81F3\u5C11\u958B\u555F\u4E00\u500B\u65E5\u671F\uFF0C\u4EE5\u8A2D\u5B9A\u6B64\u5916\u639B\u3002",
+      automatic: {
+        name: "\u81EA\u52D5\u65E5\u671F",
+        desc: "\u8B93\u5916\u639B\u81EA\u52D5\u5C07\u4E0B\u65B9\u7684\u65E5\u671F\u4FDD\u6301\u5728\u6700\u65B0\u72C0\u614B\uFF1A\u5EFA\u7ACB\u65E5\u671F\u6703\u5728\u7B46\u8A18\u9996\u6B21\u7DE8\u8F2F\u6642\u65B0\u589E\uFF0C\u4E0A\u6B21\u7DE8\u8F2F\u65E5\u671F\u6703\u5728\u6BCF\u6B21\u7DE8\u8F2F\u6642\u66F4\u65B0\uFF0C\u4E0A\u6B21\u958B\u555F\u65E5\u671F\u6703\u5728\u60A8\u958B\u555F\u7B46\u8A18\u6642\u65B0\u589E\u3002\u95DC\u9589\u5F8C\uFF0C\u65E5\u671F\u50C5\u80FD\u900F\u904E\u300C\u66F4\u65B0\u76EE\u524D\u6A94\u6848\u7684\u65E5\u671F\u300D\u547D\u4EE4\u548C\u6279\u6B21\u5DE5\u5177\u8B8A\u66F4\u3002",
+        offHint: "\u81EA\u52D5\u65E5\u671F\u5DF2\u95DC\u9589\uFF0C\u56E0\u6B64\u4E0A\u65B9\u7684\u65E5\u671F\u4E0D\u6703\u81EA\u52D5\u65B0\u589E\u6216\u66F4\u65B0\u3002\u8ACB\u5728\u4E0A\u65B9\u958B\u555F\u300C\u81EA\u52D5\u65E5\u671F\u300D\uFF0C\u6216\u4F7F\u7528\u300C\u66F4\u65B0\u76EE\u524D\u6A94\u6848\u7684\u65E5\u671F\u300D\u547D\u4EE4\u6216\u6279\u6B21\u5DE5\u5177\u3002"
+      },
       created: {
         enableName: "\u8FFD\u8E64\u5EFA\u7ACB\u65E5\u671F",
-        enableDesc: "\u70BA\u5C1A\u672A\u64C1\u6709\u5EFA\u7ACB\u65E5\u671F\u7684\u7B46\u8A18\u65B0\u589E\u5EFA\u7ACB\u65E5\u671F\u3002",
+        enableDesc: "\u70BA\u5C1A\u672A\u64C1\u6709\u5EFA\u7ACB\u65E5\u671F\u7684\u7B46\u8A18\u65B0\u589E\u5EFA\u7ACB\u65E5\u671F\u3002\u6B64\u65E5\u671F\u6703\u5728\u7B46\u8A18\u9996\u6B21\u7DE8\u8F2F\u6642\u65B0\u589E\u3002",
         propertyName: "\u5EFA\u7ACB\u65E5\u671F\u5C6C\u6027",
         propertyDesc: "\u5132\u5B58\u5EFA\u7ACB\u65E5\u671F\u7684\u5C6C\u6027\u540D\u7A31\u3002",
         propertyPlaceholder: "Created"
@@ -14855,9 +15108,12 @@ var STRINGS_ZH_TW = {
     },
     behavior: {
       heading: "\u884C\u70BA",
-      autoUpdate: {
-        name: "\u81EA\u52D5\u66F4\u65B0",
-        desc: "\u5728\u60A8\u7DE8\u8F2F\u7B46\u8A18\u6642\u81EA\u52D5\u66F4\u65B0\u65E5\u671F\u3002\u4E5F\u53EF\u5F9E\u547D\u4EE4\u9762\u677F\u4F7F\u7528\u3002"
+      statusBarMode: {
+        name: "\u72C0\u614B\u5217\u6307\u793A\u5668",
+        desc: "\u4F55\u6642\u5728\u72C0\u614B\u5217\u986F\u793A\u81EA\u52D5\u65E5\u671F\u662F\u5426\u5DF2\u958B\u555F\u3002\u6309\u4E00\u4E0B\u6307\u793A\u5668\u5373\u53EF\u958B\u555F\u6216\u95DC\u9589\u3002\u72C0\u614B\u5217\u5728\u884C\u52D5\u88DD\u7F6E\u4E0A\u7121\u6CD5\u4F7F\u7528\u3002",
+        optionAlways: "\u4E00\u5F8B\u986F\u793A",
+        optionWhenInactive: "\u50C5\u5728\u95DC\u9589\u6216\u66AB\u505C\u6642",
+        optionNever: "\u5F9E\u4E0D\u986F\u793A"
       },
       minSeconds: {
         name: "\u66F4\u65B0\u4E4B\u9593\u7684\u6700\u5C0F\u79D2\u6578",
@@ -15039,8 +15295,8 @@ var STRINGS_ZH_TW = {
       overrideDesc: "\u53EA\u586B\u5165\u7F3A\u5C11\u7684\u65E5\u671F\uFF0C\u6216\u8986\u5BEB\u73FE\u6709\u7684\u65E5\u671F\u3002",
       overrideOptionFillMissing: "\u53EA\u586B\u5165\u7F3A\u5C11\u7684\uFF08\u5B89\u5168\uFF09",
       overrideOptionOverwriteAll: "\u5168\u90E8\u8986\u5BEB\uFF08\u53D6\u4EE3\u73FE\u6709\u7684\uFF09",
-      autoUpdateNoteTitle: "\u95DC\u65BC\u81EA\u52D5\u66F4\u65B0\u7684\u6CE8\u610F\u4E8B\u9805\uFF1A",
-      autoUpdateNoteBody: "\u82E5\u81EA\u52D5\u66F4\u65B0\u4E00\u76F4\u8655\u65BC\u958B\u555F\u72C0\u614B\uFF0C\u6A94\u6848\u5728\u78C1\u789F\u4E0A\u81EA\u8EAB\u7684\u65E5\u671F\u53EF\u80FD\u5DF2\u53CD\u6620\u5916\u639B\u81EA\u5DF1\u7684\u7DE8\u8F2F\uFF0C\u800C\u975E\u539F\u59CB\u65E5\u671F\u3002\u70BA\u6C42\u6700\u4F73\u7D50\u679C\uFF0C\u8ACB\u5728\u958B\u555F\u81EA\u52D5\u66F4\u65B0\u524D\uFF0C\u6216\u525B\u5B89\u88DD\u5916\u639B\u5F8C\u4F7F\u7528\u6B64\u529F\u80FD\u3002",
+      autoUpdateNoteTitle: "\u95DC\u65BC\u81EA\u52D5\u65E5\u671F\u7684\u6CE8\u610F\u4E8B\u9805\uFF1A",
+      autoUpdateNoteBody: "\u82E5\u81EA\u52D5\u65E5\u671F\u4E00\u76F4\u8655\u65BC\u958B\u555F\u72C0\u614B\uFF0C\u6A94\u6848\u5728\u78C1\u789F\u4E0A\u81EA\u8EAB\u7684\u65E5\u671F\u53EF\u80FD\u5DF2\u53CD\u6620\u5916\u639B\u81EA\u5DF1\u7684\u7DE8\u8F2F\uFF0C\u800C\u975E\u539F\u59CB\u65E5\u671F\u3002\u70BA\u6C42\u6700\u4F73\u7D50\u679C\uFF0C\u8ACB\u5728\u958B\u555F\u81EA\u52D5\u65E5\u671F\u524D\uFF0C\u6216\u525B\u5B89\u88DD\u5916\u639B\u5F8C\u4F7F\u7528\u6B64\u529F\u80FD\u3002",
       warningTitleCreatedUnreliable: "\u6A94\u6848\u7684\u5EFA\u7ACB\u65E5\u671F\u5728\u67D0\u4E9B\u5E73\u53F0\u4E0A\u4E26\u4E0D\u53EF\u9760",
       warningTitlePlatformNote: "\u5E73\u53F0\u6CE8\u610F\u4E8B\u9805",
       platformMacWin: "macOS / Windows",
@@ -17179,6 +17435,7 @@ var DEFAULT_SETTINGS = {
   enableNumberProperties: false,
   enableCreateTime: true,
   enableAutoUpdate: true,
+  statusBarMode: "when-inactive",
   headerUpdated: "updated",
   headerCreated: "created",
   minSecondsBetweenSaves: 30,
@@ -17228,6 +17485,10 @@ function sanitizeSettings(raw) {
   if (!hashModes.includes(result.hashTrackingMode)) {
     result.hashTrackingMode = DEFAULT_SETTINGS.hashTrackingMode;
   }
+  const statusBarModes = ["always", "when-inactive", "never"];
+  if (!statusBarModes.includes(result.statusBarMode)) {
+    result.statusBarMode = DEFAULT_SETTINGS.statusBarMode;
+  }
   const strategies = [
     "disabled",
     "created-to-updated",
@@ -17272,6 +17533,7 @@ var FrontmatterDateManagerSettingsTab = class extends import_obsidian11.PluginSe
       this.introItem(),
       this.datesGroup(),
       this.noneEnabledHintItem(),
+      this.automaticDatesOffHintItem(),
       this.formattingGroup(),
       this.behaviorGroup(),
       // A list cannot nest inside a group (group items are settings/pages
@@ -17298,6 +17560,9 @@ var FrontmatterDateManagerSettingsTab = class extends import_obsidian11.PluginSe
         this.plugin.recompileFilterRules();
         break;
       case "enableAutoUpdate":
+        this.plugin.onAutomaticDatesChanged();
+        break;
+      case "statusBarMode":
         this.plugin.updateStatusBar();
         break;
       case "experimentalSkipRenameLinkUpdates":
@@ -17377,6 +17642,14 @@ var FrontmatterDateManagerSettingsTab = class extends import_obsidian11.PluginSe
     const d = strings.settings.dates;
     const s = () => this.plugin.settings;
     const items = [
+      // The master switch comes first: it governs every date row below it, and
+      // placing it with them (not two groups further down, under Behavior)
+      // is what makes that scope visible (issue #24).
+      {
+        name: d.automatic.name,
+        desc: d.automatic.desc,
+        control: { type: "toggle", key: "enableAutoUpdate" }
+      },
       {
         name: d.created.enableName,
         desc: d.created.enableDesc,
@@ -17484,6 +17757,25 @@ var FrontmatterDateManagerSettingsTab = class extends import_obsidian11.PluginSe
       }
     };
   }
+  // Shown while automatic dates are off but at least one date is enabled - the
+  // state issue #24's reporter could not diagnose. It is also the only
+  // signal on mobile, where plugins have no status bar.
+  automaticDatesOffHintItem() {
+    return {
+      name: "",
+      searchable: false,
+      visible: () => !this.plugin.settings.enableAutoUpdate && !this.allDatesOff(),
+      render: (setting) => {
+        const hintEl = setting.settingEl.createDiv({
+          // Second class is the stable e2e hook (the first is shared with the
+          // none-enabled hint).
+          cls: "frontmatter-date-manager-hint-message frontmatter-date-manager-automatic-off-hint",
+          text: strings.settings.dates.automatic.offHint
+        });
+        return () => void hintEl.remove();
+      }
+    };
+  }
   formattingGroup() {
     const f = strings.settings.formatting;
     const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -17518,9 +17810,18 @@ var FrontmatterDateManagerSettingsTab = class extends import_obsidian11.PluginSe
       visible: () => !this.allDatesOff(),
       items: [
         {
-          name: b.autoUpdate.name,
-          desc: b.autoUpdate.desc,
-          control: { type: "toggle", key: "enableAutoUpdate" }
+          name: b.statusBarMode.name,
+          desc: b.statusBarMode.desc,
+          control: {
+            type: "dropdown",
+            key: "statusBarMode",
+            defaultValue: DEFAULT_SETTINGS.statusBarMode,
+            options: {
+              "always": b.statusBarMode.optionAlways,
+              "when-inactive": b.statusBarMode.optionWhenInactive,
+              "never": b.statusBarMode.optionNever
+            }
+          }
         },
         {
           name: b.minSeconds.name,
@@ -18683,6 +18984,8 @@ function ignoreReasonToNotice(reason) {
       return strings.notices.ignoredNoDateKeys;
     case "invalid-file-times":
       return strings.notices.ignoredInvalidFileTimes;
+    case "automatic-dates-off":
+      return strings.notices.automaticDatesOffSkipped;
     case "no-path":
     case "not-markdown":
     case "not-a-file":
@@ -18703,11 +19006,19 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     // files still get stamped (see setupOnEditHandler).
     this.newFileModified = /* @__PURE__ */ new Set();
     // Per-path delay timers for newly created files. Tracked so they can be
-    // cleared on delete/unload before the deferred processing fires.
+    // cleared on delete/unload before the deferred processing fires, and
+    // re-armed with the remaining time when the file is renamed inside the
+    // window (the deadline is what makes "remaining" computable).
     this.newFileTimers = /* @__PURE__ */ new Map();
     // Timers are managed manually (not via registerInterval) because they need
     // individual clearing/re-setting. All are cleaned up in onunload().
     this.modifyTimers = /* @__PURE__ */ new Map();
+    // Paths whose pending pass (a timer in modifyTimers, or the pass that
+    // timer's coalescing absorbed) was requested by the manual command. One
+    // per-file timer serves both origins, so the origin cannot live in the
+    // timer's closure: an automatic debounce re-arming the timer must never
+    // downgrade a manual retry into automatic work that the master switch drops.
+    this.manualPending = /* @__PURE__ */ new Set();
     this.processingFiles = /* @__PURE__ */ new Set();
     // Tracks the mtime set by the last plugin write per file.
     // Used to detect self-triggered modify events (processFrontMatter fires modify
@@ -18786,6 +19097,9 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     this.log("loading plugin IN DEV");
     await this.loadSettings();
     this.setupOnEditHandler();
+    this.app.workspace.onLayoutReady(() => {
+      this.setupCreateHandler();
+    });
     this.setupFileOpenHandler();
     this.setupStatusBar();
     this.setupCommands();
@@ -18826,24 +19140,66 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
   }
   setupStatusBar() {
     this.statusBarEl = this.addStatusBarItem();
+    this.statusBarEl.addClass("frontmatter-date-manager-status");
+    this.statusBarEl.setAttribute("aria-label", strings.statusBar.tooltip);
     this.statusBarEl.onClickEvent(() => {
-      this.settings.enableAutoUpdate = !this.settings.enableAutoUpdate;
-      void this.saveSettings();
-      this.updateStatusBar();
+      void this.setAutomaticDates(!this.settings.enableAutoUpdate);
     });
     this.updateStatusBar();
   }
+  // The status bar is shared by every plugin, so its text carries the short
+  // "FDM" prefix to say whose indicator it is. The persistent off state wins
+  // over the timed pause: a pause is meaningless while automatic dates are off.
   updateStatusBar() {
-    if (this._pausedUntil > 0 && Date.now() < this._pausedUntil) {
+    let text;
+    let active = false;
+    if (!this.settings.enableAutoUpdate) {
+      text = strings.statusBar.off;
+    } else if (this.isPaused()) {
       const remaining = Math.ceil((this._pausedUntil - Date.now()) / 6e4);
-      this.statusBarEl.setText(
-        format2(strings.statusBar.pausedWithMinutes, { remaining })
-      );
-    } else if (!this.settings.enableAutoUpdate) {
-      this.statusBarEl.setText(strings.statusBar.paused);
+      text = format2(strings.statusBar.pausedWithMinutes, { remaining });
     } else {
-      this.statusBarEl.setText("");
+      text = strings.statusBar.on;
+      active = true;
     }
+    const mode = this.settings.statusBarMode;
+    const visible = mode === "always" || mode !== "never" && !active;
+    this.statusBarEl.setText(visible ? text : "");
+    this.statusBarEl.toggleClass(
+      "frontmatter-date-manager-status-hidden",
+      !visible
+    );
+  }
+  // The single gate for automatic writes: the "Automatic dates" master switch
+  // plus the timed pause. Checked when an event arrives AND again when queued
+  // work executes (handleFileChange, handleFileOpen), so switching off or
+  // pausing stops writes already waiting on a debounce/retry timer, not just
+  // future events. Deliberately no catch-up when it turns back on: a skipped
+  // pass does not refresh the hash, so the note's next edit still detects the
+  // change.
+  automaticDatesAllowed() {
+    return this.settings.enableAutoUpdate && !this.isPaused();
+  }
+  isPaused() {
+    return this._pausedUntil > 0 && Date.now() < this._pausedUntil;
+  }
+  // One write funnel for the master switch outside the settings tab (status
+  // bar click, toggle command). Refreshes the declarative settings tree too:
+  // it is a snapshot, so without update() an open settings tab keeps showing
+  // the old toggle position.
+  async setAutomaticDates(enabled) {
+    var _a;
+    this.settings.enableAutoUpdate = enabled;
+    this.onAutomaticDatesChanged();
+    (_a = this.settingsTab) == null ? void 0 : _a.update();
+    await this.saveSettings();
+  }
+  // Side effects of a master-switch change, shared with the settings tab's
+  // setControlValue funnel. An armed rename suppression holds a snapshot taken
+  // while automatic dates were on - drop it so "off" takes effect at once.
+  onAutomaticDatesChanged() {
+    if (!this.settings.enableAutoUpdate) this.cancelRenameSuppression();
+    this.updateStatusBar();
   }
   setupCommands() {
     this.addCommand({
@@ -18853,7 +19209,7 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
         const file = this.app.workspace.getActiveFile();
         if (file) {
           if (!checking) {
-            this.processFileWithLock(file).then((result) => {
+            this.processFileWithLock(file, "manual").then((result) => {
               if (result.status === "ok") {
                 new import_obsidian12.Notice(
                   result.wrote ? strings.notices.timestampsUpdated : result.deferred ? strings.notices.timestampsUpdateScheduled : result.blocked === "excalidraw" ? strings.notices.excalidrawHasUnsavedChanges : strings.notices.timestampsAlreadyCurrent
@@ -18881,25 +19237,28 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     });
     this.addCommand({
       id: "toggle-auto-update",
-      name: strings.commands.toggleAutoUpdate,
+      name: strings.commands.toggleAutomaticDates,
       callback: () => {
-        this.settings.enableAutoUpdate = !this.settings.enableAutoUpdate;
-        void this.saveSettings();
-        this.updateStatusBar();
+        const enabled = !this.settings.enableAutoUpdate;
+        void this.setAutomaticDates(enabled);
         new import_obsidian12.Notice(
-          this.settings.enableAutoUpdate ? strings.notices.autoUpdateEnabled : strings.notices.autoUpdateDisabled
+          enabled ? strings.notices.automaticDatesOn : strings.notices.automaticDatesOff
         );
       }
     });
     this.addCommand({
       id: "pause-auto-update",
-      name: strings.commands.pauseAutoUpdate,
+      name: strings.commands.pauseAutomaticDates,
       callback: () => {
+        if (!this.settings.enableAutoUpdate) {
+          new import_obsidian12.Notice(strings.notices.nothingToPause);
+          return;
+        }
         const PAUSE_MINUTES = 5;
         this._pausedUntil = Date.now() + PAUSE_MINUTES * 60 * 1e3;
         this.updateStatusBar();
         new import_obsidian12.Notice(
-          format2(strings.notices.autoUpdatePausedForMinutes, {
+          format2(strings.notices.automaticDatesPausedForMinutes, {
             minutes: PAUSE_MINUTES
           })
         );
@@ -18920,7 +19279,9 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
               this._pauseCountdownTimer = null;
             }
             this.updateStatusBar();
-            new import_obsidian12.Notice(strings.notices.autoUpdateResumed);
+            if (this.settings.enableAutoUpdate) {
+              new import_obsidian12.Notice(strings.notices.automaticDatesResumed);
+            }
           },
           PAUSE_MINUTES * 60 * 1e3
         );
@@ -19025,19 +19386,24 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     if (!trackExcalidraw && excalidrawClass === "unknown" && this.isExcalidrawContent(fileContent)) {
       return { ignored: true, reason: "excalidraw" };
     }
-    if (this.settings.enableContentHashCheck && !(options == null ? void 0 : options.skipHashCheck)) {
-      const entry = this.hashCache[file.path];
-      if (entry) {
-        entry.lastAccessed = Date.now();
-        const contentToHash = this.getContentForHashing(fileContent);
-        const sha = this.hashString(contentToHash);
-        if (sha === entry.hash) {
-          this.log("Ignoring file - SHA is the same");
-          return { ignored: true, reason: "unchanged" };
-        }
-      }
+    if (!(options == null ? void 0 : options.skipHashCheck) && this.isContentUnchanged(file, fileContent)) {
+      this.log("Ignoring file - SHA is the same");
+      return { ignored: true, reason: "unchanged" };
     }
     return { ignored: false, fileContent };
+  }
+  // True when change detection is on and the tracked content still hashes to
+  // the cached value, i.e. nothing changed since the plugin last looked. A
+  // missing cache entry is NOT "unchanged" (an unprocessed edit may be
+  // pending). Shared by shouldFileBeIgnored and the manual command's
+  // fill-missing path.
+  isContentUnchanged(file, fileContent) {
+    if (!this.settings.enableContentHashCheck) return false;
+    const entry = this.hashCache[file.path];
+    if (!entry) return false;
+    entry.lastAccessed = Date.now();
+    const sha = this.hashString(this.getContentForHashing(fileContent));
+    return sha === entry.hash;
   }
   shouldUpdateValue(currentMtime, updateHeader) {
     const nextUpdate = add(updateHeader, {
@@ -19197,15 +19563,32 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
   // fails CLOSED on any drift: semaphores missing/malformed, isDirty missing /
   // throwing / returning a non-boolean, or the view not mounted yet
   // (excalidrawAPI null) all count as blocked.
+  //
+  // Identity first, safety second (issue #22). Fail-closed applies only to a
+  // view PROVEN to show this file; a leaf that cannot be tied to any file is
+  // skipped, never a block for the whole vault. getLeavesOfType matches on
+  // getViewType(), so it also returns leaves with no file and no scene:
+  // - a DEFERRED leaf (public `isDeferred`, 1.7.2): every background tab that
+  //   was not shown when the layout was restored stays a DeferredView until
+  //   the user activates it - for days, not milliseconds;
+  // - a ghost pane ("This pane doesn't look like anything to me"), left in
+  //   place of a drawing tab when Excalidraw is disabled or fails to load;
+  // - a FileView between construction and loadFile() (`file` is null).
+  // None of them can lose strokes, and Excalidraw's own modifyEventHandler
+  // acts only on views whose `file.path` equals the written file - so a write
+  // cannot reach them. ExcalidrawView extends the shared TextFileView (the
+  // plugin requires the same `obsidian` module), so `instanceof FileView`
+  // holds across plugin bundles.
   excalidrawWriteBlock(file) {
     var _a;
     for (const leaf of this.app.workspace.getLeavesOfType(
       EXCALIDRAW_VIEW_TYPE
     )) {
-      const view = leaf.view;
-      const path = (_a = view.file) == null ? void 0 : _a.path;
-      if (typeof path !== "string") return "dirty";
-      if (path !== file.path) continue;
+      if (leaf.isDeferred) continue;
+      const candidate = leaf.view;
+      if (!(candidate instanceof import_obsidian12.FileView)) continue;
+      if (((_a = candidate.file) == null ? void 0 : _a.path) !== file.path) continue;
+      const view = candidate;
       const sem = view.semaphores;
       if (sem === null || typeof sem !== "object") return "dirty";
       const { saving, autosaving } = sem;
@@ -19234,13 +19617,22 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
   // share it.
   async getWriteBlock(file) {
     if (await this.hasUnsavedEditorChanges(file)) return "markdown";
+    if (this.classifyExcalidraw(file) === "not-drawing") return null;
     const excalidraw = this.excalidrawWriteBlock(file);
     if (excalidraw === "busy") return "excalidraw-busy";
     if (excalidraw === "dirty") return "excalidraw";
     return null;
   }
-  computeFrontmatterUpdates(file) {
+  // `fillMissingOnly` (manual command on a note whose content has not changed
+  // since the last pass): add a missing `created`/`updated` and nothing else.
+  // Without a content change there is no edit to date, so an existing
+  // `updated` is kept, the edit counter never moves, no rate-limit retry is
+  // scheduled, and the out-of-order fix is not applied (it would rewrite an
+  // existing value with no change to justify it - "Find out-of-order dates"
+  // stays the explicit tool for that).
+  computeFrontmatterUpdates(file, options) {
     var _a, _b, _c, _d, _e, _f;
+    const fillMissingOnly = (options == null ? void 0 : options.fillMissingOnly) === true;
     const updatedKey = this.settings.headerUpdated.trim();
     const createdKey = this.settings.headerCreated.trim();
     const mTime = this.parseDate(file.stat.mtime);
@@ -19262,7 +19654,8 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
       const candidate = this.formatDate(mTime);
       if (!existingUpdated) {
         result.updatedValue = candidate;
-        result.countedEdit = true;
+        if (!fillMissingOnly) result.countedEdit = true;
+      } else if (fillMissingOnly) {
       } else if (candidate !== void 0 && String(candidate) === String(existingUpdated)) {
       } else {
         const currentMTimeOnFile = this.parseDate(existingUpdated);
@@ -19282,7 +19675,7 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
       }
     }
     const strategy = (_c = this.settings.inversionFixStrategy) != null ? _c : "disabled";
-    if (strategy !== "disabled" && createdKey && updatedKey) {
+    if (!fillMissingOnly && strategy !== "disabled" && createdKey && updatedKey) {
       const finalCreatedRaw = (_d = result.createdValue) != null ? _d : cached == null ? void 0 : cached[createdKey];
       const finalUpdatedRaw = (_e = result.updatedValue) != null ? _e : cached == null ? void 0 : cached[updatedKey];
       if (finalCreatedRaw != null && finalUpdatedRaw != null) {
@@ -19306,9 +19699,12 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     }
     return result;
   }
-  async handleFileChange(file) {
+  async handleFileChange(file, origin = "auto") {
     if (!isTFile(file)) {
       return { status: "ignored", reason: "not-a-file" };
+    }
+    if (origin === "auto" && !this.automaticDatesAllowed()) {
+      return { status: "ignored", reason: "automatic-dates-off" };
     }
     const lastMtime = this.lastPluginWriteMtime.get(file.path);
     if (lastMtime !== void 0) {
@@ -19317,22 +19713,20 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
         return { status: "ok", wrote: false };
       }
     }
-    const checkResult = await this.shouldFileBeIgnored(file);
+    const checkResult = await this.shouldFileBeIgnored(
+      file,
+      origin === "manual" ? { skipHashCheck: true } : void 0
+    );
     if (checkResult.ignored) {
       return { status: "ignored", reason: checkResult.reason };
     }
+    const fillMissingOnly = origin === "manual" && this.isContentUnchanged(file, checkResult.fileContent);
     const block = await this.getWriteBlock(file);
     if (block === "markdown" || block === "excalidraw-busy") {
       this.log(
         block === "markdown" ? "Editor buffer has unsaved changes - deferring" : "Excalidraw view is mid-save - deferring"
       );
-      if (!this.modifyTimers.has(file.path)) {
-        const timer = window.setTimeout(() => {
-          this.modifyTimers.delete(file.path);
-          void this.processFileWithLock(file);
-        }, MODIFY_DEBOUNCE_MS);
-        this.modifyTimers.set(file.path, timer);
-      }
+      this.scheduleRetry(file, MODIFY_DEBOUNCE_MS, origin);
       return { status: "ok", wrote: false, deferred: true };
     }
     if (block === "excalidraw") {
@@ -19342,28 +19736,28 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     if (!this.settings.headerUpdated.trim() && !this.settings.headerCreated.trim()) {
       return { status: "ignored", reason: "no-date-keys" };
     }
-    const updates = this.computeFrontmatterUpdates(file);
+    const updates = this.computeFrontmatterUpdates(file, { fillMissingOnly });
     if (updates === null) {
       return { status: "ignored", reason: "invalid-file-times" };
     }
     if (updates.retryAfterMs != null && updates.retryAfterMs > 0) {
       this.log("Update rate-limited - deferring to retry");
-      if (!this.modifyTimers.has(file.path)) {
-        const timer = window.setTimeout(() => {
-          this.modifyTimers.delete(file.path);
-          void this.processFileWithLock(file);
-        }, updates.retryAfterMs);
-        this.modifyTimers.set(file.path, timer);
-      }
+      this.scheduleRetry(file, updates.retryAfterMs, origin);
       return { status: "ok", wrote: false, deferred: true };
     }
     const hasChanges = updates.createdValue !== void 0 || updates.updatedValue !== void 0;
+    if (!hasChanges && fillMissingOnly) {
+      return { status: "ignored", reason: "unchanged" };
+    }
     if (!hasChanges) {
       this.log("Skipping processFrontMatter - no changes needed");
       if (checkResult.fileContent) {
         await this.populateCacheForFile(file, checkResult.fileContent);
       }
       return { status: "ok", wrote: false };
+    }
+    if (origin === "auto" && !this.automaticDatesAllowed()) {
+      return { status: "ignored", reason: "automatic-dates-off" };
     }
     try {
       await this.app.fileManager.processFrontMatter(
@@ -19435,24 +19829,37 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
   // this lock too, so it can never race the automatic path) can report
   // honestly: a locked file maps to `deferred` - the rescheduled pass IS
   // pending and will apply the change shortly.
-  async processFileWithLock(file) {
+  async processFileWithLock(file, origin = "auto") {
     if (this.processingFiles.has(file.path)) {
-      if (!this.modifyTimers.has(file.path)) {
-        const retryTimer = window.setTimeout(() => {
-          this.modifyTimers.delete(file.path);
-          void this.processFileWithLock(file);
-        }, MODIFY_DEBOUNCE_MS);
-        this.modifyTimers.set(file.path, retryTimer);
-      }
+      this.scheduleRetry(file, MODIFY_DEBOUNCE_MS, origin);
       return { status: "ok", wrote: false, deferred: true };
     }
     this.processingFiles.add(file.path);
     try {
       this.log("TRIGGER FROM MODIFY (debounced)");
-      return await this.handleFileChange(file);
+      return await this.handleFileChange(file, origin);
     } finally {
       this.processingFiles.delete(file.path);
     }
+  }
+  // The one coalesced per-file retry timer shared by every deferral path
+  // (dirty buffer / Excalidraw mid-save, rate limit, file lock, rename
+  // re-arm). An already-pending timer is kept, never pushed back; a manual
+  // request is recorded in manualPending either way, so the pass that finally
+  // runs keeps the manual origin.
+  scheduleRetry(file, delayMs, origin) {
+    if (origin === "manual") this.manualPending.add(file.path);
+    if (this.modifyTimers.has(file.path)) return;
+    const timer = window.setTimeout(() => {
+      this.modifyTimers.delete(file.path);
+      void this.processFileWithLock(file, this.takePendingOrigin(file.path));
+    }, delayMs);
+    this.modifyTimers.set(file.path, timer);
+  }
+  // Consumes the pending manual request for a path, if any. If that pass
+  // defers again, handleFileChange re-schedules it with the same origin.
+  takePendingOrigin(path) {
+    return this.manualPending.delete(path) ? "manual" : "auto";
   }
   setupFileOpenHandler() {
     this.registerEvent(
@@ -19460,9 +19867,8 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
         var _a;
         if (!file) return;
         if (!((_a = this.settings.enableLastViewed) != null ? _a : false)) return;
-        if (!this.settings.enableAutoUpdate) return;
+        if (!this.automaticDatesAllowed()) return;
         if (this.bulkRunning) return;
-        if (this._pausedUntil > 0 && Date.now() < this._pausedUntil) return;
         void this.handleFileOpen(file);
       })
     );
@@ -19494,6 +19900,7 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
       if (existingViewed != null && String(formattedNow) === String(existingViewed)) {
         return;
       }
+      if (!this.automaticDatesAllowed()) return;
       await this.app.fileManager.processFrontMatter(
         file,
         (frontmatter) => {
@@ -19624,10 +20031,9 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
   // and issuing the file reads) happens before the first await.
   armRenameSuppression(file, oldPath) {
     if (this.settings.experimentalSkipRenameLinkUpdates !== true) return;
-    if (!this.settings.enableAutoUpdate) return;
+    if (!this.automaticDatesAllowed()) return;
     if (!this.settings.enableContentHashCheck) return;
     if (this.bulkRunning) return;
-    if (this._pausedUntil > 0 && Date.now() < this._pausedUntil) return;
     const current = this.renameSuppression;
     if (current !== null) {
       current.blocked = true;
@@ -19771,44 +20177,93 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
       this.logError("Rename suppression check failed", source.path, e);
     }
   }
-  setupOnEditHandler() {
-    this.log("Setup handler");
+  // Registered from onload inside workspace.onLayoutReady - see there.
+  setupCreateHandler() {
     this.registerEvent(
       this.app.vault.on("create", (file) => {
         if (isTFile(file) && this.settings.delayForNewFiles > 0) {
-          const path = file.path;
-          this.recentlyCreated.add(path);
-          const existing = this.newFileTimers.get(path);
-          if (existing) window.clearTimeout(existing);
-          const timer = window.setTimeout(() => {
-            this.newFileTimers.delete(path);
-            this.recentlyCreated.delete(path);
-            if (this.newFileModified.delete(path)) {
-              const current = this.app.vault.getAbstractFileByPath(path);
-              if (current !== null && isTFile(current)) {
-                void this.processFileWithLock(current);
-              }
-            }
-          }, this.settings.delayForNewFiles);
-          this.newFileTimers.set(path, timer);
+          this.armNewFileWindow(file, this.settings.delayForNewFiles);
         }
       })
     );
+  }
+  // The timer captures the TFile, not its path: Obsidian renames a file by
+  // mutating the same instance, and the rename handler re-keys the window
+  // state (re-arming this timer with the remaining time) under the new path.
+  armNewFileWindow(file, delayMs) {
+    const path = file.path;
+    this.recentlyCreated.add(path);
+    const existing = this.newFileTimers.get(path);
+    if (existing) window.clearTimeout(existing.timer);
+    const timer = window.setTimeout(() => {
+      this.onNewFileWindowExpired(file);
+    }, delayMs);
+    this.newFileTimers.set(path, { timer, deadline: Date.now() + delayMs });
+  }
+  onNewFileWindowExpired(file) {
+    const path = file.path;
+    this.newFileTimers.delete(path);
+    if (this.bulkRunning && this.newFileModified.has(path)) {
+      this.armNewFileWindow(file, MODIFY_DEBOUNCE_MS);
+      return;
+    }
+    this.recentlyCreated.delete(path);
+    if (this.newFileModified.delete(path)) {
+      const current = this.app.vault.getAbstractFileByPath(path);
+      if (current !== null && isTFile(current)) {
+        void this.processFileWithLock(current, this.takePendingOrigin(path));
+      }
+    }
+  }
+  // Moves per-path pending work to the renamed path so it is not lost: the
+  // new-file window (with its remaining time and its remembered modify) and a
+  // pending retry/debounce pass (with its manual origin). The hash cache entry
+  // is migrated separately by the rename handler.
+  migratePendingWork(file, oldPath) {
+    if (!isTFile(file)) return;
+    const newPath = file.path;
+    if (newPath === oldPath) return;
+    const manual = this.manualPending.delete(oldPath);
+    const oldTimer = this.modifyTimers.get(oldPath);
+    if (oldTimer !== void 0) {
+      window.clearTimeout(oldTimer);
+      this.modifyTimers.delete(oldPath);
+      this.scheduleRetry(file, MODIFY_DEBOUNCE_MS, manual ? "manual" : "auto");
+    } else if (manual) {
+      this.manualPending.add(newPath);
+    }
+    const windowState = this.newFileTimers.get(oldPath);
+    const inWindow = this.recentlyCreated.delete(oldPath);
+    const remembered = this.newFileModified.delete(oldPath);
+    if (windowState) {
+      window.clearTimeout(windowState.timer);
+      this.newFileTimers.delete(oldPath);
+    }
+    if (inWindow || windowState) {
+      if (remembered) this.newFileModified.add(newPath);
+      const remaining = windowState ? Math.max(0, windowState.deadline - Date.now()) : 0;
+      this.armNewFileWindow(file, remaining);
+    }
+  }
+  setupOnEditHandler() {
+    this.log("Setup handler");
     this.registerEvent(
       this.app.vault.on("modify", (file) => {
-        if (!this.settings.enableAutoUpdate) return;
-        if (this.bulkRunning) return;
-        if (this._pausedUntil > 0 && Date.now() < this._pausedUntil) return;
+        if (!this.automaticDatesAllowed()) return;
         if (!isTFile(file)) return;
         if (this.recentlyCreated.has(file.path)) {
           this.newFileModified.add(file.path);
           return;
         }
+        if (this.bulkRunning) return;
         const existing = this.modifyTimers.get(file.path);
         if (existing) window.clearTimeout(existing);
         const timer = window.setTimeout(() => {
           this.modifyTimers.delete(file.path);
-          void this.processFileWithLock(file);
+          void this.processFileWithLock(
+            file,
+            this.takePendingOrigin(file.path)
+          );
         }, MODIFY_DEBOUNCE_MS);
         this.modifyTimers.set(file.path, timer);
       })
@@ -19816,11 +20271,7 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
     this.registerEvent(
       this.app.vault.on("rename", (file, oldPath) => {
         this.armRenameSuppression(file, oldPath);
-        const oldTimer = this.modifyTimers.get(oldPath);
-        if (oldTimer) {
-          window.clearTimeout(oldTimer);
-          this.modifyTimers.delete(oldPath);
-        }
+        this.migratePendingWork(file, oldPath);
         this.lastPluginWriteMtime.delete(oldPath);
         const entry = this.hashCache[oldPath];
         if (!entry) {
@@ -19841,11 +20292,12 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
         }
         const newFileTimer = this.newFileTimers.get(file.path);
         if (newFileTimer) {
-          window.clearTimeout(newFileTimer);
+          window.clearTimeout(newFileTimer.timer);
           this.newFileTimers.delete(file.path);
         }
         this.recentlyCreated.delete(file.path);
         this.newFileModified.delete(file.path);
+        this.manualPending.delete(file.path);
         this.lastPluginWriteMtime.delete(file.path);
         const entry = this.hashCache[file.path];
         if (!entry) {
@@ -19861,12 +20313,13 @@ var FrontmatterDateManagerPlugin = class extends import_obsidian12.Plugin {
       window.clearTimeout(timer);
     }
     this.modifyTimers.clear();
-    for (const timer of this.newFileTimers.values()) {
+    for (const { timer } of this.newFileTimers.values()) {
       window.clearTimeout(timer);
     }
     this.newFileTimers.clear();
     this.newFileModified.clear();
     this.recentlyCreated.clear();
+    this.manualPending.clear();
     this.processingFiles.clear();
     this.lastPluginWriteMtime.clear();
     this.cancelRenameSuppression();
