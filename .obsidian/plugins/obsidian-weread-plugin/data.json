@@ -1,0 +1,260 @@
+{
+  "loginMethod": "scan",
+  "cookies": [
+    {
+      "name": "wr_fp",
+      "value": "3863587079"
+    },
+    {
+      "name": "wr_skey",
+      "value": "c4SLBH0u"
+    },
+    {
+      "name": "wr_vid",
+      "value": "21117301"
+    },
+    {
+      "name": "wr_ql",
+      "value": "0"
+    },
+    {
+      "name": "wr_rt",
+      "value": "web@6p~9vIVMSQsIEBF9Rc0_AL"
+    },
+    {
+      "name": "wr_gid",
+      "value": "283342434"
+    }
+  ],
+  "noteLocation": "/70-Read/Weread",
+  "dailyNotesLocation": "/",
+  "insertAfter": "<!-- start of weread -->",
+  "insertBefore": "<!-- end of weread -->",
+  "dailyNotesFormat": "YYYY-MM-DD",
+  "lastCookieTime": 1796635426396,
+  "isCookieValid": true,
+  "user": "",
+  "userVid": "21117301",
+  "userAvatar": "",
+  "userSignature": "",
+  "template": "",
+  "noteCountLimit": -1,
+  "subFolderType": "-1",
+  "fileNameType": "BOOK_NAME",
+  "removeParens": false,
+  "removeParensWhitelist": "",
+  "filterInlineImages": false,
+  "dailyNotesToggle": false,
+  "notesBlacklist": "CB_2U4DfkDiO7Ku74O75PCOl73E,CB_AmC1ie1fkFtU72K71E1TN5hD,834525,CB_7rHGNnGR5F1f6lf6ke2E1E9Q,462596,25514495,CB_4LEEzsF2WD9b6pL6op3dsBR5,CB_31E5Lk5M12xS6ow6opAvT4A4,CB_25i8gU8hnAiI6mg6ke4Z0DKG,462597,CB_87zFWJFZQ88e6jw6keCM52N0,CB_GLg79s79878T6fZ6gX5PzD6i,41915464,635943,621856",
+  "notesWhitelist": "",
+  "syncMode": "blacklist",
+  "showEmptyChapterTitleToggle": false,
+  "convertTags": false,
+  "saveArticleToggle": true,
+  "saveReadingInfoToggle": true,
+  "syncPopularHighlightsToggle": false,
+  "readingOpenMode": "TAB",
+  "bookOpenMode": "web",
+  "trimBlocks": false,
+  "cookieCloudInfo": {
+    "serverUrl": "",
+    "uuid": "",
+    "password": ""
+  },
+  "cookieAutoRefreshToggle": false,
+  "cookieRefreshInterval": 12,
+  "scheduledSyncToggle": false,
+  "scheduledSyncInterval": 5,
+  "lastSyncTime": 1796635730886,
+  "lastSyncBookCount": 0,
+  "lastSyncBookTitles": [],
+  "syncLogs": [
+    {
+      "id": "sync-1796635730733",
+      "timestamp": 1796635730733,
+      "totalBooks": 19,
+      "syncedBooks": 0,
+      "skippedBooks": 0,
+      "failedBooks": 0,
+      "failures": [],
+      "cancelled": false,
+      "duration": 0.152,
+      "notes": [],
+      "success": true
+    },
+    {
+      "id": "sync-1796635726730",
+      "timestamp": 1796635726730,
+      "totalBooks": 19,
+      "syncedBooks": 0,
+      "skippedBooks": 0,
+      "failedBooks": 0,
+      "failures": [],
+      "cancelled": false,
+      "duration": 0.178,
+      "notes": [],
+      "success": true
+    },
+    {
+      "id": "sync-1796635495548",
+      "timestamp": 1796635495548,
+      "totalBooks": 19,
+      "syncedBooks": 19,
+      "skippedBooks": 0,
+      "failedBooks": 0,
+      "failures": [],
+      "cancelled": false,
+      "duration": 15.996,
+      "notes": [
+        {
+          "bookId": "CB_35P1ox1o25jQ78879W9wbGoR",
+          "title": "认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "filePath": "70-Read/Weread/认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk).md"
+        },
+        {
+          "bookId": "CB_2U4DfkDiO7Ku74O75PCOl73E",
+          "title": "《修真聊天群》作者：圣骑士的传说",
+          "filePath": "70-Read/Weread/《修真聊天群》作者：圣骑士的传说.md"
+        },
+        {
+          "bookId": "CB_AmC1ie1fkFtU72K71E1TN5hD",
+          "title": "仙逆 (2)",
+          "filePath": "70-Read/Weread/仙逆 (2).md"
+        },
+        {
+          "bookId": "834525",
+          "title": "雪中悍刀行（全20册｜同名电视剧原著）",
+          "filePath": "70-Read/Weread/雪中悍刀行（全20册｜同名电视剧原著）.md"
+        },
+        {
+          "bookId": "CB_7rHGNnGR5F1f6lf6ke2E1E9Q",
+          "title": "帝霸",
+          "filePath": "70-Read/Weread/帝霸-CB_7rHGNnGR5F1f6lf6ke2E1E9Q.md"
+        },
+        {
+          "bookId": "462596",
+          "title": "武极天下",
+          "filePath": "70-Read/Weread/武极天下.md"
+        },
+        {
+          "bookId": "34659318",
+          "title": "汽车行业面向智能制造的BOM物料管理",
+          "filePath": "70-Read/Weread/汽车行业面向智能制造的BOM物料管理.md"
+        },
+        {
+          "bookId": "25514495",
+          "title": "史上最强炼气期（又名：炼气五千年）",
+          "filePath": "70-Read/Weread/史上最强炼气期（又名：炼气五千年）.md"
+        },
+        {
+          "bookId": "CB_4LEEzsF2WD9b6pL6op3dsBR5",
+          "title": "太古神王",
+          "filePath": "70-Read/Weread/太古神王.md"
+        },
+        {
+          "bookId": "CB_31E5Lk5M12xS6ow6opAvT4A4",
+          "title": "修仙十年，下山即无敌",
+          "filePath": "70-Read/Weread/修仙十年，下山即无敌.md"
+        },
+        {
+          "bookId": "CB_25i8gU8hnAiI6mg6ke4Z0DKG",
+          "title": "一剑独尊[精校版]（aqtxt.net）",
+          "filePath": "70-Read/Weread/一剑独尊[精校版]（aqtxt.net）.md"
+        },
+        {
+          "bookId": "462597",
+          "title": "帝霸",
+          "filePath": "70-Read/Weread/帝霸-462597.md"
+        },
+        {
+          "bookId": "CB_87zFWJFZQ88e6jw6keCM52N0",
+          "title": "《万古龙帝》-1",
+          "filePath": "70-Read/Weread/《万古龙帝》-1.md"
+        },
+        {
+          "bookId": "CB_GLg79s79878T6fZ6gX5PzD6i",
+          "title": "重生之都市修仙",
+          "filePath": "70-Read/Weread/重生之都市修仙.md"
+        },
+        {
+          "bookId": "41915464",
+          "title": "少年歌行（热血武侠影视原著）",
+          "filePath": "70-Read/Weread/少年歌行（热血武侠影视原著）.md"
+        },
+        {
+          "bookId": "635943",
+          "title": "麦肯锡工作法：个人竞争力提升50%的7堂课",
+          "filePath": "70-Read/Weread/麦肯锡工作法：个人竞争力提升50%的7堂课.md"
+        },
+        {
+          "bookId": "927147",
+          "title": "请停止无效社交",
+          "filePath": "70-Read/Weread/请停止无效社交.md"
+        },
+        {
+          "bookId": "464654",
+          "title": "琅琊榜",
+          "filePath": "70-Read/Weread/琅琊榜.md"
+        },
+        {
+          "bookId": "621856",
+          "title": "ASP.NET程序开发参考手册",
+          "filePath": "70-Read/Weread/ASP.NET程序开发参考手册.md"
+        }
+      ],
+      "success": true
+    }
+  ],
+  "bookshelfSourceMode": "bookshelf",
+  "journalRefreshHours": 24,
+  "journalExcludedBookIds": [],
+  "journalIncludeArticles": true,
+  "quoteShareTemplate": "paper",
+  "quoteShareUsername": "",
+  "favoritesViewMode": "cards",
+  "favoritesCanvasFolder": "",
+  "favoritesCanvasLocationVersion": 1,
+  "bookshelfSortMode": "recent",
+  "bookshelfViewMode": "list",
+  "bookshelfShowCoverTitle": true,
+  "bookshelfGroupByYear": true,
+  "bookshelfDefaultSyncStatusFilter": "all",
+  "themes": [
+    {
+      "id": "builtin_merged",
+      "name": "合并式模板",
+      "description": "划线和想法 inline 展示，适合快速回顾",
+      "template": "---\nisbn: {{ metaData.isbn }}\nlastReadDate: {{ metaData.lastReadDate }}\n---\n# 元数据\n> [!abstract] {{ metaData.title }}\n> - ![ {{ metaData.title }}|200]({{ metaData.cover }})\n> - 书名： {{ metaData.title }}\n> - 作者： {{ metaData.author }}\n> - 简介： {% set intro = metaData.intro | replace(\"\\n\",\"\") | replace(\"\\r\",\"\") %}{{ intro }}\n> - 出版时间： {{ metaData.publishTime }}\n> - ISBN： {{ metaData.isbn }}\n> - 字数： {{ metaData.totalWords }}\n> - 分类： {{ metaData.category }}\n> - 出版社： {{ metaData.publisher }}\n> - PC地址：{{ metaData.pcUrl }}\n\n# 高亮划线\n{% if syncPopularHighlightsToggle %}\n{% for chapter in chapterHighlights %}\n{% if chapter.level == 1 %}\n## {{ chapter.chapterTitle }}\n{% elif chapter.level == 2 %}\n### {{ chapter.chapterTitle }}\n{% elif chapter.level == 3 %}\n#### {{ chapter.chapterTitle }}\n{% endif %}\n{% for highlight in chapter.highlights %}\n{% set rangeParts = highlight.range | split(\"-\") %}\n{% set deeplink = \"weread://bestbookmark?bookId=\" + metaData.bookId + \"&chapterUid=\" + highlight.chapterUid + \"&rangeStart=\" + rangeParts[0] + \"&rangeEnd=\" + rangeParts[1] %}\n{% if highlight.isPopular and highlight.isUserHighlight %}\n{# 用户自己的划线 + 热门：📌🔥 + 共读人数 #}\n{% if highlight.reviewContent %}\n> 📌🔥 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> 🔥 {{ highlight.popularCount }} 人共读\n> 💭 {{ highlight.reviewContent }} \n> ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n{% else %}\n> 📌🔥 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> 🔥 {{ highlight.popularCount }} 人共读\n> ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n\n{% endif %}\n{% elif highlight.isPopular %}\n{# 只有热门划线（非用户）：🔥 + 共读人数 #}\n> 🔥 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> 📊 {{ highlight.popularCount }} 人共读 ^{{ highlight.bookmarkId }}\n\n{% else %}\n{# 普通用户划线（非热门）：📌 #}\n{% if highlight.reviewContent %}\n> 📌 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> 💭 {{ highlight.reviewContent }} \n> ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n{% else %}\n> 📌 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n\n{% endif %}\n{% endif %}\n{% endfor %}\n{% endfor %}\n{% else %}\n{% for chapter in chapterHighlights %}\n{% if chapter.level == 1 %}\n## {{ chapter.chapterTitle }}\n{% elif chapter.level == 2 %}\n### {{ chapter.chapterTitle }}\n{% elif chapter.level == 3 %}\n#### {{ chapter.chapterTitle }}\n{% endif %}\n{% for highlight in chapter.highlights %}\n{% set rangeParts = highlight.range | split(\"-\") %}\n{% set deeplink = \"weread://bestbookmark?bookId=\" + metaData.bookId + \"&chapterUid=\" + highlight.chapterUid + \"&rangeStart=\" + rangeParts[0] + \"&rangeEnd=\" + rangeParts[1] %}\n{# 普通用户划线（不显示热门）：📌 #}\n{% if highlight.reviewContent %}\n> 📌 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n 💭 {{ highlight.reviewContent }} \n ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n{% else %}\n> 📌 [{{ highlight.markText | trim }}](<{{ deeplink }}>)\n> ⏱ {{ highlight.createTime }} ^{{ highlight.bookmarkId }}\n\n{% endif %}\n{% endfor %}\n{% endfor %}\n{% endif %}\n\n# 读书笔记\n{% for chapter in bookReview.chapterReviews %}\n{% if chapter.reviews or chapter.chapterReview %}\n## {{ chapter.chapterTitle }}\n{% if chapter.chapterReviews %}\n{% for chapterReview in chapter.chapterReviews %}\n### 章节评论 No.{{ loop.index }}\n- {{ chapterReview.content }} ^{{ chapterReview.reviewId }}\n    - ⏱ {{ chapterReview.createTime }}\n{% endfor %}\n{% endif %}\n{% if chapter.reviews %}\n{% for review in chapter.reviews %}\n### 划线评论\n> 📌 {{ review.abstract | trim }} ^{{ review.reviewId }}\n    💭 {{ review.content }}\n    ⏱ {{ review.createTime }}\n{% endfor %}\n{% endif %}\n{% endif %}\n{% endfor %}\n\n# 本书评论\n{% if bookReview.bookReviews %}\n{% for bookReview in bookReview.bookReviews %}\n## 书评 No.{{ loop.index }}\n{{ bookReview.mdContent }} ^{{ bookReview.reviewId }}\n⏱ {{ bookReview.createTime }}\n{% endfor %}\n{% endif %}\n",
+      "trimBlocks": true,
+      "isBuiltIn": true,
+      "isReadOnly": true,
+      "source": "builtin"
+    },
+    {
+      "id": "builtin_separated",
+      "name": "分离式模板",
+      "description": "先展示纯划线，笔记统一在底部，适合整理归纳",
+      "template": "---\nisbn: {{ metaData.isbn }}\nlastReadDate: {{ metaData.lastReadDate }}\n---\n# 元数据\n> [!abstract] {{ metaData.title }}\n> - ![ {{ metaData.title }}|200]({{ metaData.cover }})\n> - 书名： {{ metaData.title }}\n> - 作者： {{ metaData.author }}\n> - 简介： {% set intro = metaData.intro | replace(\"\\n\",\"\") | replace(\"\\r\",\"\") %}{{ intro }}\n> - 出版时间： {{ metaData.publishTime }}\n> - ISBN： {{ metaData.isbn }}\n> - 字数： {{ metaData.totalWords }}\n> - 分类： {{ metaData.category }}\n> - 出版社： {{ metaData.publisher }}\n> - PC地址：{{ metaData.pcUrl }}\n\n# 高亮划线\n{% for chapter in chapterHighlights %}\n{% if chapter.level == 1 %}\n## {{ chapter.chapterTitle }}\n{% elif chapter.level == 2 %}\n### {{ chapter.chapterTitle }}\n{% elif chapter.level == 3 %}\n#### {{ chapter.chapterTitle }}\n{% endif %}\n{% for highlight in chapter.highlights %}\n{% set rangeParts = highlight.range | split(\"-\") %}\n{% set deeplink = \"weread://bestbookmark?bookId=\" + metaData.bookId + \"&chapterUid=\" + highlight.chapterUid + \"&rangeStart=\" + rangeParts[0] + \"&rangeEnd=\" + rangeParts[1] %}\n{% if syncPopularHighlightsToggle and highlight.isPopular %}\n> 📌🔥 [{{ highlight.markText | trim }}](<{{ deeplink }}>)  \n> 🔥 {{ highlight.popularCount }} 人共读 ^{{ highlight.bookmarkId }}\n\n{% else %}\n> 📌 [{{ highlight.markText | trim }}](<{{ deeplink }}>)   ^{{ highlight.bookmarkId }}\n\n{% endif %}\n{% endfor %}\n{% endfor %}\n\n# 笔记汇总\n{% for chapter in chapterHighlights %}\n{% for highlight in chapter.highlights %}\n{% if highlight.reviewContent %}\n## {{ chapter.chapterTitle }} 的想法\n{{ highlight.reviewContent }}\n> 📌 {{ highlight.markText | trim }}\n\n{% endif %}\n{% endfor %}\n{% endfor %}\n\n{% if bookReview.bookReviews %}\n{% for bookReview in bookReview.bookReviews %}\n# 书评\n\n{{ bookReview.mdContent }}\n{{ bookReview.createTime }}\n{% endfor %}\n{% endif %}\n",
+      "trimBlocks": true,
+      "isBuiltIn": true,
+      "isReadOnly": true,
+      "source": "builtin"
+    },
+    {
+      "id": "builtin_official",
+      "name": "微信官方笔记主题",
+      "description": "详细的元数据信息，适合生成书籍笔记",
+      "template": "---\nisbn: {{ metaData.isbn }}\nlastReadDate: {{ metaData.lastReadDate }}\n---\n《{{ metaData.title }}》\n{{ metaData.author }}\n{{ metaData.totalWords }}字\n{{ metaData.noteCount }}个笔记\n\n{% if bookReview.bookReviews %}\n{% for bookReview in bookReview.bookReviews %}\n◆ 点评\n{{ bookReview.createTime }}\n{{ bookReview.mdContent }}\n{% endfor %}\n{% endif %}\n\n{% for chapter in chapterHighlights %}\n{% if chapter.level == 1 %}\n## ◆ {{ chapter.chapterTitle }}\n{% elif chapter.level == 2 %}\n### ◆ {{ chapter.chapterTitle }}\n{% elif chapter.level == 3 %}\n#### ◆ {{ chapter.chapterTitle }}\n{% endif %}\n{% for highlight in chapter.highlights %}\n{% set rangeParts = highlight.range | split(\"-\") %}\n{% set deeplink = \"weread://bestbookmark?bookId=\" + metaData.bookId + \"&chapterUid=\" + highlight.chapterUid + \"&rangeStart=\" + rangeParts[0] + \"&rangeEnd=\" + rangeParts[1] %}\n{% if highlight.reviewContent %}\n\n{{ highlight.createTime }} 发表想法\n{{ highlight.reviewContent }}\n\n{% if syncPopularHighlightsToggle and highlight.isPopular %}\n> [{{ highlight.markText | trim }}](<{{ deeplink }}>) ^{{ highlight.bookmarkId }}\n> 🔥 {{ highlight.popularCount }} 人共读\n{% else %}\n> [{{ highlight.markText | trim }}](<{{ deeplink }}>) ^{{ highlight.bookmarkId }}\n{% endif %}\n\n{% else %}\n\n{% if syncPopularHighlightsToggle and highlight.isPopular %}\n> [{{ highlight.markText | trim }}](<{{ deeplink }}>) ^{{ highlight.bookmarkId }}\n> 🔥 {{ highlight.popularCount }} 人共读\n{% else %}\n> [{{ highlight.markText | trim }}](<{{ deeplink }}>) ^{{ highlight.bookmarkId }}\n{% endif %}\n\n{% endif %}\n{% endfor %}\n{% endfor %}\n",
+      "trimBlocks": true,
+      "isBuiltIn": true,
+      "isReadOnly": true,
+      "source": "builtin"
+    }
+  ],
+  "activeThemeId": "builtin_merged",
+  "wereadApiKey": "wrk-82YuuE9PQ66mQXL2yGi0rgAA",
+  "apiKeyValid": true,
+  "readingStatsLocation": "/",
+  "statsStartYear": 0,
+  "popularHighlightsCacheTtl": 7
+}
