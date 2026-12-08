@@ -1,13 +1,13 @@
 ---
 title: AI api key
 created: 2026-07-05T17:04:36
-updated: 2026-11-11T14:01:57
+updated: 2026-12-08T14:49:23
 ---
 - DeepSeek 
 	- BaseUrl:
 		- OpenAI:https://api.deepseek.com
 		- Anthropic:https://api.deepseek.com/anthropic
-	- API:sk-22cbbd718f1d42b583b59717fad41822
+	- API:sk-dc5b9d9512ca4b9794ca855794bc1cbd
 	- 
 - 智谱GLM：免费
 	- BaseUrl:
