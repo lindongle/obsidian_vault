@@ -65,10 +65,29 @@
   "cookieRefreshInterval": 12,
   "scheduledSyncToggle": false,
   "scheduledSyncInterval": 5,
-  "lastSyncTime": 1796635730886,
-  "lastSyncBookCount": 0,
+  "lastSyncTime": 1796692135105,
+  "lastSyncBookCount": 1,
   "lastSyncBookTitles": [],
   "syncLogs": [
+    {
+      "id": "sync-1796692134221",
+      "timestamp": 1796692134221,
+      "totalBooks": 19,
+      "syncedBooks": 1,
+      "skippedBooks": 0,
+      "failedBooks": 0,
+      "failures": [],
+      "cancelled": false,
+      "duration": 0.884,
+      "notes": [
+        {
+          "bookId": "CB_35P1ox1o25jQ78879W9wbGoR",
+          "title": "认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "filePath": "70-Read/Weread/认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk).md"
+        }
+      ],
+      "success": true
+    },
     {
       "id": "sync-1796635730733",
       "timestamp": 1796635730733,

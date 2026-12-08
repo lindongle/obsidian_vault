@@ -3,16 +3,17 @@ doc_type: weread-highlights-reviews
 bookId: CB_35P1ox1o25jQ78879W9wbGoR
 title: 认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk)
 reviewCount: 1
-noteCount: 18
+noteCount: 33
 author: 周岭
 cover: https://res.weread.qq.com/wrepub/CB_9mJ9NX9MBEd372L71FBD59Bk_parsecover
 readingStatus: "2"
-progress: 15%
-readingTime: 0小时49分钟
+progress: 21%
+readingTime: 1小时22分钟
 readingDate: 1970-01-01
 isbn:
-lastReadDate: 2026-12-07
-
+lastReadDate: 2026-12-08
+created: 2026-12-07T17:24:56
+updated: 2026-12-08T09:08:55
 ---
 # 元数据
 > [!abstract] 认知觉醒  开启自我改变的原动力 (周岭) (z-library.sk, 1lib.sk, z-lib.sk)
@@ -102,6 +103,70 @@ lastReadDate: 2026-12-07
 
 > 📌 [如果你足够幸运，辛勤劳作之后产生的满足感也可能取代娱乐带来的直接快感——既然有高层次的享受可选，你对低层次的享受自然就不那么依赖了。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=5&rangeStart=18742&rangeEnd=18808>)
 > ⏱ 2026-12-07 13:03:06 ^CB-35P1ox1o25jQ78879W9wbGoR-5-18742-18808
+
+
+> 📌 [想办法让本能脑和情绪脑感受到困难事物的乐趣并上瘾，才是理智脑的最高级的策略](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=5&rangeStart=19662&rangeEnd=19789>)
+> ⏱ 2026-12-08 04:36:17 ^CB-35P1ox1o25jQ78879W9wbGoR-5-19662-19789
+
+### 第二章 潜意识——生命留给我们的彩蛋
+
+> 📌 [基因自我设计的第一原则是节能，凡耗能高的事情都会被视为是对生存的威胁。而潜意识没有思维，只有本能，它会努力让身体走低能耗路线，诱导我们娱乐、享受，所以本能通常都是阻碍学习的，而人若不学习，又无力克服本能。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=1895&rangeEnd=1997>)
+> ⏱ 2026-12-08 04:40:23 ^CB-35P1ox1o25jQ78879W9wbGoR-6-1895-1997
+
+
+> 📌 [《刻意练习》中的核心方法论是：不要重复练习已经会的，要不断寻找那些稍有难度的部分；](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=2326&rangeEnd=2367>)
+> ⏱ 2026-12-08 04:42:03 ^CB-35P1ox1o25jQ78879W9wbGoR-6-2326-2367
+
+
+> 📌 [提升思考能力的方法正是不断明确核心困难和心得感悟，并专注于此。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=2568&rangeEnd=2599>)
+> ⏱ 2026-12-08 04:42:51 ^CB-35P1ox1o25jQ78879W9wbGoR-6-2568-2599
+
+
+> 📌 [多数人为了逃避真正的思考，愿意做任何事情。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=3264&rangeEnd=3285>)
+> ⏱ 2026-12-08 04:44:26 ^CB-35P1ox1o25jQ78879W9wbGoR-6-3264-3285
+
+
+> 📌 [真正的困难总比想象的要小很多。人们拖延、纠结、畏惧、害怕的根本原因往往不是事情](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=3501&rangeEnd=3540>)
+> ⏱ 2026-12-08 04:47:13 ^CB-35P1ox1o25jQ78879W9wbGoR-6-3501-3540
+
+
+> 📌 [本身有多难，而是内心的想法变得模糊。就像在3 000米跑步考核开始前，那种不知名的恐惧会让人紧张得全身发抖，而我们一旦开跑、不得不与这种恐惧正面交锋时，就会发现3 000米考核也不过如此。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=3540&rangeEnd=3634>)
+> ⏱ 2026-12-08 04:46:59 ^CB-35P1ox1o25jQ78879W9wbGoR-6-3540-3634
+
+
+> 📌 [任何痛苦事件都不会自动消失，哪怕再小的事情也是如此。要想不受其困扰，唯一的办法就是正视它、看清它、拆解它、化解它，不给它进入潜意识的机会，不给它变模糊的机会；即使已经进入潜意识，也要想办法将它挖出来。所以，当你感到心里有说不清、道不明的难受的感觉时，赶紧坐下来，向自己提问](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=3904&rangeEnd=4067>)
+> ⏱ 2026-12-08 04:48:48 ^CB-35P1ox1o25jQ78879W9wbGoR-6-3904-4067
+
+
+> 📌 [具体是什么让自己恐惧担忧？是能力不足、准备不够，还是害怕某事发生？](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=4151&rangeEnd=4184>)
+> ⏱ 2026-12-08 04:48:52 ^CB-35P1ox1o25jQ78879W9wbGoR-6-4151-4184
+
+
+> 📌 [在现代生活中，要想让自己更胜一筹，就必须学会花费更多的脑力和心力去思考如何拥有足够清晰的目标。我们要把目标和过程细化、具体化，在诸多可能性中建立一条单行通道，让自己始终处于“没得选”的状态。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=5130&rangeEnd=5342>)
+> ⏱ 2026-12-08 04:54:15 ^CB-35P1ox1o25jQ78879W9wbGoR-6-5130-5342
+
+
+> 📌 [比如当你第一次见到某人时感到些许不适，很快你就露出了礼貌的微笑，这表明潜意识察觉到了一些不良信息，但这个过程转瞬即逝，思维根本察觉不到，反而给出一大堆分析和理由，让自己接受对方，结果往往事与愿违。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=7031&rangeEnd=7129>)
+> ⏱ 2026-12-08 04:58:04 ^CB-35P1ox1o25jQ78879W9wbGoR-6-7031-7129
+
+
+> 📌 [所谓“熔断不读书法”，意思就是在读书时一旦看到有启发的内容，就触发熔断点，立刻停止读书。停止读书之后做什么呢？围绕这个触发点对自己提问。
+   ·为什么刚才这个点让我有启发？
+   ·我能够把这个启发点用在3个不同的事情上吗？
+   ·这个启发点有没有其他类似的知识？](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=8090&rangeEnd=8287>)
+> ⏱ 2026-12-08 05:02:07 ^CB-35P1ox1o25jQ78879W9wbGoR-6-8090-8287
+
+
+> 📌 [那些一眼就能看出答案的题目，不用理它；一眼看过去就头痛、不知道在说什么的题目，也不用理它；只有那种大致能看出点思路，但又要动点脑筋的题目，一定要多做。这个就是中间地带，是你能够进步最快的地方。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=8821&rangeEnd=8917>)
+> ⏱ 2026-12-08 05:03:04 ^CB-35P1ox1o25jQ78879W9wbGoR-6-8821-8917
+
+
+> 📌 [“凭感觉”之所以被称为顶级的方法，是因为它能帮我们感知真正适合自己并需要的东西，让自己处于学习的“拉伸区”。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=8949&rangeEnd=9003>)
+> ⏱ 2026-12-08 05:03:16 ^CB-35P1ox1o25jQ78879W9wbGoR-6-8949-9003
+
+
+> 📌 [只取一个全书最触动自己的点，然后尽可能去实践、改变。这样读书不仅收获更大，而且也不会焦虑。](<weread://bestbookmark?bookId=CB_35P1ox1o25jQ78879W9wbGoR&chapterUid=6&rangeStart=9542&rangeEnd=9587>)
+> ⏱ 2026-12-08 05:04:56 ^CB-35P1ox1o25jQ78879W9wbGoR-6-9542-9587
 
 
 # 读书笔记
