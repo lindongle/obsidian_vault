@@ -6,6 +6,8 @@ Created: 2026-12-09 13:09:51
 tags:
   - 笔记同步助手
 id: f3fa6546-6800-40fc-928a-50c55862aab6
+created: 2026-12-10T08:56:28
+updated: 2026-12-10T08:56:35
 ---
 
 公众号名称：正月十九
@@ -16,19 +18,19 @@ id: f3fa6546-6800-40fc-928a-50c55862aab6
 
 早期注册个人版OneDrive的用户可能有赠送空间，但现在注册的免费版通常只有5GB，而且国内只能通过客户端龟速同步自己账户内的文件。误删文件想要通过回收站恢复，或者遇到别人分享的文件，如果没有梯子，只能面对让人无奈万分的"网页无法打开"。
 
-![](https://relay-1.bijitongbu.site/p/4a590ac357785463c8586e93beb5d84d.png)
+![[99-Assets/a6b8bdb87e80b66a1d63cfac38673c06_MD5.jpg]]
 
 我在B站分享过直接访问个人版onedrive的方法(https://b23.tv/pebm5g2), 评论区说会自动跳转到onedrive.com导致访问失败。其实到目前为止，这种方法还是有效的: 可以正常访问个人文件列表，可以打开回收站恢复文件，甚至可以上传超大文件。而这一切都是正常访问，不用挂梯子。
 
-![](https://relay-1.bijitongbu.site/p/c9493a9279d673cfcafe237e6f4992e6.png)
+![[99-Assets/08cc4474827a0646d7781a9b6cf38bb8_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/7958ba41dd8d5d8ea1f62fa059ee2754.png)
+![[99-Assets/73d44d5249caee21c279974bb408c3c3_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/a8871caeb0e0146c58c9112c5f36fad8.png)
+![[99-Assets/aceaa8d3325409dab9d04a95fce18e75_MD5.jpg]]
 
 对于别人分享的文件，也就是类似于https://1drv.ms/... 这样的文件链接，需要另外一种方法来访问。
 
-![](https://relay-1.bijitongbu.site/p/2a05230350b5dc172f0535b1a3666c89.png)
+![[99-Assets/8b1e3a8065caee5ec0299791f3e9a836_MD5.jpg]]
 
 **访问网页版onedrive方法如下:**
 

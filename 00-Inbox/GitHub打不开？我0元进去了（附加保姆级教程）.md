@@ -6,6 +6,8 @@ Created: 2026-12-09 13:04:03
 tags:
   - 笔记同步助手
 id: d3145d4c-3610-4a66-8e21-58cfcadfab33
+created: 2026-12-10T08:56:28
+updated: 2026-12-10T08:56:42
 ---
 
 公众号名称：Lettie在路上
@@ -36,31 +38,31 @@ GitHub注册经验：在开加速器的情况下：
     4、正常来说 会先给你一个人机验证，然后发你邮箱验证码，正常输入就能注册成功了  
     5、注册成功之后，就可以重新打开加速器返回 GitHub 页面登陆
 
-![](https://relay-1.bijitongbu.site/p/6fb74afe92993f08cca095aad1a9b2b0.png)
+![[99-Assets/7b33a0013216152facd5b04289e3f687_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/dbce20076c6ec71a66a8b2fc61ee9551.png)
+![[99-Assets/bcc63cb8deafcebbd7045e4c47fcf0a0_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/f54f7f34762d9f6c56c38d54b316173e.png)
+![[99-Assets/4e7acf9373032a11fde2bab8af21f5f4_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/df9c4543cb8bd7a4938615446111be68.png)
+![[99-Assets/ff52e9323fa6397326dc998ef5804655_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/81ab4d1d7f885038cb6a17f3d5cbf06f.png)
+![[99-Assets/b8428278bb7784edcc3e1c19c92c5298_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/01bc3c56b0c903b83b6717101736b123.png)
+![[99-Assets/f36430acd59a38f2529d91a2c983b6db_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/d10cfba2afa56099c3570e4581d7bd5b.png)
+![[99-Assets/ee3bcd2a8ea587ec5c8364dd1a126667_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/d93715982961e1b2088feb389661b61a.png)
+![[99-Assets/5ed0a38a3c543bd3a4de8ee77cc367b4_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/c0fec95e01f81d002c29fd1b883259ca.png)
+![[99-Assets/fcb9a16117e713454dba3f1321f6c3a8_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/ee5eff5ee596746216174548cf929d8b.png)
+![[99-Assets/762e0f87df1584f325694eb97f287e29_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/a9c1bf4f6745e2c2a65dec08e258f71e.png)
+![[99-Assets/be95a4ba0f664188b96fa135e1aac77a_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/8db2db9f649c681be77758d2665e9602.png)
+![[99-Assets/91d180d175ed8741ffff497d4add4bfb_MD5.jpg]]
 
-![](https://relay-1.bijitongbu.site/p/ef162fc8dc2369a431503290e52f4eb8.png)
+![[99-Assets/044820b0fa6f1e1caf05283c45d9369d_MD5.png]]
 
   
 
