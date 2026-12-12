@@ -6,6 +6,8 @@ Created: 2026-12-11 12:28:31
 tags:
   - 笔记同步助手
 id: 97f9c35a-c558-4a51-b46e-b18c853421d5
+created: 2026-12-12T09:14:00
+updated: 2026-12-12T09:14:13
 ---
 
 公众号名称：老皮聊AI
@@ -40,23 +42,23 @@ id: 97f9c35a-c558-4a51-b46e-b18c853421d5
 
 > （配套了Workbuddy全套实战案例和使用手册的领取方式见文末）
 
-![](https://relay-1.bijitongbu.site/p/bd7cbd1161e53486d54aae95b47ccaff.png)
+![[99-Assets/51edcf3c97f640cb4182c4927e2b63de_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/99f46259221220eba7339f7836bcdaa1.png)
+![[99-Assets/5968d78c610b333194e8202380f7a83b_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/b498d615b5b02bb6c97305badfb16fdd.png)
+![[99-Assets/98a320c8539067dd262b8b97021b00d9_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/d7376c6477dca7af2e9ab8e9668aa6a5.png)
+![[99-Assets/02eb011de6c1efdfbc32df0bb2f29772_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/6632ed1640ddfbdb9f3df330103bf620.png)
+![[99-Assets/404fc38744af9d97204ed82aa3fc59c5_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/fd3d7feac2d98aa13c227ecbbafd6605.png)
+![[99-Assets/7eda400c375e17362621fe8d65d6130a_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/36f6116d8912efa54a7f14b9956f5085.png)
+![[99-Assets/7551f84c4cac1dfedf7f500d3b450868_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/7db9541d2b8caed7b0db75057258267d.png)
+![[99-Assets/c6d41943b9d56d5843426e551d4f88fa_MD5.png]]
 
-![](https://relay-1.bijitongbu.site/p/7f37f9c1756dd4f807bb8bcd6cd78a64.png)
+![[99-Assets/8ee322fe139eca7d4cee05bebf712ff7_MD5.png]]
 
   
 

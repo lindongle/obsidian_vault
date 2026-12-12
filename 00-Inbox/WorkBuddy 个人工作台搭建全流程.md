@@ -6,6 +6,8 @@ Created: 2026-12-11 12:32:53
 tags:
   - 笔记同步助手
 id: 222c789d-7c8b-4b83-9041-1eecbafcf580
+created: 2026-12-12T09:14:00
+updated: 2026-12-12T09:14:12
 ---
 
 公众号名称：博士后伴你学
@@ -14,7 +16,7 @@ id: 222c789d-7c8b-4b83-9041-1eecbafcf580
 
 发布时间：2026-12-04 12:57
 
-![](https://relay-1.bijitongbu.site/p/1baa55f51700c1cb56a52fbbe7b69ea0.png)
+![[99-Assets/8c0f9b7c99b286ef03b1cfbedd64e551_MD5.png]]
 
 AI 效率系统 · 全流程实操
 
@@ -26,17 +28,37 @@ WorkBuddy 个人工作台搭建全流程
 
 WorkBuddy 的做法是：让工作台适应你的工作方式，而不是让你去适应软件。本文整合知识库资料与公开教程，给出页面构成、两条搭建路线、5 个真实案例、7 步操作主线和可直接复制的提示词，照着做一天就能跑通第一版。
 
-<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">01</span>先搭结构：页面四模块 + 底座七目录</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍两层结构<br>页面层是四大模块闭环：任务管理（待办、优先级、截止时间）→ 项目推进（进度、责任人、节点、风险）→ 资料中心（模板、资料、纪要、成果）→ 成果复盘（输出、结论、下一步），复盘再反馈下一轮需求。底座层是统一的文件夹结构，让 AI 找得到资料、放得对成果。<br><img width="100%" src="https://relay-1.bijitongbu.site/p/abf84149b96d2a604568adda74894a0b.png"><br>▍操作步骤<br>① 建立一个固定根目录，路径全程统一；<br>② 按七类分区建子文件夹；<br>③ 放入两份基础资料：我的介绍、本周目标；<br>④ 在 WorkBuddy 中选择该目录作为工作空间；<br>⑤ 先让 AI 只读核对目录，确认理解正确再继续。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍七类文件分区 · 可直接照建<br>我的个人工作台／<br>00 收件箱：临时录音、截图、待整理材料<br>01 我的资料：个人介绍、目标用户、写作风格、当前目标<br>02 进行中项目：一个项目一个子文件夹<br>03 内容生产：选题、素材、草稿、发布记录<br>04 日常办公：纪要、周报、表格分析、汇报材料<br>05 交付成果：已完成、可直接使用的文件<br>06 归档：项目结束后整体移入，别急着删</td></tr></tbody></table>
+<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">01</span>先搭结构：页面四模块 + 底座七目录</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍两层结构<br>页面层是四大模块闭环：任务管理（待办、优先级、截止时间）→ 项目推进（进度、责任人、节点、风险）→ 资料中心（模板、资料、纪要、成果）→ 成果复盘（输出、结论、下一步），复盘再反馈下一轮需求。底座层是统一的文件夹结构，让 AI 找得到资料、放得对成果。<br>
 
-<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">02</span>选对入口：17 个模板做同款，或召唤搭建师</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍两条路线怎么选<br>路线一「做同款」：「灵感」页的个人工作台里已有 17 个模板，覆盖职场、学习、生活等场景，挑最接近的点「做同款」，约 10 分钟跑通。路线二「定制」：进入「专家」页面找到置顶的「工作台搭建师」，PC 端与小程序端都支持，适合已有明确管理流程、模板没有对口场景的人。先看模板了解成熟工作台该有哪些模块，再用搭建师换成自己的字段和规则，效率最高。<br><img width="100%" src="https://relay-1.bijitongbu.site/p/ee76be06c8db925a69453b3a260c69d3.png"><br>▍操作步骤<br>① 新建任务 →「个人工作台」→ 参考制作模板；<br>② 挑模板点「做同款」，只改模块名称、字段清单、统计口径；<br>③ 配色布局先不动，跑通再优化；<br>④ 定制路线：专家页 → 工作台搭建师 → 输入提示词；<br>⑤ 提示词不用一次写满，先说核心，再对话迭代。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍需求梳理三问 · 填入即可开工<br>① 每天打开工作台，我最想解决什么问题？<br>② 首页最重要的三件事是什么？<br>③ 哪些情况必须自动提醒（逾期／临期／等待反馈超三天）？<br>④ 要不要一键生成周报？<br>⑤ 使用人是谁、使用频次多高、承载哪些内容？<br>补充一句：「优先保证功能真实可用，再优化视觉。」</td></tr></tbody></table>
+![[99-Assets/16e5c47ebc7a56589e86dd4e0a1f3401_MD5.jpg]]
 
-<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">03</span>案例一：个人工作驾驶舱，30 秒看清一天</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍五个模块<br>今日重点（最重要的 3 件事）＋ 项目中心（进度、剩余天数、下一步动作）＋ 任务 Inbox（只强制填任务名，随手记）＋ 风险雷达（逾期、临期、阻塞、等待超 3 天）＋ 本周复盘（真实数据生成周报草稿）。核心不是又做一个待办清单，而是把"今天干什么、哪里快出问题、这周做了什么"三个问题一次回答。<br><img width="100%" src="https://relay-1.bijitongbu.site/p/4db50381fe4ebbb09bcfba074ba906c0.png"><br>▍操作步骤<br>① 先写清 30 秒内需要看到的五类信息；<br>② 规定"今日重点"的排序逻辑，避免自己从几十条待办里挑；<br>③ 明确风险判定：逾期标红、3 天内临期、阻塞优先展示；<br>④ 加周报按钮，按"本周完成／项目进展／问题风险／下周重点"生成；<br>⑤ 要求数据刷新不丢失，并提供备份与恢复。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍驾驶舱提示词 · 精简可复制版<br>帮我搭建一个个人工作驾驶舱，用于管理多项目、多任务和临时事项。<br>目标：打开后 30 秒内看清今日最重要的 3 件事、延期或临期任务、在推项目、阻塞或等待反馈的事项、本周完成情况。<br>模块：今日工作台、项目中心、任务 Inbox、风险雷达、本周复盘。<br>规则：逾期未完成标红，距离截止 3 天以内且未完成显示临期，等待反馈超过 3 天提醒。<br>周报：按本周完成／项目进展／问题与风险／下周重点生成草稿，支持一键复制。<br>数据：刷新不丢失，提供备份、恢复与清空（二次确认）。<br>请先保证功能真实可用，不要只做静态界面。</td></tr></tbody></table>
+<br>▍操作步骤<br>① 建立一个固定根目录，路径全程统一；<br>② 按七类分区建子文件夹；<br>③ 放入两份基础资料：我的介绍、本周目标；<br>④ 在 WorkBuddy 中选择该目录作为工作空间；<br>⑤ 先让 AI 只读核对目录，确认理解正确再继续。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍七类文件分区 · 可直接照建<br>我的个人工作台／<br>00 收件箱：临时录音、截图、待整理材料<br>01 我的资料：个人介绍、目标用户、写作风格、当前目标<br>02 进行中项目：一个项目一个子文件夹<br>03 内容生产：选题、素材、草稿、发布记录<br>04 日常办公：纪要、周报、表格分析、汇报材料<br>05 交付成果：已完成、可直接使用的文件<br>06 归档：项目结束后整体移入，别急着删</td></tr></tbody></table>
 
-<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">04</span>案例二：教师工作台，把一天与一学期都装进去</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍页面八模块 + 文件夹六分区<br>页面：今日课程、备课中心、课堂教学、作业反馈、班级事务、教学资源、学情记录、每周复盘；首页优先放今日课程、备课中心、作业反馈、班级事务。文件夹：00 班级与课表、01 教材与教案、02 作业与题库、03 成绩与错题、04 家校沟通、05 教学复盘；原始资料、AI 产物、长期沉淀分开存放。<br><img width="100%" src="https://relay-1.bijitongbu.site/p/312af2433c69798c276e96b6a0fba94a.png"><br>▍操作步骤<br>① 先确认学科、年级班级、高频任务、资料类型、提醒方式、复盘习惯；<br>② 把指令交给 WorkBuddy 生成初版；<br>③ 先跑通四个高频区，再补专属模块；<br>④ 备课、批改、复盘结果按目录归档；<br>⑤ 用五项标准验收：一眼看懂、覆盖高频、入口顺手、能回看历史、方便继续改。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍教师工作台 + 备课 · 提示词模板<br>【搭首页】请帮我搭建{学科}教师个人工作台，适用于{学段}老师。页面包含今日课程、备课中心、作业反馈、教学资源、班级事务、每周复盘；首页优先展示今天课表、待办提醒、待批改作业数量、常用资料入口。风格简洁清楚，适合每天打开直接使用。<br>【备课】请基于{教材节选}、{本节目标}和{上节课反馈}，生成本节教案结构、课堂活动建议和板书提纲，并给出课件页大纲。检查目标是否清楚、难度是否匹配、活动能否落地。</td></tr></tbody></table>
+<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">02</span>选对入口：17 个模板做同款，或召唤搭建师</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍两条路线怎么选<br>路线一「做同款」：「灵感」页的个人工作台里已有 17 个模板，覆盖职场、学习、生活等场景，挑最接近的点「做同款」，约 10 分钟跑通。路线二「定制」：进入「专家」页面找到置顶的「工作台搭建师」，PC 端与小程序端都支持，适合已有明确管理流程、模板没有对口场景的人。先看模板了解成熟工作台该有哪些模块，再用搭建师换成自己的字段和规则，效率最高。<br>
+
+![[99-Assets/9d752b2a855d29086b92097ac4f98678_MD5.png]]
+
+<br>▍操作步骤<br>① 新建任务 →「个人工作台」→ 参考制作模板；<br>② 挑模板点「做同款」，只改模块名称、字段清单、统计口径；<br>③ 配色布局先不动，跑通再优化；<br>④ 定制路线：专家页 → 工作台搭建师 → 输入提示词；<br>⑤ 提示词不用一次写满，先说核心，再对话迭代。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍需求梳理三问 · 填入即可开工<br>① 每天打开工作台，我最想解决什么问题？<br>② 首页最重要的三件事是什么？<br>③ 哪些情况必须自动提醒（逾期／临期／等待反馈超三天）？<br>④ 要不要一键生成周报？<br>⑤ 使用人是谁、使用频次多高、承载哪些内容？<br>补充一句：「优先保证功能真实可用，再优化视觉。」</td></tr></tbody></table>
+
+<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">03</span>案例一：个人工作驾驶舱，30 秒看清一天</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍五个模块<br>今日重点（最重要的 3 件事）＋ 项目中心（进度、剩余天数、下一步动作）＋ 任务 Inbox（只强制填任务名，随手记）＋ 风险雷达（逾期、临期、阻塞、等待超 3 天）＋ 本周复盘（真实数据生成周报草稿）。核心不是又做一个待办清单，而是把"今天干什么、哪里快出问题、这周做了什么"三个问题一次回答。<br>
+
+![[99-Assets/c4d01445afdbb6d3da87ef21264472b8_MD5.png]]
+
+<br>▍操作步骤<br>① 先写清 30 秒内需要看到的五类信息；<br>② 规定"今日重点"的排序逻辑，避免自己从几十条待办里挑；<br>③ 明确风险判定：逾期标红、3 天内临期、阻塞优先展示；<br>④ 加周报按钮，按"本周完成／项目进展／问题风险／下周重点"生成；<br>⑤ 要求数据刷新不丢失，并提供备份与恢复。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍驾驶舱提示词 · 精简可复制版<br>帮我搭建一个个人工作驾驶舱，用于管理多项目、多任务和临时事项。<br>目标：打开后 30 秒内看清今日最重要的 3 件事、延期或临期任务、在推项目、阻塞或等待反馈的事项、本周完成情况。<br>模块：今日工作台、项目中心、任务 Inbox、风险雷达、本周复盘。<br>规则：逾期未完成标红，距离截止 3 天以内且未完成显示临期，等待反馈超过 3 天提醒。<br>周报：按本周完成／项目进展／问题与风险／下周重点生成草稿，支持一键复制。<br>数据：刷新不丢失，提供备份、恢复与清空（二次确认）。<br>请先保证功能真实可用，不要只做静态界面。</td></tr></tbody></table>
+
+<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">04</span>案例二：教师工作台，把一天与一学期都装进去</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍页面八模块 + 文件夹六分区<br>页面：今日课程、备课中心、课堂教学、作业反馈、班级事务、教学资源、学情记录、每周复盘；首页优先放今日课程、备课中心、作业反馈、班级事务。文件夹：00 班级与课表、01 教材与教案、02 作业与题库、03 成绩与错题、04 家校沟通、05 教学复盘；原始资料、AI 产物、长期沉淀分开存放。<br>
+
+![[99-Assets/9dc36d2fc295227831239c38e3878443_MD5.png]]
+
+<br>▍操作步骤<br>① 先确认学科、年级班级、高频任务、资料类型、提醒方式、复盘习惯；<br>② 把指令交给 WorkBuddy 生成初版；<br>③ 先跑通四个高频区，再补专属模块；<br>④ 备课、批改、复盘结果按目录归档；<br>⑤ 用五项标准验收：一眼看懂、覆盖高频、入口顺手、能回看历史、方便继续改。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍教师工作台 + 备课 · 提示词模板<br>【搭首页】请帮我搭建{学科}教师个人工作台，适用于{学段}老师。页面包含今日课程、备课中心、作业反馈、教学资源、班级事务、每周复盘；首页优先展示今天课表、待办提醒、待批改作业数量、常用资料入口。风格简洁清楚，适合每天打开直接使用。<br>【备课】请基于{教材节选}、{本节目标}和{上节课反馈}，生成本节教案结构、课堂活动建议和板书提纲，并给出课件页大纲。检查目标是否清楚、难度是否匹配、活动能否落地。</td></tr></tbody></table>
 
 <table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">05</span>案例三：内容创作工作台，从灵感到发布全链路</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍七个模块按流程排布<br>灵感池（来源 + 简述 + 标签）→ 选题库（平台、角度、状态）→ 脚本模板（钩子、痛点、结构、金句、结尾引导）→ 素材库（图片、文案、截图归类）→ 复盘面板（播放、互动、完播率）→ 排期看板（日期、平台、封面状态）→ 商务合作（线索、报价、交付、回款）。生成后把网页链接添加到手机主屏幕，用起来跟 App 一样。<br>▍操作步骤<br>① 新建任务，添加「工作台搭建师」专家；<br>② 按创作全流程写清七个模块及每个模块的字段；<br>③ 明确跨模块动作：灵感可一键迁移到选题库；<br>④ 运行拿到网页链接，添加到桌面；<br>⑤ 每天用真实内容跑一遍，按习惯微调字段。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍创作工作台 · 提示词模板<br>帮我创建一个{领域}创作管理工作台，按创作全流程依次包含：灵感池、选题库、脚本模板、素材库、复盘面板、排期看板、商务合作。<br>灵感池：记录来源与简述，支持打标签、搜索，成熟想法可一键迁入选题库。<br>选题库：标注平台、切入角度、状态。<br>脚本模板：钩子、痛点、结构、金句、结尾引导。<br>复盘面板：记录发布数据并生成优化建议。<br>要求页面简洁、适合手机使用，数据可长期保存。</td></tr></tbody></table>
 
-<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">06</span>案例四：体制内工作台，六大模块加一道安全红线</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍模块与目录<br>六大模块：今日待办、工作任务、会议管理、材料收发、通知公告、常用模板。目录：00 工作台规则、01 公文模板、02 政策文件、03 会议材料、04 总结汇报、05 数据台账、06 已审核成果。最少准备四样：公文模板、会议纪要样本、政策文件、台账表格各一份。<br><img width="100%" src="https://relay-1.bijitongbu.site/p/586c7965188ab789037b0e14cb680113.png"><br>▍操作步骤<br>① 新建专属项目空间，按目录导入资料并测试一次；<br>② 配置公文材料、政策研究、会议督办三个 AI 专家；<br>③ 准备提示词，进入编辑页添加模块、调整布局、预览保存；<br>④ 上线试运行，记录卡顿与缺失后迭代；<br>⑤ 成果审核与安全规范逐项把关。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍交付前必查 · 避坑清单<br>① 事实：数据、口径是否准确一致；<br>② 来源：引用材料是否可追溯；<br>③ 日期：时间、落款是否正确；<br>④ 格式：标题、附件、表格是否齐全；<br>⑤ 敏感信息：是否脱敏、权限边界是否清楚。<br>红线：AI 可辅助，不能代审、代签、代决策。<br>高风险的发布、付款、删除、对外发送，一律人工确认。</td></tr></tbody></table>
+<table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">06</span>案例四：体制内工作台，六大模块加一道安全红线</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍模块与目录<br>六大模块：今日待办、工作任务、会议管理、材料收发、通知公告、常用模板。目录：00 工作台规则、01 公文模板、02 政策文件、03 会议材料、04 总结汇报、05 数据台账、06 已审核成果。最少准备四样：公文模板、会议纪要样本、政策文件、台账表格各一份。<br>
+
+![[99-Assets/f73a616a7d028bebc536542ed85fbcb4_MD5.png]]
+
+<br>▍操作步骤<br>① 新建专属项目空间，按目录导入资料并测试一次；<br>② 配置公文材料、政策研究、会议督办三个 AI 专家；<br>③ 准备提示词，进入编辑页添加模块、调整布局、预览保存；<br>④ 上线试运行，记录卡顿与缺失后迭代；<br>⑤ 成果审核与安全规范逐项把关。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍交付前必查 · 避坑清单<br>① 事实：数据、口径是否准确一致；<br>② 来源：引用材料是否可追溯；<br>③ 日期：时间、落款是否正确；<br>④ 格式：标题、附件、表格是否齐全；<br>⑤ 敏感信息：是否脱敏、权限边界是否清楚。<br>红线：AI 可辅助，不能代审、代签、代决策。<br>高风险的发布、付款、删除、对外发送，一律人工确认。</td></tr></tbody></table>
 
 <table style="font-style: normal; font-weight: 400; text-align: start; border-collapse: collapse"><tbody><tr><td style="background-color: rgb(37, 99, 235); border: 1px solid #ddd; padding: 6px 10px"><span style="text-align: center; color: rgb(37, 99, 235)">07</span>案例五：生活与学习目标台，把算法写进提示词</td></tr><tr><td style="background-color: rgb(234, 242, 255); border: 1px solid #ddd; padding: 6px 10px">▍两个常见问题<br>集成式生活工作台：今日生活指数、记账理财、习惯健康、减脂健身、日程统筹、待买清单、书影音收藏。学习目标管理台：管理"背完 2000 个单词""读完 440 页的书"这类有终点、有总量的目标。后者最见功力的是把算法和边界写死：今日建议量＝剩余量÷剩余天数，预计完成日按近 7 天平均速度推算，样本不足就显示"暂无推算"。<br>▍操作步骤<br>① 明确是无限期打卡还是有终点的目标；<br>② 定义每条记录的字段和选填项；<br>③ 写清建议量的计算公式和推算口径；<br>④ 加一句反幻觉约束："样本不足时显示暂无推算，不要编数字"；<br>⑤ 要求输入即保存、可导出备份、存储失败明确提示。</td></tr><tr><td style="background-color: rgb(15, 23, 42); border: 1px solid #ddd; padding: 6px 10px">▍学习目标管理台 · 提示词模板<br>帮我做一个学习目标管理台，专门管理有终点、有总量的目标，不是无限期习惯打卡。单文件 HTML，不连外部接口。<br>每个目标含名称、单位、总量、截止日、配色，以及两个选填项：最容易拦住我的障碍、如果它出现我就怎么办。<br>每天自动计算今日建议量＝剩余量÷剩余天数，打卡时预填但允许修改。<br>显示完成率、连续打卡天数、预计完成日；预计完成日按近 7 天平均速度推算，与截止日比较后显示提前或拖后。<br>样本不足时显示"暂无推算"，不要编数字。</td></tr></tbody></table>
 
@@ -115,13 +137,13 @@ WorkBuddy 的做法是：让工作台适应你的工作方式，而不是让你�
 
 关注“**博士后伴你学**”了解高效学习
 
-![](https://relay-1.bijitongbu.site/p/a54d823959f4fbedd4412e8bd5b72369.png)
+![[99-Assets/92146d3f55588cafa513de22ec8de842_MD5.png]]
 
 **学习力=学习动力+学习能力+学习毅力+创造力**
 
-![](https://relay-1.bijitongbu.site/p/72131f2c936c5de3fb95c476eba50115.png)
+![[99-Assets/c006fabfa619cbd3059abb1e04b8adba_MD5.png]]
 
-> ![|533](https://relay-1.bijitongbu.site/p/dde46e6fc18c17aa9369e647f75077d0.png)
+> ![[99-Assets/58b8ec9490fe6b7b41e495bd481db294_MD5.png||533]]
 
   
 
