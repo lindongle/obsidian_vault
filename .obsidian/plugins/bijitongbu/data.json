@@ -3,7 +3,7 @@
   "dateSavedFormat": "yyyy-MM-dd HH:mm:ss",
   "apiKey": "o56E76-OgOw2ghdmjHPNu3YSzd0w",
   "filter": "ALL",
-  "syncAt": "2026-12-11T07:42:31.980+08:00",
+  "syncAt": "2026-12-11T13:21:01.738+08:00",
   "customQuery": "in:all",
   "customQueryNormalized": true,
   "template": "{{{content}}}",
@@ -14,7 +14,7 @@
   "filename": "{{{title}}}",
   "filenameDateFormat": "yyyy",
   "attachmentFolder": "99-Assets",
-  "version": "3.2.16",
+  "version": "3.2.17",
   "mergeMode": "messages",
   "messageSortOrder": "desc",
   "messageSeparateEnabled": false,
@@ -72,9 +72,10 @@
   "diaryLinkTemplate": "- {{{link}}}",
   "diaryLinkMaxLength": 0,
   "deviceSyncCursors": {
-    "desktop-mq27fc11-dhco": "2026-12-11T07:42:31.980+08:00"
+    "desktop-mq27fc11-dhco": "2026-12-11T13:21:01.738+08:00"
   },
   "initialSyncCompleted": true,
+  "mergeIntroShown": true,
   "firstSyncAutoOpened": true,
   "deviceAutoSync": {
     "desktop-mq27fc11-dhco": {
