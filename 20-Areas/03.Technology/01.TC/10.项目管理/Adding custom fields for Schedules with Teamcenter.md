@@ -1,6 +1,6 @@
 ---
 title: Adding custom fields for Schedules with Teamcenter...
-updated: 2026-06-06T10:08
+updated: 2026-12-14T10:34:56
 created: 2022-04-11T19:45:39
 ---
 
