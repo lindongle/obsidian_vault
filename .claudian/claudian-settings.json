@@ -68,16 +68,51 @@
     "deepseek": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "enabled": false,
+      "enabled": true,
       "codeMode": false,
       "presetPlugins": "",
-      "cliPathsByHost": {},
+      "cliPathsByHost": {
+        "device-3a75713db97ae2061396fa5e05d9dd6b3ff4464e6e3b7e3146b92e4e67a691ca": "D:\\DeepSeek Harness"
+      },
       "environmentVariables": "",
-      "environmentHash": "",
-      "visibleModels": [],
+      "environmentHash": "runtime-input:v1:cf6fec22cb1e1d04d4cf61e369d350976085a73d9f5e2672091907904da37c4b",
+      "visibleModels": [
+        "deepseek:deepseek-account/deepseek-flash"
+      ],
       "modelAliases": {},
       "preferredReasoningByModel": {},
-      "selectedModels": []
+      "selectedModels": [
+        {
+          "encodedId": "deepseek:deepseek-account/deepseek-flash",
+          "provider": "deepseek-account",
+          "providerName": "DeepSeek Account",
+          "id": "deepseek-flash",
+          "label": "DeepSeek-V4.1-Flash",
+          "reasoning": [
+            {
+              "id": "off",
+              "name": "Off",
+              "description": "Use for simple tasks that do not need reasoning."
+            },
+            {
+              "id": "low",
+              "name": "Low",
+              "description": "Prefer for routine or latency-sensitive tasks."
+            },
+            {
+              "id": "high",
+              "name": "High",
+              "description": "The default balance for most tasks."
+            },
+            {
+              "id": "max",
+              "name": "Max",
+              "description": "Reserve for the hardest quality-first tasks."
+            }
+          ],
+          "available": true
+        }
+      ]
     },
     "grok": {
       "installationMethodsByHost": {},
@@ -124,7 +159,8 @@
   "savedProviderEffort": {},
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
-    "claude": "auto"
+    "claude": "auto",
+    "deepseek": "normal"
   },
   "autoScrollMode": "prompt",
   "enableFlavorTexts": true,

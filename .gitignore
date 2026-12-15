@@ -11,3 +11,8 @@ copilot/
 
 #obsidian附件
 99-Assets/
+
+
+
+# Ignore Smart Environment folder
+.smart-env

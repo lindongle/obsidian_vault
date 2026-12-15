@@ -26,9 +26,10 @@
     ".obsidian/plugins/recent-files-obsidian/data.json\r",
     ".obsidian/plugins/*/.cache\r",
     "\r",
-    "99-Assets/"
+    "99-Assets/",
+    ".smart-env"
   ],
-  "gitignore_exclusions_updated_at": 1797297270582,
+  "gitignore_exclusions_updated_at": 1797299078855,
   "language": "en",
   "re_import_wait_time": 13,
   "smart_chat_threads": {
@@ -69,7 +70,8 @@
         "show_full_path": false
       }
     },
-    "footer_connections_list_component_key": "connections_list_v3"
+    "footer_connections_list_component_key": "connections_list_v3",
+    "footer_connections": false
   },
   "context_items": {
     "template_preset": "xml_structured",
