@@ -16,6 +16,19 @@
     "file_exclusions": "Untitled",
     "folder_exclusions": ""
   },
+  "gitignore_exclusions": [
+    ".smart-env/\r",
+    ".trash/\r",
+    "copilot/\r",
+    "\r",
+    ".obsidian/cache/\r",
+    ".obsidian/workspace.json\r",
+    ".obsidian/plugins/recent-files-obsidian/data.json\r",
+    ".obsidian/plugins/*/.cache\r",
+    "\r",
+    "99-Assets/"
+  ],
+  "gitignore_exclusions_updated_at": 1797297270582,
   "language": "en",
   "re_import_wait_time": 13,
   "smart_chat_threads": {
@@ -55,7 +68,8 @@
         "render_markdown": true,
         "show_full_path": false
       }
-    }
+    },
+    "footer_connections_list_component_key": "connections_list_v3"
   },
   "context_items": {
     "template_preset": "xml_structured",
@@ -72,7 +86,8 @@
   "lookup_lists": {
     "results_collection_key": "smart_blocks",
     "score_algo_key": "similarity",
-    "results_limit": 20
+    "results_limit": 20,
+    "get_results_action_key": "lookup_list_get_results"
   },
   "smart_contexts": {
     "template_preset": "xml_structured",

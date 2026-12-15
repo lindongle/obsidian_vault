@@ -6,6 +6,8 @@ Created: 2026-12-15 06:18:46
 tags:
   - 笔记同步助手
 id: 2b94f5a3-8311-4208-9f58-d19e2f387c3f
+created: 2026-12-15T08:50:56
+updated: 2026-12-15T08:51:00
 ---
 
 公众号名称：开源精研社
@@ -26,7 +28,7 @@ Linux Do 上有个网友开发了一个叫 **GitHub Chinese** 的开源浏览器
 
 而且我发现，这个插件做的事情还真不少，除了汉化，还把 GitHub 下载加速、搜索净化、文件夹下载等功能都集成进去了。
 
-![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/IvicVLgzPvtWxLgRBiaicEcpiaiaS7uH4xLibtH8gMQKAd4ctW32K58zaYJk5NQ8eqBam04X4em0G5GBhGRte805NLCyrF1VbaBRYAKk8049ial7Zw/640?wx_fmt=other&from=appmsg)Github 中文化项目主页
+![[99-Assets/b3feb9e0601110b5693981e4026f855b_MD5.jpg]]Github 中文化项目主页
 
 ## 01 给 GitHub 换上中文界面
 
@@ -36,7 +38,7 @@ GitHub Chinese 支持简体中文和繁体中文，两套词典各有 3 万多�
 
 甚至连许可证的说明、访问令牌的权限描述、安全日志、时间格式这些细节都考虑到了。
 
-![](https://mmbiz.qpic.cn/mmbiz_jpg/IvicVLgzPvtWZl9icugEpHRxQ9GNWI65lIFEpsp9jGg7Qudcg4wTPDkaLWIjiaEQuiaFnNz49TqBXfcrGWicUGvQwkAURWdZsuv3eMicGKYluIjcU/640)同一个 GitHub 仓库汉化前后的界面对比
+![[99-Assets/357e56473e950800001aaa64b531aa41_MD5.jpg]]同一个 GitHub 仓库汉化前后的界面对比
 
 它和浏览器自带的网页翻译还是有些区别的。
 
@@ -48,7 +50,7 @@ GitHub Chinese 支持简体中文和繁体中文，两套词典各有 3 万多�
 
 遇到自己不习惯的翻译，也能在设置里添加自定义词条。
 
-![](https://mmbiz.qpic.cn/mmbiz_jpg/IvicVLgzPvtXuxwlxjV6xTDRgzJWQtn598ts8qKnRw7I14ga4ffuDfBUIF9yBeWTS2Dnyy4pTzkSjicAiaPqkYs5Rz1ib1aKvtqHLhmoMQG3ryM/640)中英对照模式及自定义词库设置
+![[99-Assets/2f3d3eacd1802f34dae1b1f343225e81_MD5.jpg]]中英对照模式及自定义词库设置
 
 ## 02 自带 GitHub 下载加速
 
@@ -60,7 +62,7 @@ GitHub Chinese 支持简体中文和繁体中文，两套词典各有 3 万多�
 
 开启后，在 GitHub 的代码下载菜单、发行版附件、源码压缩包等位置，会出现额外的加速下载选项。
 
-![](https://mmbiz.qpic.cn/mmbiz_jpg/IvicVLgzPvtVAEPv4kHzLxyKdNnvibz1W3vWStKhkwpGjbnRI8MTxgiaiaXXxMZMTgU2lWIKb4ToPDTsF81PgjvzEv7QT7L9DaXHe6yj5rgZudc/640)发行版页面的加速下载按钮
+![[99-Assets/b1ec7099ebba2dfb5a9523405f4c2dd9_MD5.jpg]]发行版页面的加速下载按钮
 
 它还支持加速源测速和故障转移，可以在同一分类中自动选择可用且较快的加速源。
 
@@ -80,7 +82,7 @@ GitHub Chinese 内置了一份包含 454 个账号的屏蔽名单，还支持自
 
 这个功能默认开启，如果担心漏掉有用的项目，也可以随时关掉。
 
-![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/IvicVLgzPvtXw4jEY9CiaM2a6eTPS1DwVhXhc8hLbHkLVZ43J0PYOxGtV7ThVCuib5v1LtzlBew8kxNQQ39xTAZqtkiaRzhTYkdR7szgjd1reIY/640?wx_fmt=other&from=appmsg)内置净化名单
+![[99-Assets/289ecd2e2b506e978727c34dbe1247c7_MD5.jpg]]内置净化名单
 
 ## 04 还有几个挺实用的小功能
 
@@ -94,7 +96,7 @@ GitHub Chinese 内置了一份包含 454 个账号的屏蔽名单，还支持自
 -   **更新时间着色**：按照文件、提交记录或者搜索结果的更新时间显示不同颜色。
 -   **新标签页打开**：可以让搜索结果等指定页面的链接在新标签页打开。
 
-![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/IvicVLgzPvtWE7LQAicia1FncggJqVGdJU08vERrKWOgQ0ibfRIdIDFicd98jA0eyL4p1CudwOJadn8ZWRQibZyE7Hu7Gq8Hkrdn1ymD4Zhlu7KME/640?wx_fmt=other&from=appmsg)文件夹下载按钮、发行版下载次数及更新时间着色效果
+![[99-Assets/e3f8368a81b98d9c1e882136940af9cb_MD5.jpg]]文件夹下载按钮、发行版下载次数及更新时间着色效果
 
 其中我比较喜欢的是下载文件夹和更新时间着色这两个功能。
 
