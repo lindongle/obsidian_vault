@@ -80,7 +80,9 @@
         "deepseek:deepseek-account/deepseek-flash"
       ],
       "modelAliases": {},
-      "preferredReasoningByModel": {},
+      "preferredReasoningByModel": {
+        "deepseek:deepseek-account/deepseek-flash": "high"
+      },
       "selectedModels": [
         {
           "encodedId": "deepseek:deepseek-account/deepseek-flash",
@@ -156,7 +158,9 @@
   "lastSelectedChatModel": null,
   "inlineEditModel": null,
   "savedProviderModel": {},
-  "savedProviderEffort": {},
+  "savedProviderEffort": {
+    "deepseek": "high"
+  },
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
     "claude": "auto",
