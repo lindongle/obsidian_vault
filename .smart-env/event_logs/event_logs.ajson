@@ -138,3 +138,6 @@
 "event_logs:connections:opened": {"key":"connections:opened","ct":184,"first_at":1781360367669,"last_at":1797927137414,"class_name":"EventLog"},
 "event_logs:sources:opened": {"key":"sources:opened","ct":211,"first_at":1781360388216,"last_at":1797927136782,"class_name":"EventLog","event_sources":{"active-leaf-change":201,"file-open":8,"open_source":2}},
 "event_logs:connections:get_results": {"key":"connections:get_results","ct":158,"first_at":1797298063806,"last_at":1797927137413,"class_name":"EventLog"},
+"event_logs:connections:opened": {"key":"connections:opened","ct":185,"first_at":1781360367669,"last_at":1797931954187,"class_name":"EventLog"},
+"event_logs:sources:opened": {"key":"sources:opened","ct":212,"first_at":1781360388216,"last_at":1797931953456,"class_name":"EventLog","event_sources":{"active-leaf-change":202,"file-open":8,"open_source":2}},
+"event_logs:connections:get_results": {"key":"connections:get_results","ct":159,"first_at":1797298063806,"last_at":1797931954186,"class_name":"EventLog"},
