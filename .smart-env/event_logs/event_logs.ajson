@@ -42,3 +42,6 @@
 "event_logs:sources:import_progress": {"key":"sources:import_progress","ct":141,"first_at":1781360118373,"last_at":1798083622951,"class_name":"EventLog","event_sources":{"process_source_import_queue":141}},
 "event_logs:sources:import_completed": {"key":"sources:import_completed","ct":12,"first_at":1781360365853,"last_at":1798083623073,"class_name":"EventLog","event_sources":{"process_source_import_queue":12}},
 "event_logs:connections:opened": {"key":"connections:opened","ct":204,"first_at":1781360367669,"last_at":1798083623389,"class_name":"EventLog"},
+"event_logs:connections:opened": {"key":"connections:opened","ct":205,"first_at":1781360367669,"last_at":1798090840249,"class_name":"EventLog"},
+"event_logs:sources:opened": {"key":"sources:opened","ct":226,"first_at":1781360388216,"last_at":1798090839491,"class_name":"EventLog","event_sources":{"active-leaf-change":215,"file-open":9,"open_source":2}},
+"event_logs:connections:get_results": {"key":"connections:get_results","ct":178,"first_at":1797298063806,"last_at":1798090840248,"class_name":"EventLog"},
