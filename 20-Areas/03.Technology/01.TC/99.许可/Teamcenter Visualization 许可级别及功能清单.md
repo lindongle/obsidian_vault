@@ -1,97 +1,145 @@
-# Teamcenter Visualization 许可级别及功能清单
+---
+created: 2026-12-29T16:30:52
+updated: 2026-12-29T16:41:29
+---
+# Teamcenter Visualization 许可级别及功能清单（官方校准版）
 
-Siemens **Teamcenter Visualization**（简称 TcVis）按功能由浅入深分为 **4 个核心许可级别**（逐级向下兼容包含低级别所有功能），此外还提供独立的 VR 模块及专业插件（Add-ons）。
+本文档基于西门子（Siemens）官方对 **Teamcenter Visualization** 四个核心许可级别（`Base` / `Standard` / `Professional` / `Mockup`）的产品说明与报价信息整理而成。
+
+> **重要通用授权限制（适用于以下全部 4 个级别）**
+>
+> * **许可模式**：均为 **Concurrent Licensed（并发/浮动许可）**。
+>
+> * **使用模式限制**：仅允许在独立（Standalone）、非连接 Teamcenter（Non-Teamcenter connected）的模式下使用，**严禁用于任何连接 Teamcenter 的场景**。
+>
+> * **如需连接 Teamcenter**：必须改用 `Visualization` 子技术（Subtechnology）下以 **`TC`** 开头的命名用户许可（Named User Licensed）产品。
 
 ---
 
 ## 一、 核心许可级别定位总览
 
-| 许可级别 | 定位描述 | 典型适用角色 |
-| :--- | :--- | :--- |
-| **1. Base（基础版）** | 轻量级 2D/3D 浏览与 2D 审阅工具（通常随 Teamcenter 基础用户许可附带） | 普通业务人员、采购、生产操作工、管理层（仅需看图与基础查询） |
-| **2. Standard（标准版）** | 企业级 2D/3D 审阅与批注工具，强化 3D 交互、PMI 与协同能力 | 工艺工程师、质量工程师、项目经理、供应商协同审阅人员 |
-| **3. Professional（专业版）** | 全功能设计评审与分析工具，支持多 CAD 大装配体深度剖析（无需原生 CAD 许可） | 结构/电气设计工程师、主管设计师、设计评审负责人 |
-| **4. Mockup（数字样机版）** | 高级实时数字样机（DMU）解决方案，支持动态干涉检查、包络体与网格编辑 | 整机总体设计、管线/线束布置工程师、DMU 仿真分析专家 |
+| 许可级别 | 许可模式 | 连接限制 | 定位描述 |
+| :--- | :--- | :--- | :--- |
+| **1. Base（基础版）** | Concurrent（并发） | 仅限独立离线 | 入门级可视化产品，提供强大的 2D 浏览/批注能力及基础 3D 查看功能（含 PMI 与基础剖切）。 |
+| **2. Standard（标准版）** | Concurrent（并发） | 仅限独立离线 | 企业级多源数据（CAD/ERP/PDM/遗留系统）集成查看与协同环境，强化产品结构交互与 3D 批注。 |
+| **3. Professional（专业版）** | Concurrent（并发） | 仅限独立离线 | 专业级可视化产品，在 Standard 基础上扩展高级 3D 分析、技术插图与内容创建（Authoring）能力。 |
+| **4. Mockup（数字样机版）** | Concurrent（并发） | 仅限独立离线 | 高级数字样机（DMU）产品，在 Professional 基础上提供深度干涉/间隙分析、高级过滤、网格编辑与约束创建。 |
 
 ---
 
-## 二、 各级别详细功能清单对比
+## 二、 模块号与目录价格清单（License + Maint Gold）
+
+下表提取自报价系统（Extended License 栏位）：
+
+| 许可级别                          | 模块号 (ProductId) | 产品名称 (Product Name)                   | License 价格 | Maint Gold 价格 | 总价 (License + Maint Gold) |
+| :---------------------------- | :-------------- | :------------------------------------ | ---------: | ------------: | ------------------------: |
+| **1. Base（基础版）==作者或客户用户自带==** | `VS21010`       | Teamcenter Visualization Base         |  13,328.37 |      3,918.54 |             **17,246.91** |
+| **2. Standard（标准版）**          | `VS21125`       | Teamcenter Visualization Standard     |  53,590.59 |     15,755.63 |             **69,346.22** |
+| **3. Professional（专业版）**      | `VS21100`       | Teamcenter Visualization Professional |  90,062.30 |     26,478.32 |            **116,540.62** |
+| **4. Mockup（数字样机版）**          | `VS20530`       | Teamcenter Visualization Mockup       | 182,509.06 |     53,657.66 |            **236,166.72** |
+
+
+---
+
+## 三、 各级别详细功能清单（官方校准）
 
 ### 1. Teamcenter Visualization Base（基础版）
-* **2D 查看与审阅（核心强项）**：
-  * 支持主流 2D 格式浏览（PDF、CGM、TIFF、DWG/DXF 2D、BMP、JPG、GIF 等）。
-  * 完整的 2D 导航、测量（距离、角度、面积）及 **2D 圈阅批注（Redline/Markup）**。
-  * **2D 图纸对比（2D Compare）**：支持版本间差异高亮对比。
-* **3D 基础浏览**：
-  * 支持读取 **JT** 格式模型及浏览装配结构树（BOM 结构显示/隐藏控制）。
-  * 基础 3D 视图操作（旋转、平移、缩放、预设标准视图）。
-  * 基础 3D 距离与角度测量。
+
+**产品定位**：面向企业内需要轻松查看各类 2D 图纸与 3D CAD 格式的广大终端用户，提供强大的 2D 浏览与批注能力以及基础 3D 查看功能。
+
+* **2D 查看与审阅**
+  * 支持访问 **30 多种 2D 文件格式**
+  * 丰富的 2D 操作工具（平移、缩放、翻页等）
+  * 2D 圈阅批注（2D Markups）
+  * 2D 测量（2D Measurements）
+  * 2D 图纸对比（2D Compare）
+  * 支持将图像导出为常用格式（JPG、PNG、BMP、TIFF、HPGL 等）
+* **3D 基础查看与协同**
+  * 3D 模型浏览（3D View）与 **PMI 查看（PMI Viewing）**
+  * 3D 视图操作工具（平移、缩放、旋转、适合窗口、框选缩放、定位/Seek）
+  * **基础剖切（Basic Cross Sectioning）**
+  * **基础测量（Basic Measurement）**
+  * **点对点协同会议（Peer-to-Peer Conferencing）**
 
 ---
 
 ### 2. Teamcenter Visualization Standard（标准版）
-*包含 Base 版全部功能，新增以下企业级 3D 协同与审阅功能：*
 
-* **3D 高级交互与 PMI**：
-  * 完整查看模型中的 **PMI（产品制造信息，如 3D 尺寸、公差 GD&T、粗糙度、焊接符号等）**。
-  * 查看零部件属性、元数据及图层（Layer）信息控制。
-  * 自定义视图（User-defined Views）、动态高亮、漫游（Explore）导航模式。
-* **3D 批注与测量**：
-  * **3D 圈阅批注（3D Markup）**：支持在 3D 空间添加文本、引线、GD&T 符号及超链接（URL），可保存为独立批注层文件。
-  * **高级 3D 测量**：支持点到点、边到边、面到面、最小距离、半径/直径、边界框（Bounding Box）等精确测量。
-  * **基础 3D 剖切（Basic Cross-sectioning）**：支持单平面动态剖视。
-* **数据格式与协同**：
-  * 支持直接读取 **NX、Solid Edge、VRML、STL** 文件。
-  * 快照（Snapshots）、屏幕截图、邮件发送，以及直接对接 **Teamcenter Issues Management（问题管理）** 捕获可视化问题。
-  * 增强的 3D 会话（Session）管理与在线协同会议支持。
+**产品定位**：提供统一的集成查看环境，支持浏览来自 **CAD、ERP、PDM 及遗留系统**的多源数据。界面简单易学（普通 PC 与高性能工作站体验一致），无需复杂培训即可实现技术与非技术人员之间的顺畅协同。
+
+* **继承 Base 版全部功能，并新增：**
+  * 查看并与产品结构（Product Structure）进行交互
+  * 直接读取 **VRML、STL 和 NX** 格式文件
+  * 按 CAD 环境中定义的图层（Layers）控制模型可见性
+  * **会话文件（Session files）**
+  * **高级导航功能（Advanced navigation features）**
+  * **3D 圈阅批注（3D Markup）**
 
 ---
 
 ### 3. Teamcenter Visualization Professional（专业版）
-*包含 Standard 版全部功能，新增以下深度工程分析与装配操作能力：*
 
-* **深度 3D 分析与对比**：
-  * **3D 模型对比（3D Comparison）**：自动对比两个版本或不同零部件的几何体差异（新增、删除、修改区域颜色区分）。
-  * **动态 3D 高级剖切**：支持多平面组合剖切、截面填充、2D 截面轮廓导出及与 2D 视图联动。
-  * **用户自定义坐标系（UCS）**：支持基于局部基准进行测量与定位。
-  * **CAE 结果查看**：支持直接浏览 JT 格式的有限元仿真结果（云图、变形等）。
-* **装配体操作与爆炸图**：
-  * **交互式操作器（Manipulators）**：支持对零部件进行精确平移、旋转、缩放及定位变换，用于模拟拆装或干涉排查。
-  * **爆炸图制作（Exploded Views & Thrustline Editor）**：支持一键爆炸及自定义引导线（Thrustline）编辑。
-  * **轮廓捕获（Outline Capture）**：支持消隐线（Hidden-line removed）矢量图提取，用于制作工艺卡片或技术插图。
-  * 飞行（Fly）导航模式、立体显示（Stereo Viewing）支持。
-* **数据交换与打包**：
-  * 支持导出 **JT（含替代层级结构）、VRML、Nastran、PLM XML** 文件。
-  * 支持创建独立的 **Session Package（会话数据包）**，便于离线发送给供应商进行外部评审。
-  * 支持播放动画文件及运动文件（VFM）。
+**产品定位**：在 **Standard** 级别全部功能的基础上，扩展了更高级的分析与内容创建（Authoring）功能。
+
+* **继承 Standard 版全部功能，并新增：**
+  * **深度 3D 分析与仿真查看**
+    * 3D 对比（3D Comparison）
+    * 动态 3D 剖切（Dynamic 3D cross-sectioning）
+    * CAE 结果查看（CAE results viewing，JT 格式）
+  * **技术插图与标注**
+    * 引线与符号管理器（Callout and Symbol Manager）：用于为插图添加标注
+    * 引导线编辑器（Thrustline Editor）：用于创建爆炸图中心引导线
+    * 轮廓捕获（Outline Capture）：包含消隐线移除（hidden-line removal）
+  * **装配体操作、外观与浏览**
+    * 精确变换（Precise transformation）
+    * 交互式操作器（Manipulators）：用于交互式平移、旋转与缩放
+    * 外观编辑器（Appearance editor）
+    * 爆炸图（Exploded View）
+    * 飞行导航模式（Fly navigation mode）
+    * 立体显示（Stereo Viewing）
+  * **动画、运动与数据交换**
+    * 运动文件回放（Motion file playback，VFM 文件）
+    * 动画文件回放（Animation file playback）
+    * 导出 **JT（含替代层级结构）、VRML、Nastran 和 PLM XML** 文件
+    * 创建会话数据包（Create session packages）
 
 ---
 
 ### 4. Teamcenter Visualization Mockup（数字样机版）
-*包含 Professional 版全部功能，提供完整的数字样机验证能力：*
 
-* **静态与动态间隙/干涉分析（核心差异点）**：
-  * **高级间隙与干涉检查（Clearance & Interference Analysis）**：支持全装配体或指定集合之间的硬干涉（Hard Clash）、软干涉（接触）及安全间隙（Clearance）批量检测，生成详细分析报告。
-  * **动态运动干涉检测**：配合运动机构文件（VFM）回放，实时检测运动包络过程中的动态碰撞与最小间隙变化。
-* **大装配体高级空间过滤与裁剪**：
-  * **基于属性/特征的高级过滤**：按属性条件（如材料、重量、发布状态、自定义属性）批量筛选并控制几何体显隐。
-  * **空间体积裁剪（Volume Clipping）**：支持定义长方体/空间区域，仅加载或显示盒内/盒外的局部区域（处理超大整机装配体时极为关键）。
-* **几何体高级编辑与轻量化**：
-  * **几何网格处理**：支持重新镶嵌（Re-tessellation）、减面（Decimation）及生成 **包络体（Shrink-wrap Volumes）**（用于保护核心知识产权或大幅降低大装配体内存占用）。
-* **多格式支持与视频输出**：
-  * 支持直接读取更多中性格式（如配合转换器读取 STEP、IGES、DXF 等）。
-  * 运动录制与视频输出（导出 AVI/MP4 等标准视频格式）。
+**产品定位**：在 **Professional** 级别全部功能的基础上，进一步提供面向大型复杂装配体的深度分析、过滤、编辑与仿真验证能力。
+
+* **继承 Professional 版全部功能，并新增：**
+  * **文件格式支持**
+    * 中性文件格式支持，包括 **VRML** 和 **STL**
+    * 支持配合相应的可选 JT 转换器（JT translators）读取 **STEP、IGES 和 DXF**
+  * **高级干涉与间隙分析**
+    * 丰富的静态与动态间隙分析工具（Extensive static and dynamic clearance analysis tools）
+  * **高级过滤与空间裁剪**
+    * 高级属性与特性过滤（Advanced attribute and property filtering），用于控制几何体显示
+    * 邻近过滤（Proximity filtering）与动态剖切（Dynamic cross sectioning）
+    * 空间体积裁剪（Volume clipping）：支持裁剪长方体（Cuboid）内部或外部区域
+  * **高级几何编辑与组织**
+    * 丰富的几何体编辑工具，包括重新镶嵌（Re-tessellation）、减面（Decimation）及创建包络体（Shrink-wrap volumes）
+    * 3D 分组（3D Grouping）
+  * **运动与约束**
+    * 运动捕获（Motion capture）：支持输出为相应的视频格式
+    * 约束创建（Constraint Authoring）
 
 ---
 
-## 三、 独立模块与专业扩展插件（Add-ons）
+## 四、 官方可选扩展插件对比（Optional Add-ons）
 
-除了上述四大基础层级外，企业还可根据业务需要选购独立许可或插件（通常需基于 Professional 或 Mockup 许可运行）：
+根据官方说明，**Professional** 与 **Mockup** 级别支持以下可选扩展插件：
 
-1. **Teamcenter Visualization Virtual Reality (VR)**：沉浸式虚拟现实评审模块，支持头显设备进行 1:1 虚拟样机评审。
-2. **Clearance Database（间隙数据库）**：将大规模整机的间隙分析结果存入数据库进行集中追踪与管理（常见于汽车、航空航天及重型装备制造）。
-3. **Path Planning（路径规划）**：用于仿真零部件在复杂狭窄空间内的拆装路径（可维修性/可装配性验证）。
-4. **Animation Creation（动画制作）**：用于制作装配工艺动画、产品演示动画。
-5. **Illustration（技术插图）**：生成高质量矢量线框图、爆炸图，用于维修手册与备件目录（SBOM）。
-6. **VSA（公差分析）**：三维尺寸公差仿真与累积分析。
-7. **Jack（人机工程学仿真）**：引入数字人体模型，评估装配操作空间、视野可达性与舒适度。
+| 可选扩展插件（Add-on） | Professional | Mockup |
+| :--- | :---: | :---: |
+| Teamcenter Visualization **Concept Desktop** | 支持 | 支持 |
+| Teamcenter Visualization **Concept Showroom** | 支持 | 支持 |
+| Teamcenter Visualization **Concept Showroom Render** | 支持 | 支持 |
+| Teamcenter Visualization **Reporting** | 支持 | 支持 |
+| Teamcenter Visualization **Illustration** | 支持 | 支持 |
+| Teamcenter Visualization **Virtual Reality (VR)** | 支持 | 支持 |
+| Teamcenter Visualization **Animation Creation** | 支持 | 支持 |
+| Teamcenter Visualization **Path Planning** | — | 支持 |
+| Teamcenter Visualization **Analysis** | — | 支持 |
