@@ -163,3 +163,4 @@
 "event_logs:sources:reimport_completed": {"key":"sources:reimport_completed","ct":96,"first_at":1781360238207,"last_at":1798535970261,"class_name":"EventLog","event_sources":{"run_re_import":96}},
 "event_logs:items:embedded": {"key":"items:embedded","ct":147,"first_at":1781360365760,"last_at":1798535970261,"class_name":"EventLog","event_sources":{"process_embed_queue":147}},
 "event_logs:embedding:completed": {"key":"embedding:completed","ct":84,"first_at":1781360365761,"last_at":1798535970261,"class_name":"EventLog","event_sources":{"process_embed_queue":84}},
+"event_logs:sources:opened": {"key":"sources:opened","ct":266,"first_at":1781360388216,"last_at":1798615420492,"class_name":"EventLog","event_sources":{"active-leaf-change":252,"file-open":12,"open_source":2}},
