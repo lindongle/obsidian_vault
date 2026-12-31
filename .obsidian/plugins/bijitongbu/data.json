@@ -14,7 +14,7 @@
   "filename": "{{{title}}}",
   "filenameDateFormat": "yyyy",
   "attachmentFolder": "99-Assets",
-  "version": "3.2.17",
+  "version": "3.2.18",
   "mergeMode": "messages",
   "messageSortOrder": "desc",
   "messageSeparateEnabled": false,
